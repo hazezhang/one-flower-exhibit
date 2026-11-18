@@ -41,7 +41,10 @@ button { cursor: pointer; }
 .plate-name i { font: italic 1.4rem var(--serif); }
 .specimen { display: grid; place-items: center; padding: .3rem 0; min-height: 0; }
 .specimen svg { display: block; width: min(100%, 415px); height: auto; max-height: 500px; overflow: visible; }
+.specimen img { display: block; width: min(100%, 415px); max-height: 500px; object-fit: contain; }
 .specimen > .arriving { animation: reveal .52s ease-out both; }
+.generation h2 { font: 1.65rem var(--serif); margin: 0 0 .55rem; }
+.generation p { margin: 0 0 .75rem; color: var(--muted); line-height: 1.55; }
 .camera-plate { gap: .75rem; background: #f3eddf; }
 .camera-plate video {
   display: block; width: 100%; align-self: center; max-height: 500px; aspect-ratio: 4 / 3;
@@ -117,7 +120,7 @@ dialog::backdrop { background: #23281d90; }
 #receipt header { display: grid; gap: 1mm; border-bottom: .2mm solid black; padding-bottom: 2mm; }
 #receipt header strong { font-size: 11pt; }
 #receipt header span { font: 7pt var(--sans); letter-spacing: .13em; }
-.receipt-art svg { width: 100%; height: auto; display: block; }
+.receipt-art svg, .receipt-art img { width: 100%; height: auto; display: block; }
 .receipt-name { margin: 0; font-size: 9pt; font-weight: 700; }
 .receipt-poem { margin: 1mm 0 0; font-size: 8.5pt; line-height: 1.45; }
 
@@ -136,6 +139,7 @@ dialog::backdrop { background: #23281d90; }
   .plate { position: static; padding: .9rem 1rem .8rem; }
   .camera-plate video { max-height: 43svh; }
   .specimen svg { min-height: 0; max-height: 320px; }
+  .specimen img { max-height: 320px; }
   .studio { padding: 0; }
 }
 @media print {

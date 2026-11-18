@@ -1,5 +1,6 @@
 import { flowerGraphic, moods, sampleColors } from "./flowers.js";
 import { readPhoto } from "./palette.js";
+import { flowerPrint, photoForAnalysis, requestFlower } from "./ai.js";
 
 const get = id => document.getElementById(id);
 const form = get("flower-form");
@@ -19,12 +20,15 @@ const cameraStop = get("camera-stop");
 const cameraStatus = get("camera-status");
 const uploadSource = get("upload-source");
 const moodOptions = get("mood-options");
+const generatingView = get("generating-view");
+const generationStatus = get("generation-status");
 
 let source = null;
 let activeUrl = null;
 let uploadSequence = 0;
 let stream = null;
 let cameraSequence = 0;
+let generation = null;
 let edition = 0;
 
 function setStatus(message, error = false) {
@@ -37,6 +41,10 @@ function setPlate(flower, main, accent, plateNumber) {
   if (plateNumber) specimen.firstElementChild.classList.add("arriving");
   get("plate-latin").textContent = flower.latin;
   get("plate-common").textContent = flower.common;
+  setPlateState(plateNumber);
+}
+
+function setPlateState(plateNumber) {
   get("plate-index").textContent = plateNumber ? `PLATE ${String(plateNumber).padStart(2, "0")}` : "PLATE 01";
   get("plate-state").textContent = plateNumber ? "你的花" : "花形示例";
 }
@@ -53,7 +61,9 @@ function clearSource() {
   get("upload-title").textContent = "上传照片";
   get("upload-detail").textContent = "JPEG、PNG、WebP 或 AVIF · 最多 20 MB";
   reveal.disabled = true;
+  get("reveal-label").textContent = "生成这朵花";
   setStatus("");
+  setGenerationStatus("");
 }
 
 function showPalette(colors) {
@@ -115,6 +125,7 @@ function updateCaptureButton() {
 
 async function startCamera() {
   stopCamera();
+  setGenerationStatus("");
   if (!navigator.mediaDevices?.getUserMedia) {
     setCameraStatus("请用 localhost 或 HTTPS 打开展台，或改用下方的上传入口。", true);
     cameraStart.focus();
@@ -167,13 +178,16 @@ cameraStop.addEventListener("click", () => {
 for (const event of ["loadeddata", "canplay", "playing", "emptied"]) {
   video.addEventListener(event, updateCaptureButton);
 }
-window.addEventListener("pagehide", stopCamera);
+window.addEventListener("pagehide", () => {
+  stopCamera();
+  if (generation) cancelGeneration();
+});
 
 capture.addEventListener("click", () => {
   if (capture.disabled) return;
-  let analysis;
+  let frame;
   try {
-    analysis = readPhoto(video, video.videoWidth, video.videoHeight);
+    frame = photoForAnalysis(video, video.videoWidth, video.videoHeight);
   } catch {
     setCameraStatus("暂时无法读取画面，请再按一次拍照。", true);
     return;
@@ -181,10 +195,8 @@ capture.addEventListener("click", () => {
   stopCamera();
   form.reset();
   clearSource();
-  source = { ...analysis, kind: "camera" };
-  setStatus("已从本次拍摄的画面提取配色。");
-  showPalette(source.colors);
-  revealFlower();
+  source = { kind: "camera" };
+  void generateFromPhoto(frame, "auto", null);
 });
 
 photo.addEventListener("change", async () => {
@@ -214,7 +226,7 @@ photo.addEventListener("change", async () => {
     await image.decode();
     if (currentUpload !== uploadSequence) return;
     const analysis = readPhoto(image);
-    source = { ...analysis, kind: "upload" };
+    source = { ...analysis, kind: "upload", image };
     thumbnail.src = url;
     thumbnail.hidden = false;
     get("upload-title").textContent = "更换照片";
@@ -234,6 +246,7 @@ get("sample").addEventListener("click", () => {
   source = { colors: sampleColors, mood: "sharp", reason: "示例选用有棱角的花形", kind: "sample" };
   setStatus("正在使用示例配色：靛蓝、暖橙、米色。");
   showPalette(source.colors);
+  get("reveal-label").textContent = "查看本地示例";
 });
 
 function renderReceipt(flower, main, accent) {
@@ -242,37 +255,109 @@ function renderReceipt(flower, main, accent) {
   get("receipt-poem").textContent = flower.poem;
 }
 
-function revealFlower() {
-  if (!source) return;
-
-  const data = new FormData(form);
-  const choice = data.get("mood");
+function showLocalExample(choice, color) {
   const auto = choice === "auto";
   const mood = moods[auto ? source.mood : choice];
   const { flower } = mood;
-  const main = data.get("color") ?? source.colors[0];
+  const main = color ?? source.colors[0];
   const accent = source.colors.find(color => color !== main) ?? main;
-  const sample = source.kind === "sample";
-  const colorSource = sample ? "示例配色" : "照片";
 
   edition += 1;
   setPlate(flower, main, accent, edition);
-  get("result-source").textContent = sample ? "示例配色" : "由照片配色";
+  get("result-source").textContent = "本地示例";
   get("result-name").textContent = `${flower.common} · ${flower.latin}`;
   const gesture = auto ? source.reason : `你选了「${mood.label}」`;
-  get("why").textContent = `${gesture}，对应${flower.gesture}。花瓣用了${colorSource}里你保留的那一色。`;
+  get("why").textContent = `${gesture}，对应${flower.gesture}。花瓣用了示例配色里你保留的那一色。`;
   get("poem-line").textContent = flower.poem;
-  get("retake").hidden = source.kind !== "camera";
   renderReceipt(flower, main, accent);
+  showResult();
+}
+
+function showResult() {
+  get("retake").hidden = source.kind !== "camera";
+  get("edit").hidden = source.kind === "camera";
   form.hidden = true;
   result.hidden = false;
   get("result-name").focus({ preventScroll: true });
   specimen.scrollIntoView({ block: "nearest" });
 }
 
+function setGenerationStatus(message, error = false) {
+  generationStatus.textContent = message;
+  generationStatus.dataset.error = String(error);
+}
+
+function setGenerating(active) {
+  generatingView.hidden = !active;
+  form.hidden = active;
+  if (active) get("cancel-generation").focus();
+}
+
+function cancelGeneration() {
+  generation?.abort();
+  generation = null;
+  setGenerating(false);
+}
+
+async function generateFromPhoto(photoData, mood, color) {
+  const controller = new AbortController();
+  generation = controller;
+  setGenerationStatus("");
+  setGenerating(true);
+
+  try {
+    const { brief, image: imageUrl } = await requestFlower(photoData, mood, color, controller.signal);
+    const { image, paper } = await flowerPrint(imageUrl, brief.title);
+    if (generation !== controller) return;
+
+    edition += 1;
+    image.classList.add("arriving");
+    specimen.replaceChildren(image);
+    get("plate-latin").textContent = brief.species;
+    get("plate-common").textContent = brief.title;
+    setPlateState(edition);
+    get("result-source").textContent = "AI 生成 · 由照片转译";
+    get("result-name").textContent = brief.title;
+    get("why").textContent = brief.why;
+    get("poem-line").textContent = brief.flower_language;
+    get("receipt-art").replaceChildren(paper);
+    get("receipt-name").textContent = `${brief.title} / ${brief.species}`;
+    get("receipt-poem").textContent = brief.flower_language;
+    setGenerating(false);
+    showResult();
+  } catch (error) {
+    if (generation !== controller) return;
+    setGenerating(false);
+    const retry = source.kind === "camera" ? "请重新开启摄像头拍摄。" : "可直接重新生成。";
+    setGenerationStatus(`${error.message} ${retry}`, true);
+    (source.kind === "camera" ? cameraStart : reveal).focus();
+  } finally {
+    if (generation === controller) generation = null;
+  }
+}
+
 form.addEventListener("submit", event => {
   event.preventDefault();
-  revealFlower();
+  if (!source || generation || source.kind === "camera") return;
+  const data = new FormData(form);
+  const mood = data.get("mood") ?? "auto";
+  const color = data.get("color");
+  if (source.kind === "sample") {
+    showLocalExample(mood, color);
+    return;
+  }
+  try {
+    const { image } = source;
+    void generateFromPhoto(photoForAnalysis(image, image.naturalWidth, image.naturalHeight), mood, color);
+  } catch {
+    setGenerationStatus("无法准备这张照片，请重新选择。", true);
+  }
+});
+
+get("cancel-generation").addEventListener("click", () => {
+  cancelGeneration();
+  setGenerationStatus("已结束本次等待。");
+  (source.kind === "camera" ? cameraStart : reveal).focus();
 });
 
 get("edit").addEventListener("click", () => {

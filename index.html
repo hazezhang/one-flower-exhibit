@@ -42,7 +42,7 @@
             <button id="camera-stop" class="text-button" type="button" hidden>关闭摄像头</button>
             <p id="camera-status" class="status" role="status"></p>
           </div>
-          <p id="privacy" class="hint">只在按下拍照时读取当前画面，照片在本机处理。</p>
+          <p id="privacy" class="hint">点击生成后，会把拍下的一帧或选中的照片发送给 AI 理解服务。实时取景留在展台。</p>
           <div id="upload-source" class="source">
             <div class="section-title"><label for="photo">选择一张照片</label><button id="sample" class="text-button" type="button">试用示例配色</button></div>
             <label class="upload" for="photo">
@@ -68,8 +68,15 @@
               <label class="auto"><input name="mood" type="radio" value="auto" checked><span>由画面决定</span></label>
             </div>
           </fieldset>
-          <button id="reveal" class="primary" type="submit" disabled><span>看见这朵花</span><span aria-hidden="true">↗</span></button>
+          <button id="reveal" class="primary" type="submit" disabled><span id="reveal-label">生成这朵花</span><span aria-hidden="true">↗</span></button>
         </form>
+
+        <section id="generating-view" class="generation" hidden aria-labelledby="generating-title">
+          <h2 id="generating-title">正在生成你的花</h2>
+          <p>正在理解画面并绘制一朵花，生成完成后会自动显示。</p>
+          <button id="cancel-generation" class="text-button" type="button">取消生成</button>
+        </section>
+        <p id="generation-status" class="status" role="status"></p>
 
         <section id="result" aria-labelledby="result-name" hidden>
           <p id="result-source" class="hint"></p>
