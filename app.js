@@ -12,10 +12,19 @@ const reveal = get("reveal");
 const result = get("result");
 const status = get("status");
 const specimen = get("specimen");
+const video = get("camera-preview");
+const cameraStart = get("camera-start");
+const capture = get("camera-capture");
+const cameraStop = get("camera-stop");
+const cameraStatus = get("camera-status");
+const uploadSource = get("upload-source");
+const moodOptions = get("mood-options");
 
 let source = null;
 let activeUrl = null;
 let uploadSequence = 0;
+let stream = null;
+let cameraSequence = 0;
 let edition = 0;
 
 function setStatus(message, error = false) {
@@ -67,9 +76,121 @@ function showPalette(colors) {
   reveal.disabled = false;
 }
 
+function setCameraStatus(message, error = false) {
+  cameraStatus.textContent = message;
+  cameraStatus.dataset.error = String(error);
+}
+
+function showCamera(active) {
+  get("flower-plate").hidden = active;
+  get("camera-plate").hidden = !active;
+  cameraStart.hidden = active;
+  capture.hidden = !active;
+  cameraStop.hidden = !active;
+  uploadSource.hidden = active;
+  moodOptions.hidden = active;
+  reveal.hidden = active;
+}
+
+function stopCamera() {
+  cameraSequence += 1;
+  const previousStream = stream;
+  stream = null;
+  video.srcObject = null;
+  previousStream?.getTracks().forEach(track => track.stop());
+  capture.disabled = true;
+  showCamera(false);
+  setCameraStatus("");
+}
+
+function updateCaptureButton() {
+  const ready = Boolean(stream && video.readyState >= 2 && video.videoWidth && video.videoHeight);
+  const hadFocusDuringStartup = capture.disabled && document.activeElement === cameraStop;
+  capture.disabled = !ready;
+  if (ready) {
+    setCameraStatus("");
+    if (hadFocusDuringStartup) capture.focus();
+  }
+}
+
+async function startCamera() {
+  stopCamera();
+  if (!navigator.mediaDevices?.getUserMedia) {
+    setCameraStatus("请用 localhost 或 HTTPS 打开展台，或改用下方的上传入口。", true);
+    cameraStart.focus();
+    return;
+  }
+
+  const sequence = cameraSequence;
+  showCamera(true);
+  cameraStop.focus();
+  setCameraStatus("等待摄像头启动…");
+  try {
+    const incoming = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: { width: { ideal: 1280 }, height: { ideal: 960 } },
+    });
+    if (sequence !== cameraSequence) {
+      incoming.getTracks().forEach(track => track.stop());
+      return;
+    }
+    stream = incoming;
+    const track = incoming.getVideoTracks()[0];
+    track.addEventListener("ended", () => {
+      if (stream !== incoming) return;
+      stopCamera();
+      setCameraStatus("摄像头已断开。请检查连接后重新开启，或上传照片。", true);
+      cameraStart.focus();
+    });
+    video.srcObject = stream;
+    await video.play();
+    if (sequence === cameraSequence) updateCaptureButton();
+  } catch (error) {
+    if (sequence !== cameraSequence) return;
+    stopCamera();
+    const message = {
+      NotAllowedError: "浏览器未允许使用摄像头。可以在站点设置里允许，或上传照片。",
+      NotFoundError: "没有找到摄像头。请检查连接，或上传照片。",
+      NotReadableError: "摄像头无法打开。请检查设备或关闭占用摄像头的软件后重试。",
+    }[error.name];
+    setCameraStatus(message ?? "摄像头启动失败，请重试或上传照片。", true);
+    cameraStart.focus();
+  }
+}
+
+cameraStart.addEventListener("click", startCamera);
+cameraStop.addEventListener("click", () => {
+  stopCamera();
+  cameraStart.focus();
+});
+
+for (const event of ["loadeddata", "canplay", "playing", "emptied"]) {
+  video.addEventListener(event, updateCaptureButton);
+}
+window.addEventListener("pagehide", stopCamera);
+
+capture.addEventListener("click", () => {
+  if (capture.disabled) return;
+  let analysis;
+  try {
+    analysis = readPhoto(video, video.videoWidth, video.videoHeight);
+  } catch {
+    setCameraStatus("暂时无法读取画面，请再按一次拍照。", true);
+    return;
+  }
+  stopCamera();
+  form.reset();
+  clearSource();
+  source = { ...analysis, kind: "camera" };
+  setStatus("已从本次拍摄的画面提取配色。");
+  showPalette(source.colors);
+  revealFlower();
+});
+
 photo.addEventListener("change", async () => {
   const file = photo.files[0];
   if (!file) return;
+  stopCamera();
   clearSource();
   photo.value = "";
   const currentUpload = uploadSequence;
@@ -93,7 +214,7 @@ photo.addEventListener("change", async () => {
     await image.decode();
     if (currentUpload !== uploadSequence) return;
     const analysis = readPhoto(image);
-    source = { ...analysis, sample: false };
+    source = { ...analysis, kind: "upload" };
     thumbnail.src = url;
     thumbnail.hidden = false;
     get("upload-title").textContent = "更换照片";
@@ -108,8 +229,9 @@ photo.addEventListener("change", async () => {
 });
 
 get("sample").addEventListener("click", () => {
+  stopCamera();
   clearSource();
-  source = { colors: sampleColors, mood: "sharp", reason: "示例选用有棱角的花形", sample: true };
+  source = { colors: sampleColors, mood: "sharp", reason: "示例选用有棱角的花形", kind: "sample" };
   setStatus("正在使用示例配色：靛蓝、暖橙、米色。");
   showPalette(source.colors);
 });
@@ -120,8 +242,7 @@ function renderReceipt(flower, main, accent) {
   get("receipt-poem").textContent = flower.poem;
 }
 
-form.addEventListener("submit", event => {
-  event.preventDefault();
+function revealFlower() {
   if (!source) return;
 
   const data = new FormData(form);
@@ -131,20 +252,27 @@ form.addEventListener("submit", event => {
   const { flower } = mood;
   const main = data.get("color") ?? source.colors[0];
   const accent = source.colors.find(color => color !== main) ?? main;
-  const colorSource = source.sample ? "示例配色" : "照片";
+  const sample = source.kind === "sample";
+  const colorSource = sample ? "示例配色" : "照片";
 
   edition += 1;
   setPlate(flower, main, accent, edition);
-  get("result-source").textContent = source.sample ? "示例配色" : "由照片配色";
+  get("result-source").textContent = sample ? "示例配色" : "由照片配色";
   get("result-name").textContent = `${flower.common} · ${flower.latin}`;
   const gesture = auto ? source.reason : `你选了「${mood.label}」`;
   get("why").textContent = `${gesture}，对应${flower.gesture}。花瓣用了${colorSource}里你保留的那一色。`;
   get("poem-line").textContent = flower.poem;
+  get("retake").hidden = source.kind !== "camera";
   renderReceipt(flower, main, accent);
   form.hidden = true;
   result.hidden = false;
   get("result-name").focus({ preventScroll: true });
   specimen.scrollIntoView({ block: "nearest" });
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  revealFlower();
 });
 
 get("edit").addEventListener("click", () => {
@@ -155,7 +283,8 @@ get("edit").addEventListener("click", () => {
 
 get("receipt-open").addEventListener("click", () => dialog.showModal());
 get("print").addEventListener("click", () => window.print());
-get("reset").addEventListener("click", () => {
+function resetSession() {
+  stopCamera();
   form.reset();
   clearSource();
   result.hidden = true;
@@ -164,7 +293,18 @@ get("reset").addEventListener("click", () => {
   get("receipt-name").textContent = "";
   get("receipt-poem").textContent = "";
   setPlate(moods.sharp.flower, ...sampleColors.slice(0, 2));
-  photo.focus();
+}
+
+get("retake").addEventListener("click", () => {
+  resetSession();
+  void startCamera();
+});
+
+get("reset").addEventListener("click", () => {
+  const useCamera = source?.kind === "camera";
+  resetSession();
+  if (useCamera) void startCamera();
+  else cameraStart.focus();
 });
 
 setPlate(moods.sharp.flower, ...sampleColors.slice(0, 2));

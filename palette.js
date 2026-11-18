@@ -75,12 +75,12 @@ export function analysePixels({ data, width, height }) {
   return { colors: distinct.map(hex), mood, reason };
 }
 
-export function readPhoto(image) {
+export function readPhoto(image, width = image.naturalWidth, height = image.naturalHeight) {
   const size = 128;
-  const scale = Math.min(1, size / Math.max(image.naturalWidth, image.naturalHeight));
+  const scale = Math.min(1, size / Math.max(width, height));
   const canvas = document.createElement("canvas");
-  canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
-  canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+  canvas.width = Math.max(1, Math.round(width * scale));
+  canvas.height = Math.max(1, Math.round(height * scale));
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("当前浏览器无法读取照片颜色。");
   context.drawImage(image, 0, 0, canvas.width, canvas.height);

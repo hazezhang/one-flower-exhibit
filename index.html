@@ -16,13 +16,18 @@
     </header>
 
     <main class="layout">
-      <figure class="plate" aria-labelledby="plate-caption">
+      <figure id="flower-plate" class="plate" aria-labelledby="plate-caption">
         <div class="plate-top"><span>BOTANICAL STUDY</span><span id="plate-index">PLATE 01</span></div>
         <div id="specimen" class="specimen"></div>
         <figcaption id="plate-caption" class="plate-caption">
           <span class="plate-name"><i id="plate-latin">Dahlia</i><span id="plate-common">大丽花</span></span>
           <span id="plate-state">花形示例</span>
         </figcaption>
+      </figure>
+      <figure id="camera-plate" class="plate camera-plate" aria-labelledby="camera-caption" hidden>
+        <div class="plate-top"><span>PORTRAIT STUDIO</span><span>实时取景</span></div>
+        <video id="camera-preview" autoplay muted playsinline aria-label="摄像头实时画面"></video>
+        <figcaption id="camera-caption" class="plate-caption">站到镜头前，准备好就按「拍照并生成」。</figcaption>
       </figure>
 
       <section class="studio" aria-labelledby="studio-heading">
@@ -31,7 +36,14 @@
           <p>一张照片，一朵花，一句带走的花语。</p>
         </div>
         <form id="flower-form">
-          <div class="source">
+          <div class="camera-controls" aria-describedby="privacy">
+            <button id="camera-start" class="primary" type="button"><span>开启摄像头</span><span aria-hidden="true">↗</span></button>
+            <button id="camera-capture" class="primary" type="button" hidden disabled><span>拍照并生成</span><span aria-hidden="true">↗</span></button>
+            <button id="camera-stop" class="text-button" type="button" hidden>关闭摄像头</button>
+            <p id="camera-status" class="status" role="status"></p>
+          </div>
+          <p id="privacy" class="hint">只在按下拍照时读取当前画面，照片在本机处理。</p>
+          <div id="upload-source" class="source">
             <div class="section-title"><label for="photo">选择一张照片</label><button id="sample" class="text-button" type="button">试用示例配色</button></div>
             <label class="upload" for="photo">
               <img id="thumbnail" alt="" hidden>
@@ -39,7 +51,6 @@
               <span><strong id="upload-title">上传照片</strong><small id="upload-detail">JPEG、PNG、WebP 或 AVIF · 最多 20 MB</small></span>
               <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" aria-describedby="privacy">
             </label>
-            <p id="privacy" class="hint">照片仅在本机处理。</p>
             <p id="status" class="status" role="status"></p>
             <fieldset id="palette-group" hidden>
               <legend>保留一色</legend>
@@ -47,7 +58,7 @@
             </fieldset>
           </div>
 
-          <fieldset class="moods">
+          <fieldset id="mood-options" class="moods">
             <legend>你想让这朵花是什么感觉？</legend>
             <div class="choices">
               <label><input name="mood" type="radio" value="airy"><span>轻盈</span></label>
@@ -71,6 +82,7 @@
           <div class="result-actions">
             <button id="receipt-open" type="button" class="primary"><span>预览小票</span><span aria-hidden="true">↗</span></button>
             <button id="edit" type="button" class="text-button">调整这朵花</button>
+            <button id="retake" type="button" class="text-button" hidden>重新拍照</button>
             <button id="reset" type="button" class="text-button">开始下一朵</button>
           </div>
         </section>
