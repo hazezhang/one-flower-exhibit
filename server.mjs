@@ -165,8 +165,8 @@ const server = createServer(async (request, response) => {
   const asset = catalog.assets.get(pathname);
   if (request.method === "GET" && asset) {
     try {
-      const content = await readFile(asset);
-      response.writeHead(200, { "Content-Type": "image/png", "Cache-Control": "no-cache" });
+      const content = await readFile(asset[0]);
+      response.writeHead(200, { "Content-Type": asset[1], "Cache-Control": "no-cache" });
       return response.end(content);
     } catch {
       return json(response, 404, { message: "花材图片当前不可用。" });

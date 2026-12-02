@@ -1,7 +1,7 @@
 import { demoFlowers, flowerGraphic, moods, sampleColors } from "./flowers.js";
 import { readPhoto } from "./palette.js";
 import { photoFrame, requestProfile } from "./ai.js";
-import { matchingExplanation, rankFlowers } from "./matching.mjs";
+import { matchingExplanation, rankFlowerVariants, rankFlowers } from "./matching.mjs";
 
 const get = id => document.getElementById(id);
 const form = get("flower-form");
@@ -276,15 +276,17 @@ function loadArtwork(url, description) {
 
 async function chooseArtwork(flowers, profile, mood, color, signal) {
   for (const flower of rankFlowers(flowers, profile, mood, color)) {
-    signal.throwIfAborted();
-    try {
-      const [image, paper] = await Promise.all([
-        loadArtwork(flower.colorImage, flower.name),
-        loadArtwork(flower.printImage, flower.name + "的黑白图"),
-      ]);
-      return { flower, image, paper };
-    } catch {
-      // A missing or corrupt image should not prevent the next candidate from being shown.
+    for (const variant of rankFlowerVariants(flower, profile, color)) {
+      signal.throwIfAborted();
+      try {
+        const [image, paper] = await Promise.all([
+          loadArtwork(variant.colorImage, flower.name),
+          loadArtwork(variant.printImage, flower.name + "的黑白图"),
+        ]);
+        return { flower, image, paper };
+      } catch {
+        // A missing image should not prevent another version or flower from being shown.
+      }
     }
   }
   signal.throwIfAborted();

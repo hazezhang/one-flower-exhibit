@@ -33,14 +33,27 @@ function similarity(left, right) {
   return 1 - Math.hypot(r - s, g - t, b - u) / Math.sqrt(3 * 255 ** 2);
 }
 
-function score(flower, profile, mood, color) {
+function paletteScore(colors, profile, color) {
   const [main, secondary, accent] = [...new Set([color, ...profile.colors].filter(Boolean))];
-  const [flowerMain, flowerSecondary, flowerAccent] = flower.colors;
-  const paletteScore =
+  const [flowerMain, flowerSecondary, flowerAccent] = colors;
+  return (
     5 * similarity(main, flowerMain) +
     (secondary && flowerSecondary ? 2 * similarity(secondary, flowerSecondary) : 0) +
-    (accent && flowerAccent ? similarity(accent, flowerAccent) : 0);
-  return paletteScore +
+    (accent && flowerAccent ? similarity(accent, flowerAccent) : 0));
+}
+
+export function rankFlowerVariants(flower, profile, color = null) {
+  const variants = flower.variants?.length ? flower.variants :
+    [{ colorImage: flower.colorImage, printImage: flower.printImage, colors: flower.colors }];
+  return variants.map((variant, index) => ({ variant, index, score: paletteScore(variant.colors, profile, color) }))
+    .sort((left, right) => right.score - left.score || left.index - right.index)
+    .map(({ variant }) => variant);
+}
+
+function score(flower, profile, mood, color) {
+  const artworkScore = Math.max(...rankFlowerVariants(flower, profile, color)
+    .map(variant => paletteScore(variant.colors, profile, color)));
+  return artworkScore +
     (flower.moods.includes(mood === "auto" ? profile.mood : mood) ? (mood === "auto" ? 3 : 8) : 0) +
     (flower.textures.includes(profile.texture) ? 7 : 0) +
     (flower.shapes.includes(profile.shape) ? 4 : 0);

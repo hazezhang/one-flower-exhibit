@@ -6,6 +6,18 @@ const manifest = new URL("flowers.json", catalogDirectory);
 const validId = /^F\d{3}$/;
 const pngHeader = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]);
 const nonempty = text => typeof text === "string" && text.trim().length > 0;
+const variantDirectory = new URL("color-variants-v1/", catalogDirectory);
+
+async function loadVariants(issues) {
+  try {
+    const rows = JSON.parse(await readFile(new URL("manifest.json", variantDirectory), "utf8"));
+    if (!Array.isArray(rows)) throw new Error("版本清单不是数组");
+    return new Map(rows.map(row => [row.id, row]));
+  } catch (error) {
+    if (error.code !== "ENOENT") issues.push(`无法读取彩稿版本清单：${error.message}`);
+    return new Map();
+  }
+}
 
 function tagged(values, labels) {
   return Array.isArray(values) && values.length > 0 &&
@@ -47,6 +59,7 @@ export async function loadCatalog() {
 
   const flowers = [], pending = [], issues = [];
   const assets = new Map();
+  const variantsById = await loadVariants(issues);
   const counts = new Map();
   for (const row of records) counts.set(row?.id, (counts.get(row?.id) ?? 0) + 1);
 
@@ -92,12 +105,31 @@ export async function loadCatalog() {
 
     const colorImage = "/catalog/" + colorName;
     const printImage = "/catalog/" + printName;
-    assets.set(colorImage, new URL(colorName, catalogDirectory));
-    assets.set(printImage, new URL(printName, catalogDirectory));
+    assets.set(colorImage, [new URL(colorName, catalogDirectory), "image/png"]);
+    assets.set(printImage, [new URL(printName, catalogDirectory), "image/png"]);
+    const variants = [{ colorImage, colors: row.colors, printImage }];
+    const variantRecord = variantsById.get(id);
+    if (Array.isArray(variantRecord?.artworks)) {
+      for (const artwork of variantRecord.artworks) {
+        const source = artwork?.source;
+        if (source === variantRecord.selected) continue;
+        if (typeof source !== "string" || !/^\d{1,2} [^/\\]+\.(?:jpe?g|png|webp)$/i.test(source) ||
+            !Array.isArray(artwork.colors) || artwork.colors.length < 1 || artwork.colors.length > 3 ||
+            !artwork.colors.every(value => typeof value === "string" && hexColor.test(value))) {
+          issues.push(`${id} 的彩稿版本字段无效`);
+          continue;
+        }
+        const extension = source.split(".").at(-1).toLowerCase();
+        const mime = extension === "webp" ? "image/webp" : extension === "png" ? "image/png" : "image/jpeg";
+        const image = `/catalog/color-variants-v1/${encodeURIComponent(source)}`;
+        assets.set(image, [new URL(source, variantDirectory), mime]);
+        variants.push({ colorImage: image, colors: artwork.colors, printImage });
+      }
+    }
     flowers.push({
       id, name: row.name, anchor: row.anchor, moods: row.moods, textures: row.textures,
       shapes: row.shapes, colors: row.colors, flowerLanguage: row.flowerLanguage,
-      excerpt, colorImage, printImage,
+      excerpt, colorImage, printImage, variants,
     });
   }
   return { flowers, assets, pending, issues };

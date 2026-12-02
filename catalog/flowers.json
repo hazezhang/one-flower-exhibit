@@ -13,7 +13,10 @@
     ],
     "cues": "漆皮、皮革、亮缎、大块反光",
     "anchor": "心形佛焰苞、突出肉穗、蜡质高光",
-    "referenceColors": "红、粉、白、绿、酒红或巧克力色"
+    "referenceColors": "红、粉、白、绿、酒红或巧克力色",
+    "colors": [
+      "#a61d25"
+    ]
   },
   {
     "id": "F002",
@@ -31,7 +34,10 @@
     ],
     "cues": "光滑面料、单侧翻领、卷边",
     "anchor": "单侧卷曲、漏斗形、连续曲面",
-    "referenceColors": "白、黄、橙、粉、紫、深紫"
+    "referenceColors": "白、黄、橙、粉、紫、深紫",
+    "colors": [
+      "#d98cba"
+    ]
   },
   {
     "id": "F003",
@@ -49,7 +55,10 @@
     ],
     "cues": "丝缎、左右对称、局部异色",
     "anchor": "宽瓣、双侧对称、突出唇瓣",
-    "referenceColors": "白、粉、紫红、淡黄或带斑点"
+    "referenceColors": "白、粉、紫红、淡黄或带斑点",
+    "colors": [
+      "#eee7d8"
+    ]
   },
   {
     "id": "F004",
@@ -67,13 +76,17 @@
     ],
     "cues": "奶白、整洁叠层、深浅鲜明",
     "anchor": "厚实叠瓣、紧凑花心、亮绿叶",
-    "referenceColors": "白或奶油白配深绿"
+    "referenceColors": "白或奶油白配深绿",
+    "colors": [
+      "#eee9d7"
+    ]
   },
   {
     "id": "F005",
-    "name": "广玉兰叶",
+    "name": "广玉兰",
     "textures": [
-      "glossy"
+      "glossy",
+      "layered"
     ],
     "shapes": [
       "cupped"
@@ -81,9 +94,12 @@
     "moods": [
       "open"
     ],
-    "cues": "皮革、厚缎、正反面异色",
-    "anchor": "厚椭圆叶、亮面、棕绒背面",
-    "referenceColors": "深绿和棕褐"
+    "cues": "奶白色叠瓣、厚缎光泽、深绿叶片",
+    "anchor": "厚实白瓣、层层展开、中央花蕊",
+    "referenceColors": "奶白配深绿",
+    "colors": [
+      "#eee7d2"
+    ]
   },
   {
     "id": "F006",
@@ -101,7 +117,10 @@
     ],
     "cues": "精纺、平整棉料、收拢长廓形",
     "anchor": "杯形花头、光滑大瓣、长茎",
-    "referenceColors": "白、黄、橙、粉、红、紫、深紫"
+    "referenceColors": "白、黄、橙、粉、红、紫、深紫",
+    "colors": [
+      "#d1c3a1"
+    ]
   },
   {
     "id": "F007",
@@ -119,7 +138,10 @@
     ],
     "cues": "浅色大块面、深色视觉焦点",
     "anchor": "宽薄瓣、深花心、内外色差",
-    "referenceColors": "白、粉、红、紫或蓝紫配深花心"
+    "referenceColors": "白、粉、红、紫或蓝紫配深花心",
+    "colors": [
+      "#eee9e5"
+    ]
   },
   {
     "id": "F008",
@@ -136,7 +158,10 @@
     ],
     "cues": "明快纯色、平展圆形、中心焦点",
     "anchor": "圆盘、放射长瓣、对比花心",
-    "referenceColors": "白、黄、橙、粉、红、珊瑚"
+    "referenceColors": "白、黄、橙、粉、红、珊瑚",
+    "colors": [
+      "#e96522"
+    ]
   },
   {
     "id": "F009",
@@ -154,7 +179,10 @@
     ],
     "cues": "大块暖色、厚实、明暗对比",
     "anchor": "大花盘、放射花瓣、粗直茎",
-    "referenceColors": "亮黄、金黄、橙黄或酒红"
+    "referenceColors": "亮黄、金黄、橙黄或酒红",
+    "colors": [
+      "#e8bb25"
+    ]
   },
   {
     "id": "F010",
@@ -172,7 +200,10 @@
     ],
     "cues": "灰调、圆形重复、疏朗",
     "anchor": "圆或卵形叶、重复叶序、粉哑叶面",
-    "referenceColors": "银灰绿、蓝灰绿或干燥灰褐"
+    "referenceColors": "银灰绿、蓝灰绿或干燥灰褐",
+    "colors": [
+      "#adb9b0"
+    ]
   },
   {
     "id": "F011",
@@ -190,7 +221,10 @@
     ],
     "cues": "硬挺、尖领、外展衣袖",
     "anchor": "六枚花被、外展尖瓣、长花药",
-    "referenceColors": "白、粉、黄、橙、红或带斑点"
+    "referenceColors": "白、粉、黄、橙、红或带斑点",
+    "colors": [
+      "#8d9573"
+    ]
   },
   {
     "id": "F012",
@@ -207,7 +241,10 @@
     ],
     "cues": "西装剪裁、斜向尖角、撞色",
     "anchor": "鸟喙状苞片、尖角、明确朝向",
-    "referenceColors": "橙和蓝紫配绿"
+    "referenceColors": "橙和蓝紫配绿",
+    "colors": [
+      "#d4d2c4"
+    ]
   },
   {
     "id": "F013",
@@ -226,7 +263,10 @@
     ],
     "cues": "规则褶裥、几何、紧密对称",
     "anchor": "球状花头、规则瓣序、密集放射",
-    "referenceColors": "白、黄、橙、粉、红、紫、酒红"
+    "referenceColors": "白、黄、橙、粉、红、紫、酒红",
+    "colors": [
+      "#ded8c4"
+    ]
   },
   {
     "id": "F014",
@@ -244,7 +284,10 @@
     ],
     "cues": "圆形体积、长直线、细点阵",
     "anchor": "球形花序、星状小花、直花葶",
-    "referenceColors": "紫、淡紫、白"
+    "referenceColors": "紫、淡紫、白",
+    "colors": [
+      "#8b9d4c"
+    ]
   },
   {
     "id": "F015",
@@ -262,7 +305,10 @@
     ],
     "cues": "羊毛、抓绒、银灰、细碎边缘",
     "anchor": "银白绒毛叶、深裂叶缘",
-    "referenceColors": "银白、浅灰、灰绿"
+    "referenceColors": "银白、浅灰、灰绿",
+    "colors": [
+      "#d5bd35"
+    ]
   },
   {
     "id": "F016",
@@ -279,7 +325,10 @@
     ],
     "cues": "马海毛、羊绒、短绒、厚实块面",
     "anchor": "厚软椭圆叶、密集细绒毛",
-    "referenceColors": "银灰、灰绿、浅灰白"
+    "referenceColors": "银灰、灰绿、浅灰白",
+    "colors": [
+      "#8b7297"
+    ]
   },
   {
     "id": "F017",
@@ -296,25 +345,32 @@
     ],
     "cues": "毛绒小团、柔软圆头、细线",
     "anchor": "卵圆绒毛穗、细长茎",
-    "referenceColors": "米白、奶油、浅麦"
+    "referenceColors": "米白、奶油、浅麦",
+    "colors": [
+      "#cbb99d"
+    ]
   },
   {
     "id": "F018",
-    "name": "棉花枝",
+    "name": "鸢尾",
     "textures": [
-      "fuzzy"
+      "smooth",
+      "sheer"
     ],
     "shapes": [
-      "round",
-      "branching"
+      "spread",
+      "angular"
     ],
     "moods": [
-      "airy",
-      "bright"
+      "open",
+      "sharp"
     ],
-    "cues": "白色棉绒、羽绒、深色骨架",
-    "anchor": "纤维团、深色果壳、木质枝",
-    "referenceColors": "白或奶白配棕褐"
+    "cues": "柔薄花瓣、起伏褶边、紫色或黄色撞色",
+    "anchor": "三片外垂花瓣、直立内瓣、细长茎",
+    "referenceColors": "紫、蓝紫、黄或奶白配绿",
+    "colors": [
+      "#6036ab"
+    ]
   },
   {
     "id": "F019",
@@ -333,7 +389,10 @@
     ],
     "cues": "丝绒、缎面、卷曲装饰、层叠领口",
     "anchor": "螺旋花心、层叠圆瓣、杯形",
-    "referenceColors": "白、奶油、黄、橙、粉、红、酒红"
+    "referenceColors": "白、奶油、黄、橙、粉、红、酒红",
+    "colors": [
+      "#df8537"
+    ]
   },
   {
     "id": "F020",
@@ -352,7 +411,10 @@
     ],
     "cues": "天鹅绒、灯芯绒、密集曲褶",
     "anchor": "脑回状褶皱、不规则冠形、绒面",
-    "referenceColors": "红、酒红、粉、紫红、黄、橙"
+    "referenceColors": "红、酒红、粉、紫红、黄、橙",
+    "colors": [
+      "#a02158"
+    ]
   },
   {
     "id": "F021",
@@ -369,7 +431,10 @@
     ],
     "cues": "绒面、双色或三色分区、深色中心",
     "anchor": "宽瓣、平展、中央深斑",
-    "referenceColors": "黄、白、紫、蓝紫、酒红或近黑深紫"
+    "referenceColors": "黄、白、紫、蓝紫、酒红或近黑深紫",
+    "colors": [
+      "#ae293d"
+    ]
   },
   {
     "id": "F022",
@@ -387,7 +452,10 @@
     ],
     "cues": "雪纺、欧根纱、轻薄裙摆、留白",
     "anchor": "轻薄花瓣、疏朗结构、细茎细叶",
-    "referenceColors": "白、粉、玫红或黄橙"
+    "referenceColors": "白、粉、玫红或黄橙",
+    "colors": [
+      "#e6e6dd"
+    ]
   },
   {
     "id": "F023",
@@ -405,7 +473,10 @@
     ],
     "cues": "薄纱、半透明褶皱、轻薄边缘",
     "anchor": "纸质薄瓣、浅褶、细茎",
-    "referenceColors": "红、粉、白或双色"
+    "referenceColors": "红、粉、白或双色",
+    "colors": [
+      "#d12b23"
+    ]
   },
   {
     "id": "F024",
@@ -424,7 +495,10 @@
     ],
     "cues": "飘带、轻纱、褶边、弯曲细线",
     "anchor": "蝶形褶瓣、轻薄花面、卷须",
-    "referenceColors": "白、粉、紫、蓝紫、酒红或双色"
+    "referenceColors": "白、粉、紫、蓝紫、酒红或双色",
+    "colors": [
+      "#b794c1"
+    ]
   },
   {
     "id": "F025",
@@ -441,7 +515,10 @@
     ],
     "cues": "细网纱、小点重复、疏朗微小单元",
     "anchor": "单枝分叉、小花点阵、枝间留白",
-    "referenceColors": "白、淡粉"
+    "referenceColors": "白、淡粉",
+    "colors": [
+      "#e7e8df"
+    ]
   },
   {
     "id": "F026",
