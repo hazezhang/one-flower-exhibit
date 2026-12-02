@@ -1,0 +1,67 @@
+export const moodsById = {
+  airy: "轻盈", open: "舒展", bright: "明亮", sharp: "有棱角",
+};
+export const textures = {
+  glossy: "连续高光", smooth: "平整哑面", structured: "挺括剪裁",
+  fuzzy: "绒面", layered: "层叠褶裥", sheer: "轻薄透感", openwork: "镂空细线",
+  rough: "粗颗粒", pearly: "珠光", ribbed: "规则纹路", fringed: "流苏纤维",
+  fleshy: "厚实饱满", unknown: "质感不明显",
+};
+export const shapes = {
+  spread: "向外展开", round: "团块轮廓", angular: "尖角轮廓", cupped: "收拢曲面",
+  linear: "纵向线条", branching: "疏朗分叉", perforated: "镂空结构",
+  repeating: "重复单元", rosette: "放射结构", unknown: "廓形不明显",
+};
+export const hexColor = /^#[0-9a-f]{6}$/i;
+
+export function isPhotoProfile(value) {
+  return Boolean(value &&
+    typeof value.mood === "string" && Object.hasOwn(moodsById, value.mood) &&
+    typeof value.texture === "string" && Object.hasOwn(textures, value.texture) &&
+    typeof value.shape === "string" && Object.hasOwn(shapes, value.shape) &&
+    Array.isArray(value.colors) && value.colors.length > 0 && value.colors.length <= 3 &&
+    value.colors.every(color => typeof color === "string" && hexColor.test(color)));
+}
+
+function rgb(hex) {
+  return [1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16));
+}
+
+function similarity(left, right) {
+  const [r, g, b] = rgb(left);
+  const [s, t, u] = rgb(right);
+  return 1 - Math.hypot(r - s, g - t, b - u) / Math.sqrt(3 * 255 ** 2);
+}
+
+function score(flower, profile, mood, color) {
+  const [main, secondary, accent] = [...new Set([color, ...profile.colors].filter(Boolean))];
+  const [flowerMain, flowerSecondary, flowerAccent] = flower.colors;
+  const paletteScore =
+    5 * similarity(main, flowerMain) +
+    (secondary && flowerSecondary ? 2 * similarity(secondary, flowerSecondary) : 0) +
+    (accent && flowerAccent ? similarity(accent, flowerAccent) : 0);
+  return paletteScore +
+    (flower.moods.includes(mood === "auto" ? profile.mood : mood) ? (mood === "auto" ? 3 : 8) : 0) +
+    (flower.textures.includes(profile.texture) ? 7 : 0) +
+    (flower.shapes.includes(profile.shape) ? 4 : 0);
+}
+
+export function rankFlowers(flowers, profile, mood = "auto", color = null) {
+  return flowers.map(flower => ({ flower, score: score(flower, profile, mood, color) }))
+    .sort((left, right) => right.score - left.score || left.flower.id.localeCompare(right.flower.id))
+    .map(({ flower }) => flower);
+}
+
+export function matchingExplanation(flower, profile, mood, localReason) {
+  const observations = [];
+  if (flower.textures.includes(profile.texture)) observations.push("服装的" + textures[profile.texture]);
+  if (flower.shapes.includes(profile.shape)) observations.push("画面的" + shapes[profile.shape]);
+  const selectedMood = mood === "auto" ? profile.mood : mood;
+  if (mood !== "auto" && flower.moods.includes(selectedMood)) {
+    observations.push("你选择的「" + moodsById[selectedMood] + "」");
+  }
+  const reason = observations.length
+    ? "这次匹配参考了" + observations.join("、") + "和照片配色。"
+    : (localReason ? localReason + "，并以照片配色参与匹配。" : "这次匹配综合了照片配色与画面气质。");
+  return reason + "这款标本的形态特征是" + flower.anchor + "。";
+}

@@ -27,7 +27,7 @@
       <figure id="camera-plate" class="plate camera-plate" aria-labelledby="camera-caption" hidden>
         <div class="plate-top"><span>PORTRAIT STUDIO</span><span>实时取景</span></div>
         <video id="camera-preview" autoplay muted playsinline aria-label="摄像头实时画面"></video>
-        <figcaption id="camera-caption" class="plate-caption">站到镜头前，准备好就按「拍照并生成」。</figcaption>
+        <figcaption id="camera-caption" class="plate-caption">站到镜头前，准备好就按「拍照并匹配」。</figcaption>
       </figure>
 
       <section class="studio" aria-labelledby="studio-heading">
@@ -38,11 +38,11 @@
         <form id="flower-form">
           <div class="camera-controls" aria-describedby="privacy">
             <button id="camera-start" class="primary" type="button"><span>开启摄像头</span><span aria-hidden="true">↗</span></button>
-            <button id="camera-capture" class="primary" type="button" hidden disabled><span>拍照并生成</span><span aria-hidden="true">↗</span></button>
+            <button id="camera-capture" class="primary" type="button" hidden disabled><span>拍照并匹配</span><span aria-hidden="true">↗</span></button>
             <button id="camera-stop" class="text-button" type="button" hidden>关闭摄像头</button>
             <p id="camera-status" class="status" role="status"></p>
           </div>
-          <p id="privacy" class="hint">点击生成后，会把拍下的一帧或选中的照片发送给 AI 理解服务。实时取景留在展台。</p>
+          <p id="privacy" class="hint">启用 AI 时，展台会发送拍下的一帧或选中的照片做视觉匹配。实时取景留在展台。</p>
           <div id="upload-source" class="source">
             <div class="section-title"><label for="photo">选择一张照片</label><button id="sample" class="text-button" type="button">试用示例配色</button></div>
             <label class="upload" for="photo">
@@ -53,7 +53,7 @@
             </label>
             <p id="status" class="status" role="status"></p>
             <fieldset id="palette-group" hidden>
-              <legend>保留一色</legend>
+              <legend>重点参考一种颜色（可选）</legend>
               <div id="palette" class="palette"></div>
             </fieldset>
           </div>
@@ -68,13 +68,13 @@
               <label class="auto"><input name="mood" type="radio" value="auto" checked><span>由画面决定</span></label>
             </div>
           </fieldset>
-          <button id="reveal" class="primary" type="submit" disabled><span id="reveal-label">生成这朵花</span><span aria-hidden="true">↗</span></button>
+          <button id="reveal" class="primary" type="submit" disabled><span id="reveal-label">匹配我的花</span><span aria-hidden="true">↗</span></button>
         </form>
 
         <section id="generating-view" class="generation" hidden aria-labelledby="generating-title">
-          <h2 id="generating-title">正在生成你的花</h2>
-          <p>正在理解画面并绘制一朵花，生成完成后会自动显示。</p>
-          <button id="cancel-generation" class="text-button" type="button">取消生成</button>
+          <h2 id="generating-title">正在匹配你的花</h2>
+          <p>展台会从花材库中挑选一款标本。</p>
+          <button id="cancel-generation" class="text-button" type="button">取消匹配</button>
         </section>
         <p id="generation-status" class="status" role="status"></p>
 
@@ -85,6 +85,11 @@
           <div class="poem">
             <span>展览花语</span>
             <p id="poem-line"></p>
+          </div>
+          <div id="result-literature" class="poem literature" hidden>
+            <span>文学摘句</span>
+            <p id="result-excerpt"></p>
+            <cite id="result-attribution"></cite>
           </div>
           <div class="result-actions">
             <button id="receipt-open" type="button" class="primary"><span>预览小票</span><span aria-hidden="true">↗</span></button>
@@ -107,6 +112,10 @@
       <div id="receipt-art" class="receipt-art"></div>
       <p id="receipt-name" class="receipt-name"></p>
       <p id="receipt-poem" class="receipt-poem"></p>
+      <div id="receipt-literature" hidden>
+        <p id="receipt-excerpt" class="receipt-poem"></p>
+        <cite id="receipt-attribution"></cite>
+      </div>
     </article>
     <button id="print" class="primary" type="button"><span>打印这朵花</span><span aria-hidden="true">↗</span></button>
   </dialog>

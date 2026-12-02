@@ -153,3 +153,7 @@ dialog::backdrop { background: #23281d90; }
   dialog::backdrop { display: none; }
   #receipt { margin: 0 auto; break-inside: avoid; }
 }
+
+.literature cite { display: block; margin-top: .2rem; color: var(--muted); font: .75rem/1.45 var(--sans); }
+#receipt-literature { margin-top: 2mm; padding-top: 1mm; border-top: .2mm solid black; }
+#receipt-attribution { display: block; font: 7.5pt/1.4 var(--sans); overflow-wrap: anywhere; }

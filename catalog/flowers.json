@@ -1,0 +1,897 @@
+[
+  {
+    "id": "F001",
+    "name": "红掌",
+    "textures": [
+      "glossy"
+    ],
+    "shapes": [
+      "cupped"
+    ],
+    "moods": [
+      "bright"
+    ],
+    "cues": "漆皮、皮革、亮缎、大块反光",
+    "anchor": "心形佛焰苞、突出肉穗、蜡质高光",
+    "referenceColors": "红、粉、白、绿、酒红或巧克力色"
+  },
+  {
+    "id": "F002",
+    "name": "马蹄莲",
+    "textures": [
+      "glossy",
+      "structured"
+    ],
+    "shapes": [
+      "cupped"
+    ],
+    "moods": [
+      "open",
+      "sharp"
+    ],
+    "cues": "光滑面料、单侧翻领、卷边",
+    "anchor": "单侧卷曲、漏斗形、连续曲面",
+    "referenceColors": "白、黄、橙、粉、紫、深紫"
+  },
+  {
+    "id": "F003",
+    "name": "蝴蝶兰",
+    "textures": [
+      "glossy",
+      "smooth"
+    ],
+    "shapes": [
+      "spread"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "丝缎、左右对称、局部异色",
+    "anchor": "宽瓣、双侧对称、突出唇瓣",
+    "referenceColors": "白、粉、紫红、淡黄或带斑点"
+  },
+  {
+    "id": "F004",
+    "name": "栀子花",
+    "textures": [
+      "smooth",
+      "layered"
+    ],
+    "shapes": [
+      "round"
+    ],
+    "moods": [
+      "airy",
+      "bright"
+    ],
+    "cues": "奶白、整洁叠层、深浅鲜明",
+    "anchor": "厚实叠瓣、紧凑花心、亮绿叶",
+    "referenceColors": "白或奶油白配深绿"
+  },
+  {
+    "id": "F005",
+    "name": "广玉兰叶",
+    "textures": [
+      "glossy"
+    ],
+    "shapes": [
+      "cupped"
+    ],
+    "moods": [
+      "open"
+    ],
+    "cues": "皮革、厚缎、正反面异色",
+    "anchor": "厚椭圆叶、亮面、棕绒背面",
+    "referenceColors": "深绿和棕褐"
+  },
+  {
+    "id": "F006",
+    "name": "郁金香",
+    "textures": [
+      "smooth"
+    ],
+    "shapes": [
+      "cupped",
+      "linear"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "精纺、平整棉料、收拢长廓形",
+    "anchor": "杯形花头、光滑大瓣、长茎",
+    "referenceColors": "白、黄、橙、粉、红、紫、深紫"
+  },
+  {
+    "id": "F007",
+    "name": "银莲花",
+    "textures": [
+      "smooth",
+      "sheer"
+    ],
+    "shapes": [
+      "spread"
+    ],
+    "moods": [
+      "bright",
+      "open"
+    ],
+    "cues": "浅色大块面、深色视觉焦点",
+    "anchor": "宽薄瓣、深花心、内外色差",
+    "referenceColors": "白、粉、红、紫或蓝紫配深花心"
+  },
+  {
+    "id": "F008",
+    "name": "非洲菊",
+    "textures": [
+      "smooth"
+    ],
+    "shapes": [
+      "round",
+      "rosette"
+    ],
+    "moods": [
+      "bright"
+    ],
+    "cues": "明快纯色、平展圆形、中心焦点",
+    "anchor": "圆盘、放射长瓣、对比花心",
+    "referenceColors": "白、黄、橙、粉、红、珊瑚"
+  },
+  {
+    "id": "F009",
+    "name": "向日葵",
+    "textures": [
+      "smooth",
+      "rough"
+    ],
+    "shapes": [
+      "round",
+      "rosette"
+    ],
+    "moods": [
+      "bright"
+    ],
+    "cues": "大块暖色、厚实、明暗对比",
+    "anchor": "大花盘、放射花瓣、粗直茎",
+    "referenceColors": "亮黄、金黄、橙黄或酒红"
+  },
+  {
+    "id": "F010",
+    "name": "尤加利／银叶桉",
+    "textures": [
+      "smooth"
+    ],
+    "shapes": [
+      "repeating",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "灰调、圆形重复、疏朗",
+    "anchor": "圆或卵形叶、重复叶序、粉哑叶面",
+    "referenceColors": "银灰绿、蓝灰绿或干燥灰褐"
+  },
+  {
+    "id": "F011",
+    "name": "百合",
+    "textures": [
+      "structured"
+    ],
+    "shapes": [
+      "angular",
+      "spread"
+    ],
+    "moods": [
+      "open",
+      "sharp"
+    ],
+    "cues": "硬挺、尖领、外展衣袖",
+    "anchor": "六枚花被、外展尖瓣、长花药",
+    "referenceColors": "白、粉、黄、橙、红或带斑点"
+  },
+  {
+    "id": "F012",
+    "name": "天堂鸟／鹤望兰",
+    "textures": [
+      "structured"
+    ],
+    "shapes": [
+      "angular"
+    ],
+    "moods": [
+      "sharp",
+      "bright"
+    ],
+    "cues": "西装剪裁、斜向尖角、撞色",
+    "anchor": "鸟喙状苞片、尖角、明确朝向",
+    "referenceColors": "橙和蓝紫配绿"
+  },
+  {
+    "id": "F013",
+    "name": "球形大丽花",
+    "textures": [
+      "structured",
+      "layered"
+    ],
+    "shapes": [
+      "round",
+      "repeating"
+    ],
+    "moods": [
+      "sharp",
+      "bright"
+    ],
+    "cues": "规则褶裥、几何、紧密对称",
+    "anchor": "球状花头、规则瓣序、密集放射",
+    "referenceColors": "白、黄、橙、粉、红、紫、酒红"
+  },
+  {
+    "id": "F014",
+    "name": "绒球葱",
+    "textures": [
+      "structured"
+    ],
+    "shapes": [
+      "round",
+      "linear"
+    ],
+    "moods": [
+      "sharp",
+      "open"
+    ],
+    "cues": "圆形体积、长直线、细点阵",
+    "anchor": "球形花序、星状小花、直花葶",
+    "referenceColors": "紫、淡紫、白"
+  },
+  {
+    "id": "F015",
+    "name": "银叶菊",
+    "textures": [
+      "fuzzy"
+    ],
+    "shapes": [
+      "perforated",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "sharp"
+    ],
+    "cues": "羊毛、抓绒、银灰、细碎边缘",
+    "anchor": "银白绒毛叶、深裂叶缘",
+    "referenceColors": "银白、浅灰、灰绿"
+  },
+  {
+    "id": "F016",
+    "name": "绵毛水苏／羊耳草",
+    "textures": [
+      "fuzzy"
+    ],
+    "shapes": [
+      "cupped"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "马海毛、羊绒、短绒、厚实块面",
+    "anchor": "厚软椭圆叶、密集细绒毛",
+    "referenceColors": "银灰、灰绿、浅灰白"
+  },
+  {
+    "id": "F017",
+    "name": "兔尾草",
+    "textures": [
+      "fuzzy"
+    ],
+    "shapes": [
+      "round",
+      "linear"
+    ],
+    "moods": [
+      "airy"
+    ],
+    "cues": "毛绒小团、柔软圆头、细线",
+    "anchor": "卵圆绒毛穗、细长茎",
+    "referenceColors": "米白、奶油、浅麦"
+  },
+  {
+    "id": "F018",
+    "name": "棉花枝",
+    "textures": [
+      "fuzzy"
+    ],
+    "shapes": [
+      "round",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "bright"
+    ],
+    "cues": "白色棉绒、羽绒、深色骨架",
+    "anchor": "纤维团、深色果壳、木质枝",
+    "referenceColors": "白或奶白配棕褐"
+  },
+  {
+    "id": "F019",
+    "name": "月季／园艺玫瑰",
+    "textures": [
+      "layered",
+      "glossy"
+    ],
+    "shapes": [
+      "cupped",
+      "rosette"
+    ],
+    "moods": [
+      "open",
+      "bright"
+    ],
+    "cues": "丝绒、缎面、卷曲装饰、层叠领口",
+    "anchor": "螺旋花心、层叠圆瓣、杯形",
+    "referenceColors": "白、奶油、黄、橙、粉、红、酒红"
+  },
+  {
+    "id": "F020",
+    "name": "鸡冠花",
+    "textures": [
+      "fuzzy",
+      "layered"
+    ],
+    "shapes": [
+      "spread",
+      "repeating"
+    ],
+    "moods": [
+      "sharp",
+      "bright"
+    ],
+    "cues": "天鹅绒、灯芯绒、密集曲褶",
+    "anchor": "脑回状褶皱、不规则冠形、绒面",
+    "referenceColors": "红、酒红、粉、紫红、黄、橙"
+  },
+  {
+    "id": "F021",
+    "name": "三色堇",
+    "textures": [
+      "fuzzy",
+      "smooth"
+    ],
+    "shapes": [
+      "spread"
+    ],
+    "moods": [
+      "bright"
+    ],
+    "cues": "绒面、双色或三色分区、深色中心",
+    "anchor": "宽瓣、平展、中央深斑",
+    "referenceColors": "黄、白、紫、蓝紫、酒红或近黑深紫"
+  },
+  {
+    "id": "F022",
+    "name": "波斯菊",
+    "textures": [
+      "sheer"
+    ],
+    "shapes": [
+      "spread",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "雪纺、欧根纱、轻薄裙摆、留白",
+    "anchor": "轻薄花瓣、疏朗结构、细茎细叶",
+    "referenceColors": "白、粉、玫红或黄橙"
+  },
+  {
+    "id": "F023",
+    "name": "虞美人",
+    "textures": [
+      "sheer"
+    ],
+    "shapes": [
+      "cupped",
+      "spread"
+    ],
+    "moods": [
+      "airy",
+      "bright"
+    ],
+    "cues": "薄纱、半透明褶皱、轻薄边缘",
+    "anchor": "纸质薄瓣、浅褶、细茎",
+    "referenceColors": "红、粉、白或双色"
+  },
+  {
+    "id": "F024",
+    "name": "香豌豆花",
+    "textures": [
+      "sheer",
+      "layered"
+    ],
+    "shapes": [
+      "branching",
+      "cupped"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "飘带、轻纱、褶边、弯曲细线",
+    "anchor": "蝶形褶瓣、轻薄花面、卷须",
+    "referenceColors": "白、粉、紫、蓝紫、酒红或双色"
+  },
+  {
+    "id": "F025",
+    "name": "满天星",
+    "textures": [
+      "openwork"
+    ],
+    "shapes": [
+      "branching",
+      "repeating"
+    ],
+    "moods": [
+      "airy"
+    ],
+    "cues": "细网纱、小点重复、疏朗微小单元",
+    "anchor": "单枝分叉、小花点阵、枝间留白",
+    "referenceColors": "白、淡粉"
+  },
+  {
+    "id": "F026",
+    "name": "蕾丝花／白色伞形花材",
+    "textures": [
+      "openwork"
+    ],
+    "shapes": [
+      "spread",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "蕾丝、钩针、放射网格、细密孔隙",
+    "anchor": "伞形花序、细分枝、镂空",
+    "referenceColors": "白或乳白配浅绿"
+  },
+  {
+    "id": "F027",
+    "name": "文竹",
+    "textures": [
+      "openwork"
+    ],
+    "shapes": [
+      "branching",
+      "spread"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "细网、轻薄针织、细碎分叉",
+    "anchor": "云雾状细枝叶、层层分叉、留白",
+    "referenceColors": "浅绿、鲜绿、深绿"
+  },
+  {
+    "id": "F028",
+    "name": "龟背竹叶",
+    "textures": [
+      "openwork",
+      "structured"
+    ],
+    "shapes": [
+      "perforated",
+      "spread"
+    ],
+    "moods": [
+      "open",
+      "sharp"
+    ],
+    "cues": "镂空切口、大块面、孔洞",
+    "anchor": "宽大叶面、深裂边、孔洞",
+    "referenceColors": "鲜绿、深绿或绿白"
+  },
+  {
+    "id": "F029",
+    "name": "康乃馨",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "round",
+      "repeating"
+    ],
+    "moods": [
+      "airy",
+      "bright"
+    ],
+    "cues": "荷叶边、蕾丝、百褶、细碎边缘",
+    "anchor": "锯齿瓣缘、密褶、团状花头",
+    "referenceColors": "白、粉、红、紫红、黄、浅绿或双色"
+  },
+  {
+    "id": "F030",
+    "name": "花毛茛／洋牡丹",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "round",
+      "rosette"
+    ],
+    "moods": [
+      "bright",
+      "open"
+    ],
+    "cues": "细褶、多层薄料、紧凑圆形",
+    "anchor": "紧密同心薄瓣、圆整花头",
+    "referenceColors": "白、奶油、黄、橙、粉、红、酒红"
+  },
+  {
+    "id": "F031",
+    "name": "洋桔梗",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "cupped"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "软叠层、波浪边、渐变、滚边",
+    "anchor": "杯状花头、波浪瓣缘、柔软层次",
+    "referenceColors": "白、奶油、粉、紫、浅绿或双色边"
+  },
+  {
+    "id": "F032",
+    "name": "芍药",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "round",
+      "spread"
+    ],
+    "moods": [
+      "open",
+      "bright"
+    ],
+    "cues": "蓬松裙摆、大体积叠层、宽松曲面",
+    "anchor": "宽大重瓣、蓬松体积、起伏花缘",
+    "referenceColors": "白、奶油、粉、珊瑚、红、酒红"
+  },
+  {
+    "id": "F033",
+    "name": "绣球",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "round",
+      "repeating"
+    ],
+    "moods": [
+      "bright",
+      "open"
+    ],
+    "cues": "小单元组成大块面、圆润廓形",
+    "anchor": "完整团状花序、重复小花",
+    "referenceColors": "白、粉、蓝、紫、绿"
+  },
+  {
+    "id": "F034",
+    "name": "刺芹／海冬青",
+    "textures": [
+      "rough",
+      "structured"
+    ],
+    "shapes": [
+      "angular",
+      "branching"
+    ],
+    "moods": [
+      "sharp"
+    ],
+    "cues": "牛仔、粗花呢、硬质配件、冷色尖角",
+    "anchor": "尖刺苞片、卵形花序、硬质分枝",
+    "referenceColors": "蓝、蓝紫、银灰绿"
+  },
+  {
+    "id": "F035",
+    "name": "蓝刺头",
+    "textures": [
+      "rough"
+    ],
+    "shapes": [
+      "round",
+      "angular"
+    ],
+    "moods": [
+      "sharp"
+    ],
+    "cues": "粗硬面料、颗粒、圆形配尖刺",
+    "anchor": "球形花序、刺状表面、直茎",
+    "referenceColors": "蓝、蓝紫、灰蓝"
+  },
+  {
+    "id": "F036",
+    "name": "莲蓬",
+    "textures": [
+      "rough"
+    ],
+    "shapes": [
+      "perforated"
+    ],
+    "moods": [
+      "sharp",
+      "open"
+    ],
+    "cues": "粗哑、规则圆孔、点阵、倒锥",
+    "anchor": "倒锥形果托、重复圆孔、长梗",
+    "referenceColors": "鲜绿或干燥棕褐"
+  },
+  {
+    "id": "F037",
+    "name": "松果",
+    "textures": [
+      "rough",
+      "layered"
+    ],
+    "shapes": [
+      "round",
+      "repeating"
+    ],
+    "moods": [
+      "sharp"
+    ],
+    "cues": "粗花呢、皮革拼片、重复片层",
+    "anchor": "木质鳞片、螺旋排列、卵圆轮廓",
+    "referenceColors": "黄褐、棕、深褐"
+  },
+  {
+    "id": "F038",
+    "name": "银扇草果荚",
+    "textures": [
+      "pearly",
+      "sheer"
+    ],
+    "shapes": [
+      "repeating",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "银饰、薄亮片、半透明圆片、珠光",
+    "anchor": "扁圆薄膜、半透明、沿枝重复",
+    "referenceColors": "银白、珍珠白、浅米色"
+  },
+  {
+    "id": "F039",
+    "name": "麦穗",
+    "textures": [
+      "ribbed"
+    ],
+    "shapes": [
+      "linear",
+      "repeating"
+    ],
+    "moods": [
+      "sharp",
+      "open"
+    ],
+    "cues": "罗纹针织、绞花、纵向密集重复",
+    "anchor": "紧密穗粒、重复斜排、长直轴",
+    "referenceColors": "青绿、麦黄、金棕"
+  },
+  {
+    "id": "F040",
+    "name": "金鱼草",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "linear",
+      "repeating"
+    ],
+    "moods": [
+      "open",
+      "bright"
+    ],
+    "cues": "纵向纽扣、层叠、修长衣身",
+    "anchor": "直立花穗、唇形小花沿茎重复",
+    "referenceColors": "白、黄、橙、粉、红、紫红或双色"
+  },
+  {
+    "id": "F041",
+    "name": "飞燕草",
+    "textures": [
+      "layered"
+    ],
+    "shapes": [
+      "linear",
+      "repeating"
+    ],
+    "moods": [
+      "open",
+      "bright"
+    ],
+    "cues": "长条廓形、纵向装饰、冷色层次",
+    "anchor": "高直花穗、重复花簇、上窄下宽",
+    "referenceColors": "蓝、蓝紫、紫、粉、白"
+  },
+  {
+    "id": "F042",
+    "name": "薰衣草",
+    "textures": [
+      "ribbed"
+    ],
+    "shapes": [
+      "linear",
+      "repeating"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "低饱和、细窄重复、疏朗长线",
+    "anchor": "小花穗、细长茎、窄叶",
+    "referenceColors": "紫、蓝紫、淡紫配灰绿"
+  },
+  {
+    "id": "F043",
+    "name": "芦苇穗",
+    "textures": [
+      "fringed"
+    ],
+    "shapes": [
+      "branching",
+      "linear"
+    ],
+    "moods": [
+      "airy"
+    ],
+    "cues": "流苏、松散纤维、垂坠边缘",
+    "anchor": "分枝羽状穗、疏松纤维、垂坠",
+    "referenceColors": "米白、浅棕、灰褐、淡紫褐"
+  },
+  {
+    "id": "F044",
+    "name": "芒草穗",
+    "textures": [
+      "fringed"
+    ],
+    "shapes": [
+      "spread",
+      "branching"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "羽毛、长毛绒、外散、柔软扩张",
+    "anchor": "扇展花穗、细密长线、轻盈外缘",
+    "referenceColors": "银白、米色、浅金、淡粉褐"
+  },
+  {
+    "id": "F045",
+    "name": "蕨叶",
+    "textures": [
+      "fringed",
+      "openwork"
+    ],
+    "shapes": [
+      "branching",
+      "repeating"
+    ],
+    "moods": [
+      "airy",
+      "open"
+    ],
+    "cues": "羽状图案、流苏、重复侧枝、弧形",
+    "anchor": "中轴两侧重复小叶、羽状弧线",
+    "referenceColors": "浅绿、鲜绿、深绿"
+  },
+  {
+    "id": "F046",
+    "name": "金琥仙人球",
+    "textures": [
+      "ribbed",
+      "structured"
+    ],
+    "shapes": [
+      "round",
+      "repeating"
+    ],
+    "moods": [
+      "sharp"
+    ],
+    "cues": "圆厚体积、规则纵纹、密集尖线",
+    "anchor": "球桶形、纵棱、规则刺座",
+    "referenceColors": "绿色配金黄刺"
+  },
+  {
+    "id": "F047",
+    "name": "黄毛掌／兔耳仙人掌",
+    "textures": [
+      "structured"
+    ],
+    "shapes": [
+      "branching",
+      "repeating"
+    ],
+    "moods": [
+      "sharp",
+      "open"
+    ],
+    "cues": "波点、扁圆块面、分段拼接",
+    "anchor": "扁圆茎节、分叉、点状刺座",
+    "referenceColors": "绿色配黄或乳白刺座"
+  },
+  {
+    "id": "F048",
+    "name": "拟石莲花类多肉",
+    "textures": [
+      "fleshy",
+      "smooth"
+    ],
+    "shapes": [
+      "rosette",
+      "round"
+    ],
+    "moods": [
+      "open",
+      "airy"
+    ],
+    "cues": "厚实平滑、紧凑对称、低饱和",
+    "anchor": "肉质厚叶、莲座、同心螺旋",
+    "referenceColors": "灰绿、蓝灰、灰粉或粉红叶尖"
+  },
+  {
+    "id": "F049",
+    "name": "斑马十二卷",
+    "textures": [
+      "fleshy",
+      "ribbed"
+    ],
+    "shapes": [
+      "rosette",
+      "angular"
+    ],
+    "moods": [
+      "sharp"
+    ],
+    "cues": "深底浅条纹、尖角、紧凑几何",
+    "anchor": "尖叶莲座、凸起白纹、重复尖角",
+    "referenceColors": "深绿配白纹"
+  },
+  {
+    "id": "F050",
+    "name": "芦荟",
+    "textures": [
+      "fleshy",
+      "structured"
+    ],
+    "shapes": [
+      "rosette",
+      "angular"
+    ],
+    "moods": [
+      "sharp",
+      "open"
+    ],
+    "cues": "厚实、修长尖角、锯齿边、外展",
+    "anchor": "长尖厚叶、锯齿叶缘、放射莲座",
+    "referenceColors": "灰绿、蓝绿、鲜绿"
+  }
+]

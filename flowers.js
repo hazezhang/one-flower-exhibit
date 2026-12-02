@@ -123,3 +123,15 @@ export function flowerGraphic(flower, main, accent, paper = false) {
     </style>
     <g class="${shapeClass}">${flower.draw()}</g></svg>`;
 }
+
+export const demoFlowers = [
+  { id: "D001", flower: iris, moods: ["open"], textures: ["structured"], shapes: ["spread"], colors: ["#565c8e", "#667650", "#bc6d43"] },
+  { id: "D002", flower: cosmos, moods: ["airy"], textures: ["sheer"], shapes: ["branching"], colors: ["#d69bad", "#667650", "#cc9b46"] },
+  { id: "D003", flower: poppy, moods: ["bright"], textures: ["sheer"], shapes: ["cupped"], colors: ["#c75036", "#667650", "#543832"] },
+  { id: "D004", flower: dahlia, moods: ["sharp"], textures: ["layered"], shapes: ["round"], colors: ["#333c69", "#667650", "#bc6d43"] },
+].map(entry => ({
+  ...entry,
+  name: entry.flower.common,
+  anchor: entry.flower.gesture,
+  flowerLanguage: entry.flower.poem,
+}));
