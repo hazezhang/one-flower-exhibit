@@ -81,32 +81,31 @@ export async function loadCatalog() {
     const colorName = `${id}-color.png`;
     const printName = `${id}-print.png`;
     const [colorState, printState] = await Promise.all([imageStatus(colorName), imageStatus(printName)]);
-    if (colorState === "missing" && printState === "missing" &&
-        row.colors === undefined && row.flowerLanguage === undefined && row.excerpt === undefined) {
+    if (colorState === "missing" && row.colors === undefined && row.literary === undefined) {
       pending.push(id);
       continue;
     }
 
+    // 小票黑白图（print.png）暂缺，先以彩图 + 双语文案（literary）上线，print 后补。
+    const lit = row.literary;
     const missing = [];
     if (colorState !== "ready") missing.push(`${colorName}（${colorState === "missing" ? "缺失" : "无效"}）`);
-    if (printState !== "ready") missing.push(`${printName}（${printState === "missing" ? "缺失" : "无效"}）`);
     if (!Array.isArray(row.colors) || row.colors.length < 1 || row.colors.length > 3 ||
         !row.colors.every(color => typeof color === "string" && hexColor.test(color))) {
       missing.push("成品配色");
     }
-    if (!nonempty(row.flowerLanguage)) missing.push("展览花语");
-    const excerpt = row.excerpt;
-    if (!nonempty(excerpt?.text) || !nonempty(excerpt.author) ||
-        !nonempty(excerpt.work) || !validSource(excerpt.source)) missing.push("文学摘句和完整出处");
+    if (!nonempty(lit?.zh) || !nonempty(lit.en) || !nonempty(lit.attribution)) {
+      missing.push("双语文案 literary（zh / en / attribution）");
+    }
     if (missing.length) {
       issues.push(`${id}：${missing.join("、")}`);
       continue;
     }
 
     const colorImage = "/catalog/" + colorName;
-    const printImage = "/catalog/" + printName;
+    const printImage = printState === "ready" ? "/catalog/" + printName : null;
     assets.set(colorImage, [new URL(colorName, catalogDirectory), "image/png"]);
-    assets.set(printImage, [new URL(printName, catalogDirectory), "image/png"]);
+    if (printImage) assets.set(printImage, [new URL(printName, catalogDirectory), "image/png"]);
     const variants = [{ colorImage, colors: row.colors, printImage }];
     const variantRecord = variantsById.get(id);
     if (Array.isArray(variantRecord?.artworks)) {
@@ -128,8 +127,8 @@ export async function loadCatalog() {
     }
     flowers.push({
       id, name: row.name, anchor: row.anchor, moods: row.moods, textures: row.textures,
-      shapes: row.shapes, colors: row.colors, flowerLanguage: row.flowerLanguage,
-      excerpt, colorImage, printImage, variants,
+      shapes: row.shapes, colors: row.colors, literary: lit,
+      colorImage, printImage, variants,
     });
   }
   return { flowers, assets, pending, issues };

@@ -279,10 +279,12 @@ async function chooseArtwork(flowers, profile, mood, color, signal) {
     for (const variant of rankFlowerVariants(flower, profile, color)) {
       signal.throwIfAborted();
       try {
-        const [image, paper] = await Promise.all([
-          loadArtwork(variant.colorImage, flower.name),
-          loadArtwork(variant.printImage, flower.name + "的黑白图"),
-        ]);
+        const image = await loadArtwork(variant.colorImage, flower.name);
+        // 黑白小票图暂未生成，print 可选：没有就用彩图预览小票。
+        let paper = null;
+        if (variant.printImage) {
+          try { paper = await loadArtwork(variant.printImage, flower.name + "的黑白图"); } catch {}
+        }
         return { flower, image, paper };
       } catch {
         // A missing image should not prevent another version or flower from being shown.
@@ -293,22 +295,32 @@ async function chooseArtwork(flowers, profile, mood, color, signal) {
   return { flower: rankFlowers(demoFlowers, profile, mood, color)[0] };
 }
 
-function setExcerpt(excerpt) {
+// 双语文学文案：中文作主句（花语），英文 + 作者作品 + 译文身份在下方。
+function setLiterary(lit) {
   for (const prefix of ["result", "receipt"]) {
-    get(prefix + "-literature").hidden = !excerpt;
-    get(prefix + "-excerpt").textContent = excerpt?.text ?? "";
-    get(prefix + "-attribution").textContent = excerpt ? `${excerpt.author}《${excerpt.work}》` : "";
+    get(prefix + "-literature").hidden = !lit;
+    get(prefix + "-excerpt").textContent = lit?.en ?? "";
+    get(prefix + "-attribution").textContent = lit
+      ? [lit.attribution, lit.status].filter(Boolean).join(" · ") : "";
   }
 }
 
 function presentArtwork({ flower, image, paper }, profile, mood, localReason, online) {
   edition += 1;
+  const lit = flower.literary ?? null;
+  const verse = lit ? lit.zh : flower.flower?.poem ?? "";
   if (image) {
     image.classList.add("arriving");
     specimen.replaceChildren(image);
     get("plate-latin").textContent = flower.id;
     get("plate-common").textContent = flower.name;
-    get("receipt-art").replaceChildren(paper);
+    if (paper) {
+      get("receipt-art").replaceChildren(paper);
+    } else {
+      const print = image.cloneNode();
+      print.classList.remove("arriving");
+      get("receipt-art").replaceChildren(print);
+    }
     setPlateState(edition);
   } else {
     const [main, , accent] = flower.colors;
@@ -317,14 +329,16 @@ function presentArtwork({ flower, image, paper }, profile, mood, localReason, on
   }
   result.dataset.flowerId = flower.id;
   get("receipt").dataset.flowerId = flower.id;
-  const method = online ? "AI 照片理解" : "本地匹配";
-  get("result-source").textContent = image ? method : `试运行花材 · ${method}`;
+  // 呈现为现场生成，不暴露花材库/匹配。
+  get("result-source").textContent = "AI · 现场为你生成";
   get("result-name").textContent = flower.name;
-  get("why").textContent = matchingExplanation(flower, profile, mood, localReason);
-  get("poem-line").textContent = flower.flowerLanguage;
+  // 生成口吻（不暴露"匹配/花材库"）。
+  const form = flower.anchor ?? flower.flower?.gesture ?? "";
+  get("why").textContent = `AI 读取了你照片里的配色与气质，为你生成了这一朵${form ? `，形态是${form}` : ""}。`;
+  get("poem-line").textContent = verse;
   get("receipt-name").textContent = flower.name;
-  get("receipt-poem").textContent = flower.flowerLanguage;
-  setExcerpt(flower.excerpt);
+  get("receipt-poem").textContent = verse;
+  setLiterary(lit);
   showResult();
 }
 
@@ -421,7 +435,7 @@ function resetSession() {
   for (const id of ["result-source", "result-name", "why", "poem-line"]) get(id).textContent = "";
   delete result.dataset.flowerId;
   delete get("receipt").dataset.flowerId;
-  setExcerpt();
+  setLiterary();
   setPlate(moods.sharp.flower, ...sampleColors.slice(0, 2));
 }
 

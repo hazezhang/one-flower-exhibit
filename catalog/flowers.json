@@ -1,974 +1,1896 @@
 [
-  {
-    "id": "F001",
-    "name": "红掌",
-    "textures": [
-      "glossy"
-    ],
-    "shapes": [
-      "cupped"
-    ],
-    "moods": [
-      "bright"
-    ],
-    "cues": "漆皮、皮革、亮缎、大块反光",
-    "anchor": "心形佛焰苞、突出肉穗、蜡质高光",
-    "referenceColors": "红、粉、白、绿、酒红或巧克力色",
-    "colors": [
-      "#a61d25"
-    ]
-  },
-  {
-    "id": "F002",
-    "name": "马蹄莲",
-    "textures": [
-      "glossy",
-      "structured"
-    ],
-    "shapes": [
-      "cupped"
-    ],
-    "moods": [
-      "open",
-      "sharp"
-    ],
-    "cues": "光滑面料、单侧翻领、卷边",
-    "anchor": "单侧卷曲、漏斗形、连续曲面",
-    "referenceColors": "白、黄、橙、粉、紫、深紫",
-    "colors": [
-      "#d98cba"
-    ]
-  },
-  {
-    "id": "F003",
-    "name": "蝴蝶兰",
-    "textures": [
-      "glossy",
-      "smooth"
-    ],
-    "shapes": [
-      "spread"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "丝缎、左右对称、局部异色",
-    "anchor": "宽瓣、双侧对称、突出唇瓣",
-    "referenceColors": "白、粉、紫红、淡黄或带斑点",
-    "colors": [
-      "#eee7d8"
-    ]
-  },
-  {
-    "id": "F004",
-    "name": "栀子花",
-    "textures": [
-      "smooth",
-      "layered"
-    ],
-    "shapes": [
-      "round"
-    ],
-    "moods": [
-      "airy",
-      "bright"
-    ],
-    "cues": "奶白、整洁叠层、深浅鲜明",
-    "anchor": "厚实叠瓣、紧凑花心、亮绿叶",
-    "referenceColors": "白或奶油白配深绿",
-    "colors": [
-      "#eee9d7"
-    ]
-  },
-  {
-    "id": "F005",
-    "name": "广玉兰",
-    "textures": [
-      "glossy",
-      "layered"
-    ],
-    "shapes": [
-      "cupped"
-    ],
-    "moods": [
-      "open"
-    ],
-    "cues": "奶白色叠瓣、厚缎光泽、深绿叶片",
-    "anchor": "厚实白瓣、层层展开、中央花蕊",
-    "referenceColors": "奶白配深绿",
-    "colors": [
-      "#eee7d2"
-    ]
-  },
-  {
-    "id": "F006",
-    "name": "郁金香",
-    "textures": [
-      "smooth"
-    ],
-    "shapes": [
-      "cupped",
-      "linear"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "精纺、平整棉料、收拢长廓形",
-    "anchor": "杯形花头、光滑大瓣、长茎",
-    "referenceColors": "白、黄、橙、粉、红、紫、深紫",
-    "colors": [
-      "#d1c3a1"
-    ]
-  },
-  {
-    "id": "F007",
-    "name": "银莲花",
-    "textures": [
-      "smooth",
-      "sheer"
-    ],
-    "shapes": [
-      "spread"
-    ],
-    "moods": [
-      "bright",
-      "open"
-    ],
-    "cues": "浅色大块面、深色视觉焦点",
-    "anchor": "宽薄瓣、深花心、内外色差",
-    "referenceColors": "白、粉、红、紫或蓝紫配深花心",
-    "colors": [
-      "#eee9e5"
-    ]
-  },
-  {
-    "id": "F008",
-    "name": "非洲菊",
-    "textures": [
-      "smooth"
-    ],
-    "shapes": [
-      "round",
-      "rosette"
-    ],
-    "moods": [
-      "bright"
-    ],
-    "cues": "明快纯色、平展圆形、中心焦点",
-    "anchor": "圆盘、放射长瓣、对比花心",
-    "referenceColors": "白、黄、橙、粉、红、珊瑚",
-    "colors": [
-      "#e96522"
-    ]
-  },
-  {
-    "id": "F009",
-    "name": "向日葵",
-    "textures": [
-      "smooth",
-      "rough"
-    ],
-    "shapes": [
-      "round",
-      "rosette"
-    ],
-    "moods": [
-      "bright"
-    ],
-    "cues": "大块暖色、厚实、明暗对比",
-    "anchor": "大花盘、放射花瓣、粗直茎",
-    "referenceColors": "亮黄、金黄、橙黄或酒红",
-    "colors": [
-      "#e8bb25"
-    ]
-  },
-  {
-    "id": "F010",
-    "name": "尤加利／银叶桉",
-    "textures": [
-      "smooth"
-    ],
-    "shapes": [
-      "repeating",
-      "branching"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "灰调、圆形重复、疏朗",
-    "anchor": "圆或卵形叶、重复叶序、粉哑叶面",
-    "referenceColors": "银灰绿、蓝灰绿或干燥灰褐",
-    "colors": [
-      "#adb9b0"
-    ]
-  },
-  {
-    "id": "F011",
-    "name": "百合",
-    "textures": [
-      "structured"
-    ],
-    "shapes": [
-      "angular",
-      "spread"
-    ],
-    "moods": [
-      "open",
-      "sharp"
-    ],
-    "cues": "硬挺、尖领、外展衣袖",
-    "anchor": "六枚花被、外展尖瓣、长花药",
-    "referenceColors": "白、粉、黄、橙、红或带斑点",
-    "colors": [
-      "#8d9573"
-    ]
-  },
-  {
-    "id": "F012",
-    "name": "天堂鸟／鹤望兰",
-    "textures": [
-      "structured"
-    ],
-    "shapes": [
-      "angular"
-    ],
-    "moods": [
-      "sharp",
-      "bright"
-    ],
-    "cues": "西装剪裁、斜向尖角、撞色",
-    "anchor": "鸟喙状苞片、尖角、明确朝向",
-    "referenceColors": "橙和蓝紫配绿",
-    "colors": [
-      "#d4d2c4"
-    ]
-  },
-  {
-    "id": "F013",
-    "name": "球形大丽花",
-    "textures": [
-      "structured",
-      "layered"
-    ],
-    "shapes": [
-      "round",
-      "repeating"
-    ],
-    "moods": [
-      "sharp",
-      "bright"
-    ],
-    "cues": "规则褶裥、几何、紧密对称",
-    "anchor": "球状花头、规则瓣序、密集放射",
-    "referenceColors": "白、黄、橙、粉、红、紫、酒红",
-    "colors": [
-      "#ded8c4"
-    ]
-  },
-  {
-    "id": "F014",
-    "name": "绒球葱",
-    "textures": [
-      "structured"
-    ],
-    "shapes": [
-      "round",
-      "linear"
-    ],
-    "moods": [
-      "sharp",
-      "open"
-    ],
-    "cues": "圆形体积、长直线、细点阵",
-    "anchor": "球形花序、星状小花、直花葶",
-    "referenceColors": "紫、淡紫、白",
-    "colors": [
-      "#8b9d4c"
-    ]
-  },
-  {
-    "id": "F015",
-    "name": "银叶菊",
-    "textures": [
-      "fuzzy"
-    ],
-    "shapes": [
-      "perforated",
-      "branching"
-    ],
-    "moods": [
-      "airy",
-      "sharp"
-    ],
-    "cues": "羊毛、抓绒、银灰、细碎边缘",
-    "anchor": "银白绒毛叶、深裂叶缘",
-    "referenceColors": "银白、浅灰、灰绿",
-    "colors": [
-      "#d5bd35"
-    ]
-  },
-  {
-    "id": "F016",
-    "name": "绵毛水苏／羊耳草",
-    "textures": [
-      "fuzzy"
-    ],
-    "shapes": [
-      "cupped"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "马海毛、羊绒、短绒、厚实块面",
-    "anchor": "厚软椭圆叶、密集细绒毛",
-    "referenceColors": "银灰、灰绿、浅灰白",
-    "colors": [
-      "#8b7297"
-    ]
-  },
-  {
-    "id": "F017",
-    "name": "兔尾草",
-    "textures": [
-      "fuzzy"
-    ],
-    "shapes": [
-      "round",
-      "linear"
-    ],
-    "moods": [
-      "airy"
-    ],
-    "cues": "毛绒小团、柔软圆头、细线",
-    "anchor": "卵圆绒毛穗、细长茎",
-    "referenceColors": "米白、奶油、浅麦",
-    "colors": [
-      "#cbb99d"
-    ]
-  },
-  {
-    "id": "F018",
-    "name": "鸢尾",
-    "textures": [
-      "smooth",
-      "sheer"
-    ],
-    "shapes": [
-      "spread",
-      "angular"
-    ],
-    "moods": [
-      "open",
-      "sharp"
-    ],
-    "cues": "柔薄花瓣、起伏褶边、紫色或黄色撞色",
-    "anchor": "三片外垂花瓣、直立内瓣、细长茎",
-    "referenceColors": "紫、蓝紫、黄或奶白配绿",
-    "colors": [
-      "#6036ab"
-    ]
-  },
-  {
-    "id": "F019",
-    "name": "月季／园艺玫瑰",
-    "textures": [
-      "layered",
-      "glossy"
-    ],
-    "shapes": [
-      "cupped",
-      "rosette"
-    ],
-    "moods": [
-      "open",
-      "bright"
-    ],
-    "cues": "丝绒、缎面、卷曲装饰、层叠领口",
-    "anchor": "螺旋花心、层叠圆瓣、杯形",
-    "referenceColors": "白、奶油、黄、橙、粉、红、酒红",
-    "colors": [
-      "#df8537"
-    ]
-  },
-  {
-    "id": "F020",
-    "name": "鸡冠花",
-    "textures": [
-      "fuzzy",
-      "layered"
-    ],
-    "shapes": [
-      "spread",
-      "repeating"
-    ],
-    "moods": [
-      "sharp",
-      "bright"
-    ],
-    "cues": "天鹅绒、灯芯绒、密集曲褶",
-    "anchor": "脑回状褶皱、不规则冠形、绒面",
-    "referenceColors": "红、酒红、粉、紫红、黄、橙",
-    "colors": [
-      "#a02158"
-    ]
-  },
-  {
-    "id": "F021",
-    "name": "三色堇",
-    "textures": [
-      "fuzzy",
-      "smooth"
-    ],
-    "shapes": [
-      "spread"
-    ],
-    "moods": [
-      "bright"
-    ],
-    "cues": "绒面、双色或三色分区、深色中心",
-    "anchor": "宽瓣、平展、中央深斑",
-    "referenceColors": "黄、白、紫、蓝紫、酒红或近黑深紫",
-    "colors": [
-      "#ae293d"
-    ]
-  },
-  {
-    "id": "F022",
-    "name": "波斯菊",
-    "textures": [
-      "sheer"
-    ],
-    "shapes": [
-      "spread",
-      "branching"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "雪纺、欧根纱、轻薄裙摆、留白",
-    "anchor": "轻薄花瓣、疏朗结构、细茎细叶",
-    "referenceColors": "白、粉、玫红或黄橙",
-    "colors": [
-      "#e6e6dd"
-    ]
-  },
-  {
-    "id": "F023",
-    "name": "虞美人",
-    "textures": [
-      "sheer"
-    ],
-    "shapes": [
-      "cupped",
-      "spread"
-    ],
-    "moods": [
-      "airy",
-      "bright"
-    ],
-    "cues": "薄纱、半透明褶皱、轻薄边缘",
-    "anchor": "纸质薄瓣、浅褶、细茎",
-    "referenceColors": "红、粉、白或双色",
-    "colors": [
-      "#d12b23"
-    ]
-  },
-  {
-    "id": "F024",
-    "name": "香豌豆花",
-    "textures": [
-      "sheer",
-      "layered"
-    ],
-    "shapes": [
-      "branching",
-      "cupped"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "飘带、轻纱、褶边、弯曲细线",
-    "anchor": "蝶形褶瓣、轻薄花面、卷须",
-    "referenceColors": "白、粉、紫、蓝紫、酒红或双色",
-    "colors": [
-      "#b794c1"
-    ]
-  },
-  {
-    "id": "F025",
-    "name": "满天星",
-    "textures": [
-      "openwork"
-    ],
-    "shapes": [
-      "branching",
-      "repeating"
-    ],
-    "moods": [
-      "airy"
-    ],
-    "cues": "细网纱、小点重复、疏朗微小单元",
-    "anchor": "单枝分叉、小花点阵、枝间留白",
-    "referenceColors": "白、淡粉",
-    "colors": [
-      "#e7e8df"
-    ]
-  },
-  {
-    "id": "F026",
-    "name": "蕾丝花／白色伞形花材",
-    "textures": [
-      "openwork"
-    ],
-    "shapes": [
-      "spread",
-      "branching"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "蕾丝、钩针、放射网格、细密孔隙",
-    "anchor": "伞形花序、细分枝、镂空",
-    "referenceColors": "白或乳白配浅绿"
-  },
-  {
-    "id": "F027",
-    "name": "文竹",
-    "textures": [
-      "openwork"
-    ],
-    "shapes": [
-      "branching",
-      "spread"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "细网、轻薄针织、细碎分叉",
-    "anchor": "云雾状细枝叶、层层分叉、留白",
-    "referenceColors": "浅绿、鲜绿、深绿"
-  },
-  {
-    "id": "F028",
-    "name": "龟背竹叶",
-    "textures": [
-      "openwork",
-      "structured"
-    ],
-    "shapes": [
-      "perforated",
-      "spread"
-    ],
-    "moods": [
-      "open",
-      "sharp"
-    ],
-    "cues": "镂空切口、大块面、孔洞",
-    "anchor": "宽大叶面、深裂边、孔洞",
-    "referenceColors": "鲜绿、深绿或绿白"
-  },
-  {
-    "id": "F029",
-    "name": "康乃馨",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "round",
-      "repeating"
-    ],
-    "moods": [
-      "airy",
-      "bright"
-    ],
-    "cues": "荷叶边、蕾丝、百褶、细碎边缘",
-    "anchor": "锯齿瓣缘、密褶、团状花头",
-    "referenceColors": "白、粉、红、紫红、黄、浅绿或双色"
-  },
-  {
-    "id": "F030",
-    "name": "花毛茛／洋牡丹",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "round",
-      "rosette"
-    ],
-    "moods": [
-      "bright",
-      "open"
-    ],
-    "cues": "细褶、多层薄料、紧凑圆形",
-    "anchor": "紧密同心薄瓣、圆整花头",
-    "referenceColors": "白、奶油、黄、橙、粉、红、酒红"
-  },
-  {
-    "id": "F031",
-    "name": "洋桔梗",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "cupped"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "软叠层、波浪边、渐变、滚边",
-    "anchor": "杯状花头、波浪瓣缘、柔软层次",
-    "referenceColors": "白、奶油、粉、紫、浅绿或双色边"
-  },
-  {
-    "id": "F032",
-    "name": "芍药",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "round",
-      "spread"
-    ],
-    "moods": [
-      "open",
-      "bright"
-    ],
-    "cues": "蓬松裙摆、大体积叠层、宽松曲面",
-    "anchor": "宽大重瓣、蓬松体积、起伏花缘",
-    "referenceColors": "白、奶油、粉、珊瑚、红、酒红"
-  },
-  {
-    "id": "F033",
-    "name": "绣球",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "round",
-      "repeating"
-    ],
-    "moods": [
-      "bright",
-      "open"
-    ],
-    "cues": "小单元组成大块面、圆润廓形",
-    "anchor": "完整团状花序、重复小花",
-    "referenceColors": "白、粉、蓝、紫、绿"
-  },
-  {
-    "id": "F034",
-    "name": "刺芹／海冬青",
-    "textures": [
-      "rough",
-      "structured"
-    ],
-    "shapes": [
-      "angular",
-      "branching"
-    ],
-    "moods": [
-      "sharp"
-    ],
-    "cues": "牛仔、粗花呢、硬质配件、冷色尖角",
-    "anchor": "尖刺苞片、卵形花序、硬质分枝",
-    "referenceColors": "蓝、蓝紫、银灰绿"
-  },
-  {
-    "id": "F035",
-    "name": "蓝刺头",
-    "textures": [
-      "rough"
-    ],
-    "shapes": [
-      "round",
-      "angular"
-    ],
-    "moods": [
-      "sharp"
-    ],
-    "cues": "粗硬面料、颗粒、圆形配尖刺",
-    "anchor": "球形花序、刺状表面、直茎",
-    "referenceColors": "蓝、蓝紫、灰蓝"
-  },
-  {
-    "id": "F036",
-    "name": "莲蓬",
-    "textures": [
-      "rough"
-    ],
-    "shapes": [
-      "perforated"
-    ],
-    "moods": [
-      "sharp",
-      "open"
-    ],
-    "cues": "粗哑、规则圆孔、点阵、倒锥",
-    "anchor": "倒锥形果托、重复圆孔、长梗",
-    "referenceColors": "鲜绿或干燥棕褐"
-  },
-  {
-    "id": "F037",
-    "name": "松果",
-    "textures": [
-      "rough",
-      "layered"
-    ],
-    "shapes": [
-      "round",
-      "repeating"
-    ],
-    "moods": [
-      "sharp"
-    ],
-    "cues": "粗花呢、皮革拼片、重复片层",
-    "anchor": "木质鳞片、螺旋排列、卵圆轮廓",
-    "referenceColors": "黄褐、棕、深褐"
-  },
-  {
-    "id": "F038",
-    "name": "银扇草果荚",
-    "textures": [
-      "pearly",
-      "sheer"
-    ],
-    "shapes": [
-      "repeating",
-      "branching"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "银饰、薄亮片、半透明圆片、珠光",
-    "anchor": "扁圆薄膜、半透明、沿枝重复",
-    "referenceColors": "银白、珍珠白、浅米色"
-  },
-  {
-    "id": "F039",
-    "name": "麦穗",
-    "textures": [
-      "ribbed"
-    ],
-    "shapes": [
-      "linear",
-      "repeating"
-    ],
-    "moods": [
-      "sharp",
-      "open"
-    ],
-    "cues": "罗纹针织、绞花、纵向密集重复",
-    "anchor": "紧密穗粒、重复斜排、长直轴",
-    "referenceColors": "青绿、麦黄、金棕"
-  },
-  {
-    "id": "F040",
-    "name": "金鱼草",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "linear",
-      "repeating"
-    ],
-    "moods": [
-      "open",
-      "bright"
-    ],
-    "cues": "纵向纽扣、层叠、修长衣身",
-    "anchor": "直立花穗、唇形小花沿茎重复",
-    "referenceColors": "白、黄、橙、粉、红、紫红或双色"
-  },
-  {
-    "id": "F041",
-    "name": "飞燕草",
-    "textures": [
-      "layered"
-    ],
-    "shapes": [
-      "linear",
-      "repeating"
-    ],
-    "moods": [
-      "open",
-      "bright"
-    ],
-    "cues": "长条廓形、纵向装饰、冷色层次",
-    "anchor": "高直花穗、重复花簇、上窄下宽",
-    "referenceColors": "蓝、蓝紫、紫、粉、白"
-  },
-  {
-    "id": "F042",
-    "name": "薰衣草",
-    "textures": [
-      "ribbed"
-    ],
-    "shapes": [
-      "linear",
-      "repeating"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "低饱和、细窄重复、疏朗长线",
-    "anchor": "小花穗、细长茎、窄叶",
-    "referenceColors": "紫、蓝紫、淡紫配灰绿"
-  },
-  {
-    "id": "F043",
-    "name": "芦苇穗",
-    "textures": [
-      "fringed"
-    ],
-    "shapes": [
-      "branching",
-      "linear"
-    ],
-    "moods": [
-      "airy"
-    ],
-    "cues": "流苏、松散纤维、垂坠边缘",
-    "anchor": "分枝羽状穗、疏松纤维、垂坠",
-    "referenceColors": "米白、浅棕、灰褐、淡紫褐"
-  },
-  {
-    "id": "F044",
-    "name": "芒草穗",
-    "textures": [
-      "fringed"
-    ],
-    "shapes": [
-      "spread",
-      "branching"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "羽毛、长毛绒、外散、柔软扩张",
-    "anchor": "扇展花穗、细密长线、轻盈外缘",
-    "referenceColors": "银白、米色、浅金、淡粉褐"
-  },
-  {
-    "id": "F045",
-    "name": "蕨叶",
-    "textures": [
-      "fringed",
-      "openwork"
-    ],
-    "shapes": [
-      "branching",
-      "repeating"
-    ],
-    "moods": [
-      "airy",
-      "open"
-    ],
-    "cues": "羽状图案、流苏、重复侧枝、弧形",
-    "anchor": "中轴两侧重复小叶、羽状弧线",
-    "referenceColors": "浅绿、鲜绿、深绿"
-  },
-  {
-    "id": "F046",
-    "name": "金琥仙人球",
-    "textures": [
-      "ribbed",
-      "structured"
-    ],
-    "shapes": [
-      "round",
-      "repeating"
-    ],
-    "moods": [
-      "sharp"
-    ],
-    "cues": "圆厚体积、规则纵纹、密集尖线",
-    "anchor": "球桶形、纵棱、规则刺座",
-    "referenceColors": "绿色配金黄刺"
-  },
-  {
-    "id": "F047",
-    "name": "黄毛掌／兔耳仙人掌",
-    "textures": [
-      "structured"
-    ],
-    "shapes": [
-      "branching",
-      "repeating"
-    ],
-    "moods": [
-      "sharp",
-      "open"
-    ],
-    "cues": "波点、扁圆块面、分段拼接",
-    "anchor": "扁圆茎节、分叉、点状刺座",
-    "referenceColors": "绿色配黄或乳白刺座"
-  },
-  {
-    "id": "F048",
-    "name": "拟石莲花类多肉",
-    "textures": [
-      "fleshy",
-      "smooth"
-    ],
-    "shapes": [
-      "rosette",
-      "round"
-    ],
-    "moods": [
-      "open",
-      "airy"
-    ],
-    "cues": "厚实平滑、紧凑对称、低饱和",
-    "anchor": "肉质厚叶、莲座、同心螺旋",
-    "referenceColors": "灰绿、蓝灰、灰粉或粉红叶尖"
-  },
-  {
-    "id": "F049",
-    "name": "斑马十二卷",
-    "textures": [
-      "fleshy",
-      "ribbed"
-    ],
-    "shapes": [
-      "rosette",
-      "angular"
-    ],
-    "moods": [
-      "sharp"
-    ],
-    "cues": "深底浅条纹、尖角、紧凑几何",
-    "anchor": "尖叶莲座、凸起白纹、重复尖角",
-    "referenceColors": "深绿配白纹"
-  },
-  {
-    "id": "F050",
-    "name": "芦荟",
-    "textures": [
-      "fleshy",
-      "structured"
-    ],
-    "shapes": [
-      "rosette",
-      "angular"
-    ],
-    "moods": [
-      "sharp",
-      "open"
-    ],
-    "cues": "厚实、修长尖角、锯齿边、外展",
-    "anchor": "长尖厚叶、锯齿叶缘、放射莲座",
-    "referenceColors": "灰绿、蓝绿、鲜绿"
+ {
+  "id": "F001",
+  "name": "红掌",
+  "textures": [
+   "glossy"
+  ],
+  "shapes": [
+   "cupped"
+  ],
+  "moods": [
+   "bright"
+  ],
+  "cues": "漆皮、皮革、亮缎、大块反光",
+  "anchor": "心形佛焰苞、突出肉穗、蜡质高光",
+  "referenceColors": "红、粉、白、绿、酒红或巧克力色",
+  "colors": [
+   "#a61d25"
+  ],
+  "literary": {
+   "zh": "你是爱，是暖，是希望，\n你是人间的四月天！",
+   "en": "—You are love, warmth, and hope unfurled,\nYou are an April day in this world!",
+   "attribution": "林徽因 Lin Huiyin｜《你是人间的四月天》/ You Are an April Day Incarnate",
+   "author": "林徽因 Lin Huiyin",
+   "work": "《你是人间的四月天》/ You Are an April Day Incarnate",
+   "lang": "中文",
+   "status": "公开发表译文｜译者 Mike Fu",
+   "keywords": [
+    "热情",
+    "温暖",
+    "祝福"
+   ],
+   "source": "https://chajournal.com/2024/01/27/lin-huiyin/",
+   "altSource": "https://chajournal.com/2024/01/27/lin-huiyin/"
   }
+ },
+ {
+  "id": "F002",
+  "name": "马蹄莲",
+  "textures": [
+   "glossy",
+   "structured"
+  ],
+  "shapes": [
+   "cupped"
+  ],
+  "moods": [
+   "open",
+   "sharp"
+  ],
+  "cues": "光滑面料、单侧翻领、卷边",
+  "anchor": "单侧卷曲、漏斗形、连续曲面",
+  "referenceColors": "白、黄、橙、粉、紫、深紫",
+  "colors": [
+   "#d98cba"
+  ],
+  "literary": {
+   "zh": "我已把我的梦铺在你脚下；\n请轻轻地踏，因为你踏着我的梦。",
+   "en": "I have spread my dreams under your feet;\nTread softly because you tread on my dreams.",
+   "attribution": "W. B. Yeats 叶芝｜He Wishes for the Cloths of Heaven《他渴望天国的锦缎》",
+   "author": "W. B. Yeats 叶芝",
+   "work": "He Wishes for the Cloths of Heaven《他渴望天国的锦缎》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "珍重",
+    "温柔",
+    "托付"
+   ],
+   "source": "https://yeats.ie/poems/he-wishes-for-the-cloths-of-heaven/",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F003",
+  "name": "蝴蝶兰",
+  "textures": [
+   "glossy",
+   "smooth"
+  ],
+  "shapes": [
+   "spread"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "丝缎、左右对称、局部异色",
+  "anchor": "宽瓣、双侧对称、突出唇瓣",
+  "referenceColors": "白、粉、紫红、淡黄或带斑点",
+  "colors": [
+   "#eee7d8"
+  ],
+  "literary": {
+   "zh": "不知周之梦为胡蝶与，胡蝶之梦为周与？",
+   "en": "Was it Zhuang Zhou dreaming he was a butterfly, or a butterfly dreaming it was Zhuang Zhou?",
+   "attribution": "《庄子·齐物论》",
+   "author": "《庄子·齐物论》",
+   "work": "",
+   "lang": "中文",
+   "status": "公开发表译文｜LIANG Yao、LIANG Choo、Mick Le Moignan",
+   "keywords": [
+    "轻盈",
+    "留恋",
+    "告别"
+   ],
+   "source": "https://www.cambridgerivers.com/xusecond-farewell-to-cambridge",
+   "altSource": "https://www.cambridgerivers.com/xusecond-farewell-to-cambridge"
+  }
+ },
+ {
+  "id": "F004",
+  "name": "栀子花",
+  "textures": [
+   "smooth",
+   "layered"
+  ],
+  "shapes": [
+   "round"
+  ],
+  "moods": [
+   "airy",
+   "bright"
+  ],
+  "cues": "奶白、整洁叠层、深浅鲜明",
+  "anchor": "厚实叠瓣、紧凑花心、亮绿叶",
+  "referenceColors": "白或奶油白配深绿",
+  "colors": [
+   "#eee9d7"
+  ],
+  "literary": {
+   "zh": "如果能在开满了栀子花的山坡上\n与你相遇",
+   "en": "If I could meet you on a hillside\ncovered in blooming gardenias.",
+   "attribution": "席慕蓉 Xi Murong｜《盼望》/ Longing",
+   "author": "席慕蓉 Xi Murong",
+   "work": "《盼望》/ Longing",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "期待",
+    "相遇",
+    "温柔"
+   ],
+   "source": "https://sdyywz.shu.edu.cn/info/1024/2025.htm",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F005",
+  "name": "广玉兰",
+  "textures": [
+   "glossy",
+   "layered"
+  ],
+  "shapes": [
+   "cupped"
+  ],
+  "moods": [
+   "open"
+  ],
+  "cues": "奶白色叠瓣、厚缎光泽、深绿叶片",
+  "anchor": "厚实白瓣、层层展开、中央花蕊",
+  "referenceColors": "奶白配深绿",
+  "colors": [
+   "#eee7d2"
+  ],
+  "literary": {
+   "zh": "韵友自知人意好，隔帘轻解白霓裳。",
+   "en": "My graceful friend knows my fondness. Behind the curtain, she gently loosens her white robe.",
+   "attribution": "沈周 Shen Zhou · 《题玉兰》（英译）",
+   "author": "沈周 Shen Zhou · 《题玉兰》（英译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "坚韧",
+    "尊严",
+    "重生"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/46446/still-i-rise",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F006",
+  "name": "郁金香",
+  "textures": [
+   "smooth"
+  ],
+  "shapes": [
+   "cupped",
+   "linear"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "精纺、平整棉料、收拢长廓形",
+  "anchor": "杯形花头、光滑大瓣、长茎",
+  "referenceColors": "白、黄、橙、粉、红、紫、深紫",
+  "colors": [
+   "#d1c3a1"
+  ],
+  "literary": {
+   "zh": "我感觉到自己的心，像一捧红花，为了爱我而一开一合。",
+   "en": "And I am aware of my heart: it opens and closes\nIts bowl of red blooms out of sheer love of me.",
+   "attribution": "Sylvia Plath 西尔维娅·普拉斯｜Tulips《郁金香》",
+   "author": "Sylvia Plath 西尔维娅·普拉斯",
+   "work": "Tulips《郁金香》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "强烈",
+    "挣扎",
+    "生命感"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/49013/tulips-56d22ab68fdd0",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F007",
+  "name": "银莲花",
+  "textures": [
+   "smooth",
+   "sheer"
+  ],
+  "shapes": [
+   "spread"
+  ],
+  "moods": [
+   "bright",
+   "open"
+  ],
+  "cues": "浅色大块面、深色视觉焦点",
+  "anchor": "宽薄瓣、深花心、内外色差",
+  "referenceColors": "白、粉、红、紫或蓝紫配深花心",
+  "colors": [
+   "#eee9e5"
+  ],
+  "literary": {
+   "zh": "如何让你遇见我\n在我最美丽的时刻",
+   "en": "How may I let you meet me\nat the moment when I am most beautiful?",
+   "attribution": "席慕蓉 Xi Murong｜《一棵开花的树》/ A Tree in Blossom",
+   "author": "席慕蓉 Xi Murong",
+   "work": "《一棵开花的树》/ A Tree in Blossom",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "盼望",
+    "珍惜",
+    "相思"
+   ],
+   "source": "https://sdyywz.shu.edu.cn/info/1024/2025.htm",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F008",
+  "name": "非洲菊",
+  "textures": [
+   "smooth"
+  ],
+  "shapes": [
+   "round",
+   "rosette"
+  ],
+  "moods": [
+   "bright"
+  ],
+  "cues": "明快纯色、平展圆形、中心焦点",
+  "anchor": "圆盘、放射长瓣、对比花心",
+  "referenceColors": "白、黄、橙、粉、红、珊瑚",
+  "colors": [
+   "#e96522"
+  ],
+  "literary": {
+   "zh": "啊，我的敌人，我的朋友——\n它绽放出多么美的光！",
+   "en": "But ah, my foes, and oh, my friends—\nIt gives a lovely light!",
+   "attribution": "Edna St. Vincent Millay 埃德娜·圣文森特·米莱｜First Fig《第一枚无花果》",
+   "author": "Edna St. Vincent Millay 埃德娜·圣文森特·米莱",
+   "work": "First Fig《第一枚无花果》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "热烈",
+    "喜悦",
+    "光亮"
+   ],
+   "source": "https://www.poetryfoundation.org/poetrymagazine/poems/14095/first-fig",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F009",
+  "name": "向日葵",
+  "textures": [
+   "smooth",
+   "rough"
+  ],
+  "shapes": [
+   "round",
+   "rosette"
+  ],
+  "moods": [
+   "bright"
+  ],
+  "cues": "大块暖色、厚实、明暗对比",
+  "anchor": "大花盘、放射花瓣、粗直茎",
+  "referenceColors": "亮黄、金黄、橙黄或酒红",
+  "colors": [
+   "#e8bb25"
+  ],
+  "literary": {
+   "zh": "你数着太阳的步子，寻找一个金色的归处。",
+   "en": "Who countest the steps of the sun,\nSeeking after that sweet golden clime",
+   "attribution": "William Blake 威廉·布莱克 · Ah! Sunflower《啊，向日葵！》（自译）",
+   "author": "William Blake 威廉·布莱克 · Ah! Sunflower《啊，向日葵！》（自译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "希望",
+    "忠诚",
+    "向往"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/150995/dreams-5d767850da976",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F010",
+  "name": "尤加利／银叶桉",
+  "textures": [
+   "smooth"
+  ],
+  "shapes": [
+   "repeating",
+   "branching"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "灰调、圆形重复、疏朗",
+  "anchor": "圆或卵形叶、重复叶序、粉哑叶面",
+  "referenceColors": "银灰绿、蓝灰绿或干燥灰褐",
+  "colors": [
+   "#adb9b0"
+  ],
+  "literary": {
+   "zh": "我进入野物的宁静，\n它们不会为未来的忧伤耗尽此生。",
+   "en": "I come into the peace of wild things\nwho do not tax their lives with forethought\nof grief.",
+   "attribution": "Wendell Berry 温德尔·贝里｜The Peace of Wild Things《野物的宁静》",
+   "author": "Wendell Berry 温德尔·贝里",
+   "work": "The Peace of Wild Things《野物的宁静》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "安宁",
+    "从容",
+    "自由"
+   ],
+   "source": "https://www.brinkerhoffpoetry.org/poems/the-peace-of-wild-things",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F011",
+  "name": "百合",
+  "textures": [
+   "structured"
+  ],
+  "shapes": [
+   "angular",
+   "spread"
+  ],
+  "moods": [
+   "open",
+   "sharp"
+  ],
+  "cues": "硬挺、尖领、外展衣袖",
+  "anchor": "六枚花被、外展尖瓣、长花药",
+  "referenceColors": "白、粉、黄、橙、红或带斑点",
+  "colors": [
+   "#8d9573"
+  ],
+  "literary": {
+   "zh": "我将你的心带在身边。",
+   "en": "i carry your heart with me.",
+   "attribution": "E. E. Cummings E. E. 卡明斯｜i carry your heart with me",
+   "author": "E. E. Cummings E. E. 卡明斯",
+   "work": "i carry your heart with me",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "真诚",
+    "珍视",
+    "爱"
+   ],
+   "source": "https://www.poetryfoundation.org/poetrymagazine/poems/49493/i-carry-your-heart-with-mei-carry-it-in",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F012",
+  "name": "天堂鸟／鹤望兰",
+  "textures": [
+   "structured"
+  ],
+  "shapes": [
+   "angular"
+  ],
+  "moods": [
+   "sharp",
+   "bright"
+  ],
+  "cues": "西装剪裁、斜向尖角、撞色",
+  "anchor": "鸟喙状苞片、尖角、明确朝向",
+  "referenceColors": "橙和蓝紫配绿",
+  "colors": [
+   "#d4d2c4"
+  ],
+  "literary": {
+   "zh": "凭自己的翅膀飞翔，飞得再高也不算太高。",
+   "en": "No bird soars too high, if he soars with his own wings.",
+   "attribution": "William Blake 威廉·布莱克 · The Marriage of Heaven and Hell《天堂与地狱的婚姻》（中译）",
+   "author": "William Blake 威廉·布莱克 · The Marriage of Heaven and Hell《天堂与地狱的婚姻》（中译）",
+   "work": "",
+   "lang": "中文",
+   "status": "网络公开英译｜网页未明确署名译者",
+   "keywords": [
+    "独立",
+    "平等",
+    "相守"
+   ],
+   "source": "https://www.gushiwen.cn/shiwenv_3eebdc329a26.aspx",
+   "altSource": "https://wyxy.zznu.edu.cn/info/1561/17841.htm"
+  }
+ },
+ {
+  "id": "F013",
+  "name": "球形大丽花",
+  "textures": [
+   "structured",
+   "layered"
+  ],
+  "shapes": [
+   "round",
+   "repeating"
+  ],
+  "moods": [
+   "sharp",
+   "bright"
+  ],
+  "cues": "规则褶裥、几何、紧密对称",
+  "anchor": "球状花头、规则瓣序、密集放射",
+  "referenceColors": "白、黄、橙、粉、红、紫、酒红",
+  "colors": [
+   "#ded8c4"
+  ],
+  "literary": {
+   "zh": "你愿和我一起庆祝吗——\n我塑造出的这般生命？",
+   "en": "won’t you celebrate with me\nwhat i have shaped into\na kind of life?",
+   "attribution": "Lucille Clifton 露西尔·克利夫顿｜won’t you celebrate with me",
+   "author": "Lucille Clifton 露西尔·克利夫顿",
+   "work": "won’t you celebrate with me",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "尊严",
+    "自我肯定",
+    "庆祝"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/50974/wont-you-celebrate-with-me",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F014",
+  "name": "绒球葱",
+  "textures": [
+   "structured"
+  ],
+  "shapes": [
+   "round",
+   "linear"
+  ],
+  "moods": [
+   "sharp",
+   "open"
+  ],
+  "cues": "圆形体积、长直线、细点阵",
+  "anchor": "球形花序、星状小花、直花葶",
+  "referenceColors": "紫、淡紫、白",
+  "colors": [
+   "#8b9d4c"
+  ],
+  "literary": {
+   "zh": "在一粒沙里看见一个世界，在一朵野花里看见一座天堂",
+   "en": "To see a world in a grain of sand\nAnd a heaven in the Pompon Chive,.",
+   "attribution": "鲁迅 Lu Xun｜《故乡》/ My Old Home",
+   "author": "鲁迅 Lu Xun",
+   "work": "《故乡》/ My Old Home",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "同行",
+    "创造",
+    "希望"
+   ],
+   "source": "https://zh.wikisource.org/zh-hans/故鄉_(魯迅)",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F015",
+  "name": "银叶菊",
+  "textures": [
+   "fuzzy"
+  ],
+  "shapes": [
+   "perforated",
+   "branching"
+  ],
+  "moods": [
+   "airy",
+   "sharp"
+  ],
+  "cues": "羊毛、抓绒、银灰、细碎边缘",
+  "anchor": "银白绒毛叶、深裂叶缘",
+  "referenceColors": "银白、浅灰、灰绿",
+  "colors": [
+   "#d5bd35"
+  ],
+  "literary": {
+   "zh": "我还没有结束我的改变。",
+   "en": "I am not done with my changes.",
+   "attribution": "Stanley Kunitz 斯坦利·库尼茨｜The Layers《层次》",
+   "author": "Stanley Kunitz 斯坦利·库尼茨",
+   "work": "The Layers《层次》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "成长",
+    "韧性",
+    "变化"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/54897/the-layers",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F016",
+  "name": "绵毛水苏／羊耳草",
+  "textures": [
+   "fuzzy"
+  ],
+  "shapes": [
+   "cupped"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "马海毛、羊绒、短绒、厚实块面",
+  "anchor": "厚软椭圆叶、密集细绒毛",
+  "referenceColors": "银灰、灰绿、浅灰白",
+  "colors": [
+   "#8b7297"
+  ],
+  "literary": {
+   "zh": "你只需让身体里那柔软的小兽，\n去爱它所爱的。",
+   "en": "You only have to let the soft animal of your body\nlove what it loves.",
+   "attribution": "Mary Oliver 玛丽·奥利弗｜Wild Geese《野雁》",
+   "author": "Mary Oliver 玛丽·奥利弗",
+   "work": "Wild Geese《野雁》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "温柔",
+    "自我接纳",
+    "自由"
+   ],
+   "source": "https://www.poetryfoundation.org/blog/uncategorized/52840/journal-day-five-56d34c6460dc4",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F017",
+  "name": "兔尾草",
+  "textures": [
+   "fuzzy"
+  ],
+  "shapes": [
+   "round",
+   "linear"
+  ],
+  "moods": [
+   "airy"
+  ],
+  "cues": "毛绒小团、柔软圆头、细线",
+  "anchor": "卵圆绒毛穗、细长茎",
+  "referenceColors": "米白、奶油、浅麦",
+  "colors": [
+   "#cbb99d"
+  ],
+  "literary": {
+   "zh": "把阳光捧在怀里，向万物轻轻鞠躬。",
+   "en": "And hold the sunshine in its lap\nAnd bow to everything.",
+   "attribution": "Emily Dickinson 艾米莉·狄金森 · The Grass《草》（中译）",
+   "author": "Emily Dickinson 艾米莉·狄金森 · The Grass《草》（中译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "轻盈",
+    "当下",
+    "自在"
+   ],
+   "source": "https://en.wikisource.org/wiki/Fireflies",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F018",
+  "name": "鸢尾",
+  "textures": [
+   "smooth",
+   "sheer"
+  ],
+  "shapes": [
+   "spread",
+   "angular"
+  ],
+  "moods": [
+   "open",
+   "sharp"
+  ],
+  "cues": "柔薄花瓣、起伏褶边、紫色或黄色撞色",
+  "anchor": "三片外垂花瓣、直立内瓣、细长茎",
+  "referenceColors": "紫、蓝紫、黄或奶白配绿",
+  "colors": [
+   "#6036ab"
+  ],
+  "literary": {
+   "zh": "从我生命深处涌出一泓泉水，湛蓝的海面上浮着深蓝的影。",
+   "en": "From the center of my life came\na great fountain, deep blue\nshadows on azure seawater.",
+   "attribution": "Louise Glück 露易丝·格丽克 · The Wild Iris《野鸢尾》",
+   "author": "Louise Glück 露易丝·格丽克 · The Wild Iris《野鸢尾》",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "无声的爱",
+    "守护",
+    "感恩"
+   ],
+   "source": "https://district8sonpm.org/wp-content/uploads/2020/12/The-Wild-Iris-Louise-Gluck-1992.pdf",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F019",
+  "name": "月季／园艺玫瑰",
+  "textures": [
+   "layered",
+   "glossy"
+  ],
+  "shapes": [
+   "cupped",
+   "rosette"
+  ],
+  "moods": [
+   "open",
+   "bright"
+  ],
+  "cues": "丝绒、缎面、卷曲装饰、层叠领口",
+  "anchor": "螺旋花心、层叠圆瓣、杯形",
+  "referenceColors": "白、奶油、黄、橙、粉、红、酒红",
+  "colors": [
+   "#df8537"
+  ],
+  "literary": {
+   "zh": "只道花无十日红，\n此花无日不春风。",
+   "en": "People say blossoms rarely stay red for ten days;\nyet this flower blooms in spring breezes day after day.",
+   "attribution": "杨万里 Yang Wanli｜《腊前月季》/ Rose Before the Twelfth Lunar Month",
+   "author": "杨万里 Yang Wanli",
+   "work": "《腊前月季》/ Rose Before the Twelfth Lunar Month",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "恒久",
+    "生机",
+    "珍视"
+   ],
+   "source": "https://www.gushiwen.cn/shiwenv.aspx?id=d623a924c028",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F020",
+  "name": "鸡冠花",
+  "textures": [
+   "fuzzy",
+   "layered"
+  ],
+  "shapes": [
+   "spread",
+   "repeating"
+  ],
+  "moods": [
+   "sharp",
+   "bright"
+  ],
+  "cues": "天鹅绒、灯芯绒、密集曲褶",
+  "anchor": "脑回状褶皱、不规则冠形、绒面",
+  "referenceColors": "红、酒红、粉、紫红、黄、橙",
+  "colors": [
+   "#a02158"
+  ],
+  "literary": {
+   "zh": "一枝秾艳对秋光，露滴风摇倚砌傍。",
+   "en": "A richly colored stem meets the autumn light, swaying beside the steps as dew drips.",
+   "attribution": "罗邺 · 《鸡冠花》",
+   "author": "罗邺 · 《鸡冠花》",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "独立",
+    "自我",
+    "热烈"
+   ],
+   "source": "https://poets.org/poem/i-am-not-yours",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F021",
+  "name": "三色堇",
+  "textures": [
+   "fuzzy",
+   "smooth"
+  ],
+  "shapes": [
+   "spread"
+  ],
+  "moods": [
+   "bright"
+  ],
+  "cues": "绒面、双色或三色分区、深色中心",
+  "anchor": "宽瓣、平展、中央深斑",
+  "referenceColors": "黄、白、紫、蓝紫、酒红或近黑深紫",
+  "colors": [
+   "#ae293d"
+  ],
+  "literary": {
+   "zh": "这里还有三色堇，那是为了思念。",
+   "en": "And there is pansies, that’s for thoughts.",
+   "attribution": "William Shakespeare 莎士比亚｜Hamlet《哈姆雷特》IV.5",
+   "author": "William Shakespeare 莎士比亚",
+   "work": "Hamlet《哈姆雷特》IV.5",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "思念",
+    "记挂",
+    "追怀"
+   ],
+   "source": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/5/",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F022",
+  "name": "波斯菊",
+  "textures": [
+   "sheer"
+  ],
+  "shapes": [
+   "spread",
+   "branching"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "雪纺、欧根纱、轻薄裙摆、留白",
+  "anchor": "轻薄花瓣、疏朗结构、细茎细叶",
+  "referenceColors": "白、粉、玫红或黄橙",
+  "colors": [
+   "#e6e6dd"
+  ],
+  "literary": {
+   "zh": "告诉我，你打算如何度过\n这仅有一次、狂野而珍贵的一生？",
+   "en": "Tell me, what is it you plan to do\nwith your one wild and precious life?",
+   "attribution": "Mary Oliver 玛丽·奥利弗｜The Summer Day《夏日》",
+   "author": "Mary Oliver 玛丽·奥利弗",
+   "work": "The Summer Day《夏日》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "自在",
+    "生命感",
+    "选择"
+   ],
+   "source": "https://www.poetryfoundation.org/poetrymagazine/articles/69334/poetry-daily",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F023",
+  "name": "虞美人",
+  "textures": [
+   "sheer"
+  ],
+  "shapes": [
+   "cupped",
+   "spread"
+  ],
+  "moods": [
+   "airy",
+   "bright"
+  ],
+  "cues": "薄纱、半透明褶皱、轻薄边缘",
+  "anchor": "纸质薄瓣、浅褶、细茎",
+  "referenceColors": "红、粉、白或双色",
+  "colors": [
+   "#d12b23"
+  ],
+  "literary": {
+   "zh": "芳心寂寞寄寒枝，旧曲闻来似敛眉。",
+   "en": "A lonely heart rests on a cold stem. At the sound of the old song, the flower seems to draw its brows together.",
+   "attribution": "许彦国 · 《虞美人草行》（英译）",
+   "author": "许彦国 · 《虞美人草行》（英译）",
+   "work": "",
+   "lang": "中文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "哀思",
+    "记忆",
+    "被爱"
+   ],
+   "source": "https://poets.org/poem/flanders-fields",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F024",
+  "name": "香豌豆花",
+  "textures": [
+   "sheer",
+   "layered"
+  ],
+  "shapes": [
+   "branching",
+   "cupped"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "飘带、轻纱、褶边、弯曲细线",
+  "anchor": "蝶形褶瓣、轻薄花面、卷须",
+  "referenceColors": "白、粉、紫、蓝紫、酒红或双色",
+  "colors": [
+   "#b794c1"
+  ],
+  "literary": {
+   "zh": "爱总要到离别时刻，\n才知道自己有多深。",
+   "en": "And ever has it been that love knows not its own depth\nuntil the hour of separation.",
+   "attribution": "Kahlil Gibran 纪伯伦｜The Prophet《先知》·On Love",
+   "author": "Kahlil Gibran 纪伯伦",
+   "work": "The Prophet《先知》·On Love",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "离别",
+    "深情",
+    "珍重"
+   ],
+   "source": "https://www.gutenberg.org/cache/epub/58585/pg58585-images.html",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F025",
+  "name": "满天星",
+  "textures": [
+   "openwork"
+  ],
+  "shapes": [
+   "branching",
+   "repeating"
+  ],
+  "moods": [
+   "airy"
+  ],
+  "cues": "细网纱、小点重复、疏朗微小单元",
+  "anchor": "单枝分叉、小花点阵、枝间留白",
+  "referenceColors": "白、淡粉",
+  "colors": [
+   "#e7e8df"
+  ],
+  "literary": {
+   "zh": "夜里抬头看天时，你会觉得，满天的星星都在笑。",
+   "en": "When you look up at the sky at night, it will seem as though all the stars are laughing.",
+   "attribution": "Antoine de Saint-Exupéry 安托万·德·圣埃克苏佩里 · Le Petit Prince《小王子》第 26 章（节选，中英均由法文自译）",
+   "author": "Antoine de Saint-Exupéry 安托万·德·圣埃克苏佩里 · Le Petit Prince《小王子》第 26 章（节选，中英均由法文自译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "持久的爱",
+    "记忆"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/47594/an-arundel-tomb",
+   "altSource": ""
+  }
+ },
+ {
+  "id": "F026",
+  "name": "蕾丝花／白色伞形花材",
+  "textures": [
+   "openwork"
+  ],
+  "shapes": [
+   "spread",
+   "branching"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "蕾丝、钩针、放射网格、细密孔隙",
+  "anchor": "伞形花序、细分枝、镂空",
+  "referenceColors": "白或乳白配浅绿",
+  "literary": {
+   "zh": "整夜把露珠像珍珠一样串起来，把自己装点得那么精巧。",
+   "en": "And thread the dews all night, like pearls,\nAnd make itself so fine.",
+   "attribution": "Emily Dickinson 艾米莉·狄金森 · The Grass《草》（中译）",
+   "author": "Emily Dickinson 艾米莉·狄金森 · The Grass《草》（中译）",
+   "work": "",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "距离",
+    "联系",
+    "牵挂"
+   ],
+   "source": "https://www.gushiwen.cn/shiwenv_131224415e43.aspx",
+   "altSource": ""
+  },
+  "colors": [
+   "#707050",
+   "#303030",
+   "#b0b090"
+  ]
+ },
+ {
+  "id": "F027",
+  "name": "文竹",
+  "textures": [
+   "openwork"
+  ],
+  "shapes": [
+   "branching",
+   "spread"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "细网、轻薄针织、细碎分叉",
+  "anchor": "云雾状细枝叶、层层分叉、留白",
+  "referenceColors": "浅绿、鲜绿、深绿",
+  "literary": {
+   "zh": "竹影和诗瘦。",
+   "en": "Bamboo shadows are spare, like the lines of a poem.",
+   "attribution": "王庭筠 Wang Tingyun · 《绝句》 Quatrain（英译）",
+   "author": "王庭筠 Wang Tingyun · 《绝句》 Quatrain（英译）",
+   "work": "",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "时光",
+    "沉思",
+    "珍惜"
+   ],
+   "source": "https://zh.wikisource.org/zh-hans/匆匆",
+   "altSource": ""
+  },
+  "colors": [
+   "#303030",
+   "#507030"
+  ]
+ },
+ {
+  "id": "F028",
+  "name": "龟背竹叶",
+  "textures": [
+   "openwork",
+   "structured"
+  ],
+  "shapes": [
+   "perforated",
+   "spread"
+  ],
+  "moods": [
+   "open",
+   "sharp"
+  ],
+  "cues": "镂空切口、大块面、孔洞",
+  "anchor": "宽大叶面、深裂边、孔洞",
+  "referenceColors": "鲜绿、深绿或绿白",
+  "literary": {
+   "zh": "虚室生白，吉祥止止。",
+   "en": "An empty room fills with light, and good fortune comes to rest there.",
+   "attribution": "《庄子·人间世》（英译）",
+   "author": "《庄子·人间世》（英译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "希望",
+    "改变",
+    "修复"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/89897/good-bones",
+   "altSource": ""
+  },
+  "colors": [
+   "#707030",
+   "#303010",
+   "#90b050"
+  ]
+ },
+ {
+  "id": "F029",
+  "name": "康乃馨",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "round",
+   "repeating"
+  ],
+  "moods": [
+   "airy",
+   "bright"
+  ],
+  "cues": "荷叶边、蕾丝、百褶、细碎边缘",
+  "anchor": "锯齿瓣缘、密褶、团状花头",
+  "referenceColors": "白、粉、红、紫红、黄、浅绿或双色",
+  "literary": {
+   "zh": "如果爱无法对等，\n就让我成为爱得更多的那一个。",
+   "en": "If equal affection cannot be,\nLet the more loving one be me.",
+   "attribution": "W. H. Auden 威斯坦·休·奥登｜The More Loving One《爱得更多的人》",
+   "author": "W. H. Auden 威斯坦·休·奥登",
+   "work": "The More Loving One《爱得更多的人》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "关爱",
+    "付出",
+    "守护"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/161869/the-more-loving-one-65a7f822258fd",
+   "altSource": ""
+  },
+  "colors": [
+   "#d070b0",
+   "#505030",
+   "#f0b0d0"
+  ]
+ },
+ {
+  "id": "F030",
+  "name": "花毛茛／洋牡丹",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "round",
+   "rosette"
+  ],
+  "moods": [
+   "bright",
+   "open"
+  ],
+  "cues": "细褶、多层薄料、紧凑圆形",
+  "anchor": "紧密同心薄瓣、圆整花头",
+  "referenceColors": "白、奶油、黄、橙、粉、红、酒红",
+  "literary": {
+   "zh": "美丽的梦和美丽的诗一样，\n都是可遇而不可求的。",
+   "en": "Beautiful dreams, like beautiful poems,\nmay be encountered but cannot be demanded.",
+   "attribution": "席慕蓉 Xi Murong｜《初相遇》/ First Encounter",
+   "author": "席慕蓉 Xi Murong",
+   "work": "《初相遇》/ First Encounter",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "欣赏",
+    "珍惜",
+    "际遇"
+   ],
+   "source": "https://sdyywz.shu.edu.cn/info/1024/2025.htm",
+   "altSource": ""
+  },
+  "colors": [
+   "#d09090",
+   "#907070",
+   "#503030"
+  ]
+ },
+ {
+  "id": "F031",
+  "name": "洋桔梗",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "cupped"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "软叠层、波浪边、渐变、滚边",
+  "anchor": "杯状花头、波浪瓣缘、柔软层次",
+  "referenceColors": "白、奶油、粉、紫、浅绿或双色边",
+  "literary": {
+   "zh": "忽然我明白，\n如果我走出这副身躯，我便会开成花。",
+   "en": "Suddenly I realize\nThat if I stepped out of my body I would break\nInto blossom.",
+   "attribution": "James Wright 詹姆斯·赖特｜A Blessing《祝福》",
+   "author": "James Wright 詹姆斯·赖特",
+   "work": "A Blessing《祝福》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "喜悦",
+    "惊叹",
+    "欣赏"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/46481/a-blessing",
+   "altSource": ""
+  },
+  "colors": [
+   "#d0d0d0",
+   "#305030",
+   "#909090"
+  ]
+ },
+ {
+  "id": "F032",
+  "name": "芍药",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "round",
+   "spread"
+  ],
+  "moods": [
+   "open",
+   "bright"
+  ],
+  "cues": "蓬松裙摆、大体积叠层、宽松曲面",
+  "anchor": "宽大重瓣、蓬松体积、起伏花缘",
+  "referenceColors": "白、奶油、粉、珊瑚、红、酒红",
+  "literary": {
+   "zh": "有情芍药含春泪，\n无力蔷薇卧晓枝。",
+   "en": "The tender peony holds spring tears;\nthe weary rose leans on a branch at dawn.",
+   "attribution": "秦观 Qin Guan｜《春日五首·其二》/ Spring Day",
+   "author": "秦观 Qin Guan",
+   "work": "《春日五首·其二》/ Spring Day",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "怜惜",
+    "春愁",
+    "柔情"
+   ],
+   "source": "https://www.gushiwen.cn/mingju/juv_aa55556a1a54.aspx",
+   "altSource": ""
+  },
+  "colors": [
+   "#b05050",
+   "#f09090",
+   "#303010"
+  ]
+ },
+ {
+  "id": "F033",
+  "name": "绣球",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "round",
+   "repeating"
+  ],
+  "moods": [
+   "bright",
+   "open"
+  ],
+  "cues": "小单元组成大块面、圆润廓形",
+  "anchor": "完整团状花序、重复小花",
+  "referenceColors": "白、粉、蓝、紫、绿",
+  "literary": {
+   "zh": "没有早一步，也没有晚一步，\n刚巧赶上了。",
+   "en": "Not a moment too early, nor a moment too late—\njust in time.",
+   "attribution": "张爱玲 Eileen Chang｜《爱》/ Love",
+   "author": "张爱玲 Eileen Chang",
+   "work": "《爱》/ Love",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "理解",
+    "相逢",
+    "缘分"
+   ],
+   "source": "https://www.sina.cn/news/detail/5326248289239139.html",
+   "altSource": ""
+  },
+  "colors": [
+   "#b0b0d0",
+   "#303010",
+   "#909090"
+  ]
+ },
+ {
+  "id": "F034",
+  "name": "刺芹／海冬青",
+  "textures": [
+   "rough",
+   "structured"
+  ],
+  "shapes": [
+   "angular",
+   "branching"
+  ],
+  "moods": [
+   "sharp"
+  ],
+  "cues": "牛仔、粗花呢、硬质配件、冷色尖角",
+  "anchor": "尖刺苞片、卵形花序、硬质分枝",
+  "referenceColors": "蓝、蓝紫、银灰绿",
+  "literary": {
+   "zh": "大潮与咸风扑打着它们，它们却像蓝色的火炬，在风暴中燃烧。",
+   "en": "Spring tides and salt winds blitz them\nbut they blaze in the storm like blue torches.",
+   "attribution": "Jean Sprackland · Sea Holly《海冬青》（中译）",
+   "author": "Jean Sprackland · Sea Holly《海冬青》（中译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "复原",
+    "勇气",
+    "生命力"
+   ],
+   "source": "https://poets.org/poem/instructions-not-giving/print",
+   "altSource": ""
+  },
+  "colors": [
+   "#303030",
+   "#505070",
+   "#9090b0"
+  ]
+ },
+ {
+  "id": "F035",
+  "name": "蓝刺头",
+  "textures": [
+   "rough"
+  ],
+  "shapes": [
+   "round",
+   "angular"
+  ],
+  "moods": [
+   "sharp"
+  ],
+  "cues": "粗硬面料、颗粒、圆形配尖刺",
+  "anchor": "球形花序、刺状表面、直茎",
+  "referenceColors": "蓝、蓝紫、灰蓝",
+  "literary": {
+   "zh": "你会再次爱上那个陌生人——曾经的自己。",
+   "en": "You will love again the stranger who was your self.",
+   "attribution": "Derek Walcott 德里克·沃尔科特｜Love After Love《爱之后的爱》",
+   "author": "Derek Walcott 德里克·沃尔科特",
+   "work": "Love After Love《爱之后的爱》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "自爱",
+    "边界",
+    "复归"
+   ],
+   "source": "https://poets.org/poem/love-after-love",
+   "altSource": ""
+  },
+  "colors": [
+   "#303050",
+   "#707090",
+   "#b0b0d0"
+  ]
+ },
+ {
+  "id": "F036",
+  "name": "莲蓬",
+  "textures": [
+   "rough"
+  ],
+  "shapes": [
+   "perforated"
+  ],
+  "moods": [
+   "sharp",
+   "open"
+  ],
+  "cues": "粗哑、规则圆孔、点阵、倒锥",
+  "anchor": "倒锥形果托、重复圆孔、长梗",
+  "referenceColors": "鲜绿或干燥棕褐",
+  "literary": {
+   "zh": "最喜小儿亡赖，\n溪头卧剥莲蓬。",
+   "en": "I love the playful child most of all,\nlying by the stream peeling lotus pods.",
+   "attribution": "辛弃疾 Xin Qiji｜《清平乐·村居》/ Village Life",
+   "author": "辛弃疾 Xin Qiji",
+   "work": "《清平乐·村居》/ Village Life",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "童真",
+    "欢喜",
+    "亲昵"
+   ],
+   "source": "https://www.gushiwen.cn/mingju/juv_7441c60da93a.aspx",
+   "altSource": ""
+  },
+  "colors": [
+   "#505030",
+   "#90b070",
+   "#b0b0b0"
+  ]
+ },
+ {
+  "id": "F037",
+  "name": "松果",
+  "textures": [
+   "rough",
+   "layered"
+  ],
+  "shapes": [
+   "round",
+   "repeating"
+  ],
+  "moods": [
+   "sharp"
+  ],
+  "cues": "粗花呢、皮革拼片、重复片层",
+  "anchor": "木质鳞片、螺旋排列、卵圆轮廓",
+  "referenceColors": "黄褐、棕、深褐",
+  "literary": {
+   "zh": "我的生命在一圈圈扩展的环中，向万物延伸。",
+   "en": "I live my life in widening circles that spread out over all things.",
+   "attribution": "Rainer Maria Rilke 赖内·马利亚·里尔克 · Das Stunden-Buch《时祷书》（中英均由德文自译）",
+   "author": "Rainer Maria Rilke 赖内·马利亚·里尔克 · Das Stunden-Buch《时祷书》（中英均由德文自译）",
+   "work": "",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "岁月",
+    "怀念",
+    "珍惜"
+   ],
+   "source": "https://sdyywz.shu.edu.cn/info/1024/2025.htm",
+   "altSource": ""
+  },
+  "colors": [
+   "#503010",
+   "#907050",
+   "#d09070"
+  ]
+ },
+ {
+  "id": "F038",
+  "name": "银扇草果荚",
+  "textures": [
+   "pearly",
+   "sheer"
+  ],
+  "shapes": [
+   "repeating",
+   "branching"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "银饰、薄亮片、半透明圆片、珠光",
+  "anchor": "扁圆薄膜、半透明、沿枝重复",
+  "referenceColors": "银白、珍珠白、浅米色",
+  "literary": {
+   "zh": "月光还是少年的月光，\n九州一色还是李白的霜。",
+   "en": "The moonlight is still the moonlight of my youth. Across the land, the same white gleam is still Li Bai’s frost.",
+   "attribution": "余光中 Yu Guangzhong · 《独白》（英译）",
+   "author": "余光中 Yu Guangzhong · 《独白》（英译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "真实",
+    "坦诚",
+    "自我"
+   ],
+   "source": "https://classicslaunch.org/works/woolf-a-room-of-ones-own/read/",
+   "altSource": ""
+  },
+  "colors": [
+   "#907070",
+   "#303030",
+   "#b0b0b0"
+  ]
+ },
+ {
+  "id": "F039",
+  "name": "麦穗",
+  "textures": [
+   "ribbed"
+  ],
+  "shapes": [
+   "linear",
+   "repeating"
+  ],
+  "moods": [
+   "sharp",
+   "open"
+  ],
+  "cues": "罗纹针织、绞花、纵向密集重复",
+  "anchor": "紧密穗粒、重复斜排、长直轴",
+  "referenceColors": "青绿、麦黄、金棕",
+  "literary": {
+   "zh": "为什么我的眼里常含泪水？\n因为我对这土地爱得深沉……",
+   "en": "Why are there always tears in my eyes?\nBecause I love this land so deeply…",
+   "attribution": "艾青 Ai Qing｜《我爱这土地》/ I Love This Land",
+   "author": "艾青 Ai Qing",
+   "work": "《我爱这土地》/ I Love This Land",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "大地",
+    "深情",
+    "守护"
+   ],
+   "source": "https://www.cnr.cn/ydzs/sysh/20190924/t20190924_524790830.shtml",
+   "altSource": ""
+  },
+  "colors": [
+   "#303030",
+   "#707050",
+   "#b09090"
+  ]
+ },
+ {
+  "id": "F040",
+  "name": "金鱼草",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "linear",
+   "repeating"
+  ],
+  "moods": [
+   "open",
+   "bright"
+  ],
+  "cues": "纵向纽扣、层叠、修长衣身",
+  "anchor": "直立花穗、唇形小花沿茎重复",
+  "referenceColors": "白、黄、橙、粉、红、紫红或双色",
+  "literary": {
+   "zh": "草树知春不久归，百般红紫斗芳菲。",
+   "en": "The plants know spring will soon depart, and a hundred reds and purples vie in bloom",
+   "attribution": "韩愈 Han Yu · 《晚春》",
+   "author": "韩愈 Han Yu · 《晚春》",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "选择",
+    "前行",
+    "可能性"
+   ],
+   "source": "https://www.poetryfoundation.org/poems/44272/the-road-not-taken",
+   "altSource": ""
+  },
+  "colors": [
+   "#505010",
+   "#b07070",
+   "#103010"
+  ]
+ },
+ {
+  "id": "F041",
+  "name": "飞燕草",
+  "textures": [
+   "layered"
+  ],
+  "shapes": [
+   "linear",
+   "repeating"
+  ],
+  "moods": [
+   "open",
+   "bright"
+  ],
+  "cues": "长条廓形、纵向装饰、冷色层次",
+  "anchor": "高直花穗、重复花簇、上窄下宽",
+  "referenceColors": "蓝、蓝紫、紫、粉、白",
+  "literary": {
+   "zh": "我欲穿花寻路，直入白云深处，浩气展虹霓。",
+   "en": "I long to find a path through the flowers, straight into the heart of the white clouds, and unfurl my spirit like a rainbow.",
+   "attribution": "黄庭坚 Huang Tingjian · 《水调歌头·游览》（英译",
+   "author": "黄庭坚 Huang Tingjian · 《水调歌头·游览》（英译",
+   "work": "",
+   "lang": "中文",
+   "status": "公开英译｜Cheng & Tsui 选集简介引文（译者未列）",
+   "keywords": [
+    "追光",
+    "希望",
+    "坚定"
+   ],
+   "source": "https://hanyu.baidu.com/shici/detail?pid=fac899f5687ed1c0d8ce02e9c217402c",
+   "altSource": "https://www.cheng-tsui.com/sites/default/files/previews/Selected%20Poems%20by%20Gu%20Cheng.pdf"
+  },
+  "colors": [
+   "#303050",
+   "#505090",
+   "#303010"
+  ]
+ },
+ {
+  "id": "F042",
+  "name": "薰衣草",
+  "textures": [
+   "ribbed"
+  ],
+  "shapes": [
+   "linear",
+   "repeating"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "低饱和、细窄重复、疏朗长线",
+  "anchor": "小花穗、细长茎、窄叶",
+  "referenceColors": "紫、蓝紫、淡紫配灰绿",
+  "literary": {
+   "zh": "他提着一篮薰衣草，带着紫色的梦走来。",
+   "en": "With a basket full of lavender\nAnd purple dreams he comes.",
+   "attribution": "Alfred Noyes 阿尔弗雷德·诺伊斯 · Lavender《薰衣草》（自译）",
+   "author": "Alfred Noyes 阿尔弗雷德·诺伊斯 · Lavender《薰衣草》（自译）",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "小确幸",
+    "平静",
+    "满足"
+   ],
+   "source": "https://www.brinkerhoffpoetry.org/poems/the-orange",
+   "altSource": ""
+  },
+  "colors": [
+   "#303030",
+   "#505070",
+   "#9070b0"
+  ]
+ },
+ {
+  "id": "F043",
+  "name": "芦苇穗",
+  "textures": [
+   "fringed"
+  ],
+  "shapes": [
+   "branching",
+   "linear"
+  ],
+  "moods": [
+   "airy"
+  ],
+  "cues": "流苏、松散纤维、垂坠边缘",
+  "anchor": "分枝羽状穗、疏松纤维、垂坠",
+  "referenceColors": "米白、浅棕、灰褐、淡紫褐",
+  "literary": {
+   "zh": "蒹葭苍苍，白露为霜。\n所谓伊人，在水一方。",
+   "en": "The reeds grow dense; white dew turns to frost.\nThe one I long for is across the water.",
+   "attribution": "《诗经·秦风·蒹葭》/ Book of Songs: Reeds",
+   "author": "《诗经·秦风·蒹葭》/ Book of Songs: Reeds",
+   "work": "",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "追寻",
+    "相思",
+    "远望"
+   ],
+   "source": "https://zh.wikisource.org/zh-hans/詩經/蒹葭",
+   "altSource": ""
+  },
+  "colors": [
+   "#303010",
+   "#503050"
+  ]
+ },
+ {
+  "id": "F044",
+  "name": "伯利恒之星",
+  "textures": [
+   "fringed"
+  ],
+  "shapes": [
+   "spread",
+   "branching"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "羽毛、长毛绒、外散、柔软扩张",
+  "anchor": "扇展花穗、细密长线、轻盈外缘",
+  "referenceColors": "银白、米色、浅金、淡粉褐",
+  "literary": {
+   "zh": "那颗曾为远行人引路的星，落到草叶间，开成一朵六角的白花。",
+   "en": "The star that once guided travelers came to rest in the grass and opened into a six-pointed white flower.",
+   "attribution": "据《马太福音》2:9 中星星引路的故事改写。",
+   "author": "据《马太福音》2:9 中星星引路的故事改写。",
+   "work": "",
+   "lang": "中文",
+   "status": "公开发表译文｜译者 Mike Fu",
+   "keywords": [
+    "清新",
+    "释然",
+    "希望"
+   ],
+   "source": "https://chajournal.com/2024/01/27/lin-huiyin/",
+   "altSource": "https://chajournal.com/2024/01/27/lin-huiyin/"
+  },
+  "colors": [
+   "#d0d0d0",
+   "#909090",
+   "#505050"
+  ]
+ },
+ {
+  "id": "F045",
+  "name": "蕨叶",
+  "textures": [
+   "fringed",
+   "openwork"
+  ],
+  "shapes": [
+   "branching",
+   "repeating"
+  ],
+  "moods": [
+   "airy",
+   "open"
+  ],
+  "cues": "羽状图案、流苏、重复侧枝、弧形",
+  "anchor": "中轴两侧重复小叶、羽状弧线",
+  "referenceColors": "浅绿、鲜绿、深绿",
+  "literary": {
+   "zh": "陟彼南山，言采其蕨。\n未见君子，忧心惙惙。",
+   "en": "Up the southern hill I climb to gather fern;\nnot seeing my beloved, my heart is troubled.",
+   "attribution": "《诗经·召南·草虫》/ Book of Songs: Grass Insects",
+   "author": "《诗经·召南·草虫》/ Book of Songs: Grass Insects",
+   "work": "",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "牵挂",
+    "期待",
+    "重逢"
+   ],
+   "source": "https://zh.wikisource.org/zh-hans/詩經/草蟲",
+   "altSource": ""
+  },
+  "colors": [
+   "#90b030",
+   "#303010",
+   "#507010"
+  ]
+ },
+ {
+  "id": "F046",
+  "name": "金琥仙人球",
+  "textures": [
+   "ribbed",
+   "structured"
+  ],
+  "shapes": [
+   "round",
+   "repeating"
+  ],
+  "moods": [
+   "sharp"
+  ],
+  "cues": "圆厚体积、规则纵纹、密集尖线",
+  "anchor": "球桶形、纵棱、规则刺座",
+  "referenceColors": "绿色配金黄刺",
+  "literary": {
+   "zh": "在我苦难的尽头，\n有一扇门。",
+   "en": "At the end of my suffering\nthere was a door.",
+   "attribution": "Louise Glück 露易丝·格丽克｜The Wild Iris《野鸢尾》",
+   "author": "Louise Glück 露易丝·格丽克",
+   "work": "The Wild Iris《野鸢尾》",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "坚韧",
+    "复苏",
+    "新生"
+   ],
+   "source": "https://www.americanpoems.com/poets/louise-gluck/the-wild-iris/",
+   "altSource": ""
+  },
+  "colors": [
+   "#303010",
+   "#705030",
+   "#b09050"
+  ]
+ },
+ {
+  "id": "F047",
+  "name": "黄毛掌／兔耳仙人掌",
+  "textures": [
+   "structured"
+  ],
+  "shapes": [
+   "branching",
+   "repeating"
+  ],
+  "moods": [
+   "sharp",
+   "open"
+  ],
+  "cues": "波点、扁圆块面、分段拼接",
+  "anchor": "扁圆茎节、分叉、点状刺座",
+  "referenceColors": "绿色配黄或乳白刺座",
+  "literary": {
+   "zh": "在我一生的黄金时代，\n我有好多奢望。",
+   "en": "In the golden age of my life,\nI had so many grand hopes.",
+   "attribution": "王小波 Wang Xiaobo｜《黄金时代》/ The Golden Age",
+   "author": "王小波 Wang Xiaobo",
+   "work": "《黄金时代》/ The Golden Age",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "朝气",
+    "欲望",
+    "自由"
+   ],
+   "source": "https://www.jiemian.com/article/1236457.html",
+   "altSource": ""
+  },
+  "colors": [
+   "#305030",
+   "#709050",
+   "#70b090"
+  ]
+ },
+ {
+  "id": "F048",
+  "name": "拟石莲花类多肉",
+  "textures": [
+   "fleshy",
+   "smooth"
+  ],
+  "shapes": [
+   "rosette",
+   "round"
+  ],
+  "moods": [
+   "open",
+   "airy"
+  ],
+  "cues": "厚实平滑、紧凑对称、低饱和",
+  "anchor": "肉质厚叶、莲座、同心螺旋",
+  "referenceColors": "灰绿、蓝灰、灰粉或粉红叶尖",
+  "literary": {
+   "zh": "从明天起，\n做一个幸福的人。",
+   "en": "Starting tomorrow,\nI will be a happy person.",
+   "attribution": "海子 Hai Zi｜《面朝大海，春暖花开》/ Facing the Sea, with Spring Blossoms",
+   "author": "海子 Hai Zi",
+   "work": "《面朝大海，春暖花开》/ Facing the Sea, with Spring Blossoms",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "希望",
+    "幸福",
+    "成长"
+   ],
+   "source": "https://www.wenming.cn/zgwmw_ysp/ysp_dt/ld/202008/t20200810_5745532.shtml",
+   "altSource": ""
+  },
+  "colors": [
+   "#d0b0b0",
+   "#909090",
+   "#707050"
+  ]
+ },
+ {
+  "id": "F049",
+  "name": "斑马十二卷",
+  "textures": [
+   "fleshy",
+   "ribbed"
+  ],
+  "shapes": [
+   "rosette",
+   "angular"
+  ],
+  "moods": [
+   "sharp"
+  ],
+  "cues": "深底浅条纹、尖角、紧凑几何",
+  "anchor": "尖叶莲座、凸起白纹、重复尖角",
+  "referenceColors": "深绿配白纹",
+  "literary": {
+   "zh": "在明暗之间，长出清楚的自己。",
+   "en": "Between light and shadow, I grow into a shape unmistakably my own.",
+   "attribution": "展览文案（出处待核）",
+   "author": "展览文案（出处待核）",
+   "work": "",
+   "lang": "中文",
+   "status": "英文为展览工作直译",
+   "keywords": [
+    "独立",
+    "坚定",
+    "向上"
+   ],
+   "source": "",
+   "altSource": ""
+  },
+  "colors": [
+   "#303030",
+   "#707050",
+   "#909090"
+  ]
+ },
+ {
+  "id": "F050",
+  "name": "芦荟",
+  "textures": [
+   "fleshy",
+   "structured"
+  ],
+  "shapes": [
+   "rosette",
+   "angular"
+  ],
+  "moods": [
+   "sharp",
+   "open"
+  ],
+  "cues": "厚实、修长尖角、锯齿边、外展",
+  "anchor": "长尖厚叶、锯齿叶缘、放射莲座",
+  "referenceColors": "灰绿、蓝绿、鲜绿",
+  "literary": {
+   "zh": "沙漠之所以美丽，是因为它在某个地方藏着一口井。",
+   "en": "What makes the desert beautiful is that somewhere it hides a well.",
+   "attribution": "Antoine de Saint-Exupéry 安托万·德·圣埃克苏佩里 · Le Petit Prince《小王子》第 24 章",
+   "author": "Antoine de Saint-Exupéry 安托万·德·圣埃克苏佩里 · Le Petit Prince《小王子》第 24 章",
+   "work": "",
+   "lang": "英文",
+   "status": "中文为展览工作直译",
+   "keywords": [
+    "生命",
+    "记忆",
+    "成长"
+   ],
+   "source": "https://poets.org/anthology/remember-2",
+   "altSource": ""
+  },
+  "colors": [
+   "#303030",
+   "#709090",
+   "#507050"
+  ]
+ }
 ]
