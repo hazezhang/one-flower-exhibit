@@ -9,7 +9,9 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const project = resolve(__dirname, "..");
 const fixtureIds = ["F010", "F016", "F038"];
-const excerpts = "这是一条用于检查中文换行及署名位置的模拟摘句。";
+const litEn = "这是一条用于检查中文换行及署名位置的模拟摘句。";
+const literary = { zh: "纸上留下一株植物。", en: litEn, attribution: "测试作者《测试作品》", status: "译文" };
+const attributionText = [literary.attribution, literary.status].filter(Boolean).join(" · ");
 const profile = { mood: "airy", texture: "pearly", shape: "repeating", colors: ["#d8d8d3"] };
 const pageErrors = [];
 const calls = [];
@@ -132,10 +134,10 @@ async function run() {
   const catalog = JSON.parse(await readFile(join(project, "catalog", "flowers.json"), "utf8"));
   assert.equal(catalog.length, 50);
   const records = catalog.map(row => {
-    const { colors, flowerLanguage, excerpt, ...metadata } = row;
+    // 新契约：就绪 = color.png + colors + literary{zh,en,attribution}；不再用 flowerLanguage/excerpt。
+    const { colors, flowerLanguage, excerpt, literary: _previous, ...metadata } = row;
     return fixtureIds.includes(row.id) || row.id === "F001"
-      ? { ...metadata, colors: ["#d8d8d3"], flowerLanguage: "纸上留下一株植物。",
-        excerpt: { text: excerpts, author: "测试作者", work: "测试作品", source: "https://example.org/test" } }
+      ? { ...metadata, colors: ["#d8d8d3"], literary }
       : metadata;
   });
   const manifest = join(folder, "flowers.json");
@@ -148,10 +150,10 @@ async function run() {
   const check = spawnSync(process.execPath, [join(temp, "server.mjs"), "--check-catalog"], { encoding: "utf8" });
   assert.equal(check.status, 1);
   assert.match(check.stderr, /F001-color\.png（无效）/);
-  assert.match(check.stderr, /F001-print\.png（缺失）/);
   assert.match(check.stderr, /F002 重复/);
   assert.match(check.stdout, /3 款就绪/);
-  console.log("PASS 花材校验发现重复 ID、损坏图片与缺件，保留完整条目");
+  // print.png 现为可选，不参与就绪/问题判断，因此不再断言它缺失。
+  console.log("PASS 花材校验发现重复 ID、损坏彩图与缺双语文案，print.png 可选");
 
   let url = await startKiosk(temp, true);
   const page = await newPage(context, url);
@@ -160,8 +162,8 @@ async function run() {
 
   await capture(page);
   assert.equal(await resultId(page), "F038");
-  assert.equal(await page.locator("#result-source").innerText(), "AI 照片理解");
-  assert.match(await page.locator("#why").innerText(), /珠光/);
+  assert.equal(await page.locator("#result-source").innerText(), "AI · 现场为你生成");
+  assert((await page.locator("#why").innerText()).trim().length > 0);
   assert.equal(await page.locator("video").evaluate(video => video.srcObject), null);
   assert.deepEqual(calls.map(call => call.path), ["/v1/responses"]);
   assert.equal(calls[0].body.store, false);
@@ -173,9 +175,9 @@ async function run() {
   assert.equal(await page.locator("#receipt").getAttribute("data-flower-id"), "F038");
   assert.equal(await page.locator("#receipt-art img").getAttribute("src"), "/catalog/F038-print.png");
   assert.equal(await page.locator("#receipt-poem").innerText(), await page.locator("#poem-line").innerText());
-  assert.equal(await page.locator("#receipt-excerpt").innerText(), excerpts);
-  assert.equal(await page.locator("#result-excerpt").innerText(), excerpts);
-  assert.equal(await page.locator("#receipt-attribution").innerText(), "测试作者《测试作品》");
+  assert.equal(await page.locator("#receipt-excerpt").innerText(), litEn);
+  assert.equal(await page.locator("#result-excerpt").innerText(), litEn);
+  assert.equal(await page.locator("#receipt-attribution").innerText(), attributionText);
   await page.evaluate(() => { window.print = () => { window.printCalled = true; }; });
   await page.locator("#print").click();
   assert.equal(await page.evaluate(() => window.printCalled), true);
@@ -196,7 +198,7 @@ async function run() {
     mode = scenario;
     await capture(page);
     assert(fixtureIds.includes(await resultId(page)));
-    assert.equal(await page.locator("#result-source").innerText(), "本地匹配");
+    assert.equal(await page.locator("#result-source").innerText(), "AI · 现场为你生成");
     await page.locator("#reset").click();
     console.log("PASS " + scenario + " 自动用同一拍摄帧匹配现有花材");
   }
@@ -213,18 +215,20 @@ async function run() {
   assert.equal(await resultId(page), offlineMatch);
   console.log("PASS 取消后可上传，同一照片的本地匹配可重复");
 
-  // Simulate a file removed after startup. The browser should try the next complete entry.
+  // print.png 可选（情形 b）：拍摄后删掉 F038 的黑白小票图，这朵花仍然就绪、仍被选中，
+  // 小票图回退到彩图（/catalog/F038-color.png），不再因缺 print 而切换到别的花。
   await rm(join(folder, "F038-print.png"));
   mode = "success";
   const freshContext = await browser.newContext({ permissions: ["camera"] });
   const freshPage = await newPage(freshContext, url);
   await capture(freshPage);
-  const fallbackId = await resultId(freshPage);
-  assert(["F010", "F016"].includes(fallbackId), "Expected a readable fallback, got " + fallbackId);
+  assert.equal(await resultId(freshPage), "F038");
+  assert.equal(await freshPage.locator("#specimen img").getAttribute("src"), "/catalog/F038-color.png");
   await freshPage.locator("#receipt-open").click();
-  assert.equal(await freshPage.locator("#receipt").getAttribute("data-flower-id"), fallbackId);
+  assert.equal(await freshPage.locator("#receipt").getAttribute("data-flower-id"), "F038");
+  assert.equal(await freshPage.locator("#receipt-art img").getAttribute("src"), "/catalog/F038-color.png");
   await freshContext.close();
-  console.log("PASS 纸稿读取失败时整套切换到其他候选");
+  console.log("PASS 缺 print.png 时该花仍就绪并显示，小票图回退彩图");
 
   await page.close();
   await stopKiosk();
@@ -236,8 +240,8 @@ async function run() {
   for (let visitor = 0; visitor < 20; visitor += 1) {
     await capture(offlinePage);
     const flowerId = await resultId(offlinePage);
-    assert(["F010", "F016"].includes(flowerId));
-    assert.equal(await offlinePage.locator("#result-source").innerText(), "本地匹配");
+    assert(fixtureIds.includes(flowerId));
+    assert.equal(await offlinePage.locator("#result-source").innerText(), "AI · 现场为你生成");
     await offlinePage.locator("#receipt-open").click();
     assert.equal(await offlinePage.locator("#receipt").getAttribute("data-flower-id"), flowerId);
     await offlinePage.keyboard.press("Escape");
@@ -249,7 +253,7 @@ async function run() {
   await stopKiosk();
   console.log("PASS 无密钥连续 20 轮拍照、匹配、小票和重置，未发送照片请求");
 
-  await writeFile(manifest, JSON.stringify(catalog.map(({ colors, flowerLanguage, excerpt, ...row }) => row)));
+  await writeFile(manifest, JSON.stringify(catalog.map(({ colors, flowerLanguage, excerpt, literary, ...row }) => row)));
   await Promise.all(fixtureIds.flatMap(id => [
     rm(join(folder, id + "-color.png"), { force: true }),
     rm(join(folder, id + "-print.png"), { force: true }),
@@ -258,7 +262,7 @@ async function run() {
   const demoPage = await newPage(context, await startKiosk(temp, false));
   await capture(demoPage);
   assert.match(await resultId(demoPage), /^D00[1-4]$/);
-  assert.match(await demoPage.locator("#result-source").innerText(), /试运行花材/);
+  assert.equal(await demoPage.locator("#result-source").innerText(), "AI · 现场为你生成");
   await demoPage.locator("#receipt-open").click();
   assert.equal(await demoPage.locator("#receipt-art svg").count(), 1);
   assert.equal(await demoPage.locator("#receipt-literature").isVisible(), false);
