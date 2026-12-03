@@ -1,6 +1,9 @@
 [
  {
   "id": "F001",
+  "meaning": {"zh": "热情，温暖。", "en": "Passion and warmth."},
+  "nameEn": "Anthurium",
+  "portrait": {"en": "A heart-shaped spathe, a raised spadix, a waxy sheen."},
   "name": "红掌",
   "textures": [
    "glossy"
@@ -36,6 +39,9 @@
  },
  {
   "id": "F002",
+  "meaning": {"zh": "珍重，温柔。", "en": "Tenderness and care."},
+  "nameEn": "Calla Lily",
+  "portrait": {"en": "A smooth funnel with a single curled edge."},
   "name": "马蹄莲",
   "textures": [
    "glossy",
@@ -73,6 +79,9 @@
  },
  {
   "id": "F003",
+  "meaning": {"zh": "轻盈，留恋。", "en": "Lightness and longing."},
+  "nameEn": "Moth Orchid",
+  "portrait": {"en": "Broad, symmetrical petals and a prominent lip."},
   "name": "蝴蝶兰",
   "textures": [
    "glossy",
@@ -110,6 +119,9 @@
  },
  {
   "id": "F004",
+  "meaning": {"zh": "期待，相遇。", "en": "Anticipation and encounter."},
+  "nameEn": "Gardenia",
+  "portrait": {"en": "Thick, layered petals and glossy green leaves."},
   "name": "栀子花",
   "textures": [
    "smooth",
@@ -147,6 +159,9 @@
  },
  {
   "id": "F005",
+  "meaning": {"zh": "坚韧，尊严。", "en": "Resilience and dignity."},
+  "nameEn": "Southern Magnolia",
+  "portrait": {"en": "Layers of thick white petals around a central cluster."},
   "name": "广玉兰",
   "textures": [
    "glossy",
@@ -183,6 +198,9 @@
  },
  {
   "id": "F006",
+  "meaning": {"zh": "强烈，挣扎。", "en": "Intensity and struggle."},
+  "nameEn": "Tulip",
+  "portrait": {"en": "A cup of smooth petals on a long stem."},
   "name": "郁金香",
   "textures": [
    "smooth"
@@ -220,6 +238,9 @@
  },
  {
   "id": "F007",
+  "meaning": {"zh": "盼望，珍惜。", "en": "Hope and cherishing."},
+  "nameEn": "Anemone",
+  "portrait": {"en": "Broad, thin petals around a dark center."},
   "name": "银莲花",
   "textures": [
    "smooth",
@@ -257,6 +278,9 @@
  },
  {
   "id": "F008",
+  "meaning": {"zh": "热烈，喜悦。", "en": "Fervor and joy."},
+  "nameEn": "Gerbera Daisy",
+  "portrait": {"en": "Long, radiating petals around a contrasting disk."},
   "name": "非洲菊",
   "textures": [
    "smooth"
@@ -293,6 +317,9 @@
  },
  {
   "id": "F009",
+  "meaning": {"zh": "希望，忠诚。", "en": "Hope and loyalty."},
+  "nameEn": "Sunflower",
+  "portrait": {"en": "A broad disk, radiating petals, and a sturdy stem."},
   "name": "向日葵",
   "textures": [
    "smooth",
@@ -330,6 +357,9 @@
  },
  {
   "id": "F010",
+  "meaning": {"zh": "安宁，从容。", "en": "Tranquility and composure."},
+  "nameEn": "Silver Dollar Eucalyptus",
+  "portrait": {"en": "Repeated round leaves with a powdery finish."},
   "name": "尤加利／银叶桉",
   "textures": [
    "smooth"
@@ -367,6 +397,9 @@
  },
  {
   "id": "F011",
+  "meaning": {"zh": "真诚，珍视。", "en": "Sincerity and esteem."},
+  "nameEn": "Lily",
+  "portrait": {"en": "Six pointed tepals and long, prominent anthers."},
   "name": "百合",
   "textures": [
    "structured"
@@ -404,6 +437,9 @@
  },
  {
   "id": "F012",
+  "meaning": {"zh": "独立，平等。", "en": "Independence and equality."},
+  "nameEn": "Bird of Paradise",
+  "portrait": {"en": "An angular, beak-like bract with a distinct direction."},
   "name": "天堂鸟／鹤望兰",
   "textures": [
    "structured"
@@ -440,6 +476,9 @@
  },
  {
   "id": "F013",
+  "meaning": {"zh": "尊严，自我肯定。", "en": "Dignity and self-affirmation."},
+  "nameEn": "Ball Dahlia",
+  "portrait": {"en": "A round head of petals in a dense radial pattern."},
   "name": "球形大丽花",
   "textures": [
    "structured",
@@ -478,6 +517,9 @@
  },
  {
   "id": "F014",
+  "meaning": {"zh": "同行，创造。", "en": "Companionship and creativity."},
+  "nameEn": "Globe Allium",
+  "portrait": {"en": "Star-shaped florets in a globe on a straight stalk."},
   "name": "绒球葱",
   "textures": [
    "structured"
@@ -515,6 +557,9 @@
  },
  {
   "id": "F015",
+  "meaning": {"zh": "成长，韧性。", "en": "Growth and resilience."},
+  "nameEn": "Dusty Miller",
+  "portrait": {"en": "Soft silver leaves with deeply cut edges."},
   "name": "银叶菊",
   "textures": [
    "fuzzy"
@@ -552,6 +597,9 @@
  },
  {
   "id": "F016",
+  "meaning": {"zh": "温柔，自我接纳。", "en": "Gentleness and self-acceptance."},
+  "nameEn": "Lamb’s Ear",
+  "portrait": {"en": "Thick, oval leaves covered in fine hairs."},
   "name": "绵毛水苏／羊耳草",
   "textures": [
    "fuzzy"
@@ -588,6 +636,9 @@
  },
  {
   "id": "F017",
+  "meaning": {"zh": "轻盈，当下。", "en": "Lightness and presence."},
+  "nameEn": "Bunny Tail Grass",
+  "portrait": {"en": "A soft, oval plume on a slender stem."},
   "name": "兔尾草",
   "textures": [
    "fuzzy"
@@ -624,6 +675,9 @@
  },
  {
   "id": "F018",
+  "meaning": {"zh": "无声的爱，守护。", "en": "Quiet love and protection."},
+  "nameEn": "Iris",
+  "portrait": {"en": "Drooping outer petals and upright inner petals."},
   "name": "鸢尾",
   "textures": [
    "smooth",
@@ -662,6 +716,9 @@
  },
  {
   "id": "F019",
+  "meaning": {"zh": "恒久，生机。", "en": "Endurance and vitality."},
+  "nameEn": "Garden Rose",
+  "portrait": {"en": "Layered round petals around a spiral heart."},
   "name": "月季／园艺玫瑰",
   "textures": [
    "layered",
@@ -700,6 +757,9 @@
  },
  {
   "id": "F020",
+  "meaning": {"zh": "独立，自我。", "en": "Independence and selfhood."},
+  "nameEn": "Cockscomb",
+  "portrait": {"en": "A velvety crest with irregular folds."},
   "name": "鸡冠花",
   "textures": [
    "fuzzy",
@@ -738,6 +798,9 @@
  },
  {
   "id": "F021",
+  "meaning": {"zh": "思念，记挂。", "en": "Longing and remembrance."},
+  "nameEn": "Pansy",
+  "portrait": {"en": "Broad, flat petals with a dark central blotch."},
   "name": "三色堇",
   "textures": [
    "fuzzy",
@@ -774,6 +837,9 @@
  },
  {
   "id": "F022",
+  "meaning": {"zh": "自在，生命感。", "en": "Ease and vitality."},
+  "nameEn": "Cosmos",
+  "portrait": {"en": "Thin, open petals on a delicate, leafy stem."},
   "name": "波斯菊",
   "textures": [
    "sheer"
@@ -811,6 +877,9 @@
  },
  {
   "id": "F023",
+  "meaning": {"zh": "哀思，记忆。", "en": "Grief and remembrance."},
+  "nameEn": "Poppy",
+  "portrait": {"en": "A bowed bloom, a curved stem.", "zh": "低垂的花冠，弯曲的茎。"},
   "name": "虞美人",
   "textures": [
    "sheer"
@@ -848,6 +917,9 @@
  },
  {
   "id": "F024",
+  "meaning": {"zh": "离别，深情。", "en": "Separation and devotion."},
+  "nameEn": "Sweet Pea",
+  "portrait": {"en": "Fluttering, folded petals and curling tendrils."},
   "name": "香豌豆花",
   "textures": [
    "sheer",
@@ -886,6 +958,9 @@
  },
  {
   "id": "F025",
+  "meaning": {"zh": "持久的爱，记忆。", "en": "Enduring love and memory."},
+  "nameEn": "Baby’s Breath",
+  "portrait": {"en": "A branching stem dotted with tiny blossoms."},
   "name": "满天星",
   "textures": [
    "openwork"
@@ -921,6 +996,9 @@
  },
  {
   "id": "F026",
+  "meaning": {"zh": "距离，联系。", "en": "Distance and connection."},
+  "nameEn": "White Laceflower",
+  "portrait": {"en": "Lacy umbels on finely divided stems."},
   "name": "蕾丝花／白色伞形花材",
   "textures": [
    "openwork"
@@ -960,6 +1038,9 @@
  },
  {
   "id": "F027",
+  "meaning": {"zh": "时光，沉思。", "en": "Time and reflection."},
+  "nameEn": "Asparagus Fern",
+  "portrait": {"en": "Airy sprays of finely branching foliage."},
   "name": "文竹",
   "textures": [
    "openwork"
@@ -998,6 +1079,9 @@
  },
  {
   "id": "F028",
+  "meaning": {"zh": "希望，改变。", "en": "Hope and change."},
+  "nameEn": "Monstera Leaf",
+  "portrait": {"en": "A broad leaf with deep splits and open holes."},
   "name": "龟背竹叶",
   "textures": [
    "openwork",
@@ -1038,6 +1122,9 @@
  },
  {
   "id": "F029",
+  "meaning": {"zh": "关爱，付出。", "en": "Care and generosity."},
+  "nameEn": "Carnation",
+  "portrait": {"en": "A rounded bloom of densely ruffled, serrated petals."},
   "name": "康乃馨",
   "textures": [
    "layered"
@@ -1077,6 +1164,9 @@
  },
  {
   "id": "F030",
+  "meaning": {"zh": "欣赏，珍惜。", "en": "Admiration and appreciation."},
+  "nameEn": "Persian Buttercup",
+  "portrait": {"en": "Thin petals packed tightly into concentric layers."},
   "name": "花毛茛／洋牡丹",
   "textures": [
    "layered"
@@ -1116,6 +1206,9 @@
  },
  {
   "id": "F031",
+  "meaning": {"zh": "喜悦，惊叹。", "en": "Joy and wonder."},
+  "nameEn": "Lisianthus",
+  "portrait": {"en": "Soft, wavy petals opening into a cup."},
   "name": "洋桔梗",
   "textures": [
    "layered"
@@ -1154,6 +1247,9 @@
  },
  {
   "id": "F032",
+  "meaning": {"zh": "怜惜，春愁。", "en": "Tenderness and spring melancholy."},
+  "nameEn": "Chinese Peony",
+  "portrait": {"en": "A full bloom of broad, softly folded petals."},
   "name": "芍药",
   "textures": [
    "layered"
@@ -1193,6 +1289,9 @@
  },
  {
   "id": "F033",
+  "meaning": {"zh": "理解，相逢。", "en": "Understanding and reunion."},
+  "nameEn": "Hydrangea",
+  "portrait": {"en": "A rounded cluster of repeating small flowers."},
   "name": "绣球",
   "textures": [
    "layered"
@@ -1232,6 +1331,9 @@
  },
  {
   "id": "F034",
+  "meaning": {"zh": "复原，勇气。", "en": "Recovery and courage."},
+  "nameEn": "Sea Holly",
+  "portrait": {"en": "Spiny bracts and oval heads on stiff branches."},
   "name": "刺芹／海冬青",
   "textures": [
    "rough",
@@ -1271,6 +1373,9 @@
  },
  {
   "id": "F035",
+  "meaning": {"zh": "自爱，边界。", "en": "Self-love and boundaries."},
+  "nameEn": "Globe Thistle",
+  "portrait": {"en": "A globe of spiny florets on a straight stem."},
   "name": "蓝刺头",
   "textures": [
    "rough"
@@ -1309,6 +1414,9 @@
  },
  {
   "id": "F036",
+  "meaning": {"zh": "童真，欢喜。", "en": "Innocence and joy."},
+  "nameEn": "Lotus Seed Pod",
+  "portrait": {"en": "A tapered seed pod dotted with round holes."},
   "name": "莲蓬",
   "textures": [
    "rough"
@@ -1347,6 +1455,9 @@
  },
  {
   "id": "F037",
+  "meaning": {"zh": "岁月，怀念。", "en": "The passing years and nostalgia."},
+  "nameEn": "Pine Cone",
+  "portrait": {"en": "Woody scales spiraling into an oval form."},
   "name": "松果",
   "textures": [
    "rough",
@@ -1386,6 +1497,9 @@
  },
  {
   "id": "F038",
+  "meaning": {"zh": "真实，坦诚。", "en": "Authenticity and candor."},
+  "nameEn": "Honesty Seed Pods",
+  "portrait": {"en": "Flat, translucent pods repeating along a stem."},
   "name": "银扇草果荚",
   "textures": [
    "pearly",
@@ -1426,6 +1540,9 @@
  },
  {
   "id": "F039",
+  "meaning": {"zh": "大地，深情。", "en": "The earth and deep affection."},
+  "nameEn": "Wheat Head",
+  "portrait": {"en": "Tightly packed grains along a straight axis."},
   "name": "麦穗",
   "textures": [
    "ribbed"
@@ -1465,6 +1582,9 @@
  },
  {
   "id": "F040",
+  "meaning": {"zh": "选择，前行。", "en": "Choice and moving forward."},
+  "nameEn": "Snapdragon",
+  "portrait": {"en": "Small, lip-shaped flowers on an upright spike."},
   "name": "金鱼草",
   "textures": [
    "layered"
@@ -1504,6 +1624,9 @@
  },
  {
   "id": "F041",
+  "meaning": {"zh": "追光，希望。", "en": "Seeking light and hope."},
+  "nameEn": "Delphinium",
+  "portrait": {"en": "A tall, tapering spike of repeated flower clusters."},
   "name": "飞燕草",
   "textures": [
    "layered"
@@ -1543,6 +1666,9 @@
  },
  {
   "id": "F042",
+  "meaning": {"zh": "小确幸，平静。", "en": "Small joys and calm."},
+  "nameEn": "Lavender",
+  "portrait": {"en": "Small flower spikes on slender stems with narrow leaves."},
   "name": "薰衣草",
   "textures": [
    "ribbed"
@@ -1582,6 +1708,9 @@
  },
  {
   "id": "F043",
+  "meaning": {"zh": "柔韧，自持。", "en": "Resilience and composure."},
+  "nameEn": "Reed",
+  "portrait": {"en": "Loose, feathery branches that arch and fall."},
   "name": "芦苇穗",
   "textures": [
    "fringed"
@@ -1598,7 +1727,8 @@
   "referenceColors": "米白、浅棕、灰褐、淡紫褐",
   "literary": {
    "zh": "蒹葭苍苍，白露为霜。\n所谓伊人，在水一方。",
-   "en": "The reeds grow dense; white dew turns to frost.\nThe one I long for is across the water.",
+   "en": "The reeds grow dense;\nwhite dew turns to frost.\nThe one I long for\nis across the water.",
+   "receiptAttribution": "《诗经 · 秦风 · 蒹葭》",
    "attribution": "《诗经·秦风·蒹葭》/ Book of Songs: Reeds",
    "author": "《诗经·秦风·蒹葭》/ Book of Songs: Reeds",
    "work": "",
@@ -1619,6 +1749,9 @@
  },
  {
   "id": "F044",
+  "meaning": {"zh": "清新，释然。", "en": "Freshness and release."},
+  "nameEn": "Star of Bethlehem",
+  "portrait": {"en": "Fine lines that fan out into an airy edge."},
   "name": "伯利恒之星",
   "textures": [
    "fringed"
@@ -1658,6 +1791,9 @@
  },
  {
   "id": "F045",
+  "meaning": {"zh": "牵挂，期待。", "en": "Caring and anticipation."},
+  "nameEn": "Fern Frond",
+  "portrait": {"en": "Small leaflets repeating along a curved central stem."},
   "name": "蕨叶",
   "textures": [
    "fringed",
@@ -1698,6 +1834,9 @@
  },
  {
   "id": "F046",
+  "meaning": {"zh": "坚韧，复苏。", "en": "Resilience and renewal."},
+  "nameEn": "Golden Barrel Cactus",
+  "portrait": {"en": "A barrel shape with ribbing and evenly spaced spines."},
   "name": "金琥仙人球",
   "textures": [
    "ribbed",
@@ -1737,6 +1876,9 @@
  },
  {
   "id": "F047",
+  "meaning": {"zh": "朝气，欲望。", "en": "Vitality and desire."},
+  "nameEn": "Bunny Ears Cactus",
+  "portrait": {"en": "Branching, flattened pads dotted with areoles."},
   "name": "黄毛掌／兔耳仙人掌",
   "textures": [
    "structured"
@@ -1776,6 +1918,9 @@
  },
  {
   "id": "F048",
+  "meaning": {"zh": "希望，幸福。", "en": "Hope and happiness."},
+  "nameEn": "Echeveria",
+  "portrait": {"en": "Thick leaves arranged in a concentric rosette."},
   "name": "拟石莲花类多肉",
   "textures": [
    "fleshy",
@@ -1816,6 +1961,9 @@
  },
  {
   "id": "F049",
+  "meaning": {"zh": "独立，坚定。", "en": "Independence and resolve."},
+  "nameEn": "Zebra Haworthia",
+  "portrait": {"en": "Pointed leaves and raised white stripes in a compact rosette."},
   "name": "斑马十二卷",
   "textures": [
    "fleshy",
@@ -1855,6 +2003,9 @@
  },
  {
   "id": "F050",
+  "meaning": {"zh": "生命，记忆。", "en": "Life and memory."},
+  "nameEn": "Aloe Vera",
+  "portrait": {"en": "Thick, pointed leaves with serrated edges radiating outward."},
   "name": "芦荟",
   "textures": [
    "fleshy",

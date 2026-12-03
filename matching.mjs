@@ -23,14 +23,30 @@ export function isPhotoProfile(value) {
     value.colors.every(color => typeof color === "string" && hexColor.test(color)));
 }
 
-function rgb(hex) {
-  return [1, 3, 5].map(index => Number.parseInt(hex.slice(index, index + 2), 16));
+function linearChannel(hex, index) {
+  const value = Number.parseInt(hex.slice(index, index + 2), 16) / 255;
+  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+// Björn Ottosson's linear sRGB to Oklab transform.
+function oklab(hex) {
+  const red = linearChannel(hex, 1);
+  const green = linearChannel(hex, 3);
+  const blue = linearChannel(hex, 5);
+  const l = Math.cbrt(0.4122214708 * red + 0.5363325363 * green + 0.0514459929 * blue);
+  const m = Math.cbrt(0.2119034982 * red + 0.6806995451 * green + 0.1073969566 * blue);
+  const s = Math.cbrt(0.0883024619 * red + 0.2817188376 * green + 0.6299787005 * blue);
+  return [
+    0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s,
+  ];
 }
 
 function similarity(left, right) {
-  const [r, g, b] = rgb(left);
-  const [s, t, u] = rgb(right);
-  return 1 - Math.hypot(r - s, g - t, b - u) / Math.sqrt(3 * 255 ** 2);
+  const [lightness, a, b] = oklab(left);
+  const [otherLightness, otherA, otherB] = oklab(right);
+  return 1 - Math.min(1, Math.hypot(lightness - otherLightness, a - otherA, b - otherB));
 }
 
 function paletteScore(colors, profile, color) {

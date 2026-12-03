@@ -1,4 +1,4 @@
-import { open, readFile } from "node:fs/promises";
+import { open, readFile, readdir } from "node:fs/promises";
 import { hexColor, moodsById, shapes, textures } from "./matching.mjs";
 
 const catalogDirectory = new URL("./catalog/", import.meta.url);
@@ -7,6 +7,38 @@ const validId = /^F\d{3}$/;
 const pngHeader = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82]);
 const nonempty = text => typeof text === "string" && text.trim().length > 0;
 const variantDirectory = new URL("color-variants-v1/", catalogDirectory);
+const receiptDirectories = [
+  new URL("./花材01-25_ASCII植物字符原稿/", import.meta.url),
+  new URL("./花材26-50_ASCII植物字符原稿/", import.meta.url),
+];
+
+async function loadReceiptArt(issues) {
+  const art = new Map();
+  for (const directory of receiptDirectories) {
+    let filenames;
+    try {
+      filenames = await readdir(directory);
+    } catch (error) {
+      if (error.code !== "ENOENT") issues.push(`无法读取小票原稿目录：${error.message}`);
+      continue;
+    }
+    for (const filename of filenames) {
+      const match = /^(\d{2})_.+\.txt$/.exec(filename);
+      if (!match) continue;
+      const id = "F" + match[1].padStart(3, "0");
+      try {
+        const text = (await readFile(new URL(encodeURIComponent(filename), directory), "utf8"))
+          .replace(/\r\n/g, "\n").replace(/\n$/, "");
+        if (!nonempty(text) || !/^[\n -~]+$/.test(text)) throw new Error("只能包含 ASCII 字符和换行");
+        if (art.has(id)) throw new Error("编号重复");
+        art.set(id, text);
+      } catch (error) {
+        issues.push(`${id} 小票原稿：${error.message}`);
+      }
+    }
+  }
+  return art;
+}
 
 async function loadVariants(issues) {
   try {
@@ -59,7 +91,7 @@ export async function loadCatalog() {
 
   const flowers = [], pending = [], issues = [];
   const assets = new Map();
-  const variantsById = await loadVariants(issues);
+  const [variantsById, receiptArtById] = await Promise.all([loadVariants(issues), loadReceiptArt(issues)]);
   const counts = new Map();
   for (const row of records) counts.set(row?.id, (counts.get(row?.id) ?? 0) + 1);
 
@@ -86,7 +118,6 @@ export async function loadCatalog() {
       continue;
     }
 
-    // 小票黑白图（print.png）暂缺，先以彩图 + 双语文案（literary）上线，print 后补。
     const lit = row.literary;
     const missing = [];
     if (colorState !== "ready") missing.push(`${colorName}（${colorState === "missing" ? "缺失" : "无效"}）`);
@@ -103,6 +134,8 @@ export async function loadCatalog() {
     }
 
     const colorImage = "/catalog/" + colorName;
+    const receiptArt = receiptArtById.get(id);
+    if (receiptArtById.size && !receiptArt) issues.push(`${id}：缺少 ASCII 小票原稿`);
     const printImage = printState === "ready" ? "/catalog/" + printName : null;
     assets.set(colorImage, [new URL(colorName, catalogDirectory), "image/png"]);
     if (printImage) assets.set(printImage, [new URL(printName, catalogDirectory), "image/png"]);
@@ -126,9 +159,10 @@ export async function loadCatalog() {
       }
     }
     flowers.push({
-      id, name: row.name, anchor: row.anchor, moods: row.moods, textures: row.textures,
+      id, name: row.name, nameEn: row.nameEn, anchor: row.anchor, portrait: row.portrait, meaning: row.meaning,
+      moods: row.moods, textures: row.textures,
       shapes: row.shapes, colors: row.colors, literary: lit,
-      colorImage, printImage, variants,
+      colorImage, printImage, receiptArt, variants,
     });
   }
   return { flowers, assets, pending, issues };

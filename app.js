@@ -1,13 +1,12 @@
-import { demoFlowers, flowerGraphic, moods, sampleColors } from "./flowers.js";
+import { demoFlowers, flowerGraphic, sampleColors } from "./flowers.js";
 import { readPhoto } from "./palette.js";
 import { photoFrame, requestProfile } from "./ai.js";
-import { matchingExplanation, rankFlowerVariants, rankFlowers } from "./matching.mjs";
+import { rankFlowerVariants, rankFlowers } from "./matching.mjs";
 
 const get = id => document.getElementById(id);
 const form = get("flower-form");
 const photo = get("photo");
 const thumbnail = get("thumbnail");
-const dialog = get("receipt-dialog");
 const paletteGroup = get("palette-group");
 const palette = get("palette");
 const reveal = get("reveal");
@@ -19,9 +18,6 @@ const cameraStart = get("camera-start");
 const capture = get("camera-capture");
 const cameraStop = get("camera-stop");
 const cameraStatus = get("camera-status");
-const uploadSource = get("upload-source");
-const moodOptions = get("mood-options");
-const generatingView = get("generating-view");
 const generationStatus = get("generation-status");
 
 let source = null;
@@ -30,8 +26,21 @@ let uploadSequence = 0;
 let stream = null;
 let cameraSequence = 0;
 let generation = null;
-let edition = 0;
+let lastMatch = null;
 let catalogRequest;
+// Match repeated uploads during this page session without retaining their image data.
+const recentUploadProfiles = new Map();
+const maxRecentUploads = 64;
+
+async function uploadFingerprint(file) {
+  try {
+    if (!crypto.subtle) return null;
+    const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return null;
+  }
+}
 
 function getCatalog() {
   if (catalogRequest) return catalogRequest;
@@ -54,17 +63,25 @@ function setStatus(message, error = false) {
   status.dataset.error = String(error);
 }
 
-function setPlate(flower, main, accent, plateNumber) {
-  specimen.innerHTML = flowerGraphic(flower, main, accent);
-  if (plateNumber) specimen.firstElementChild.classList.add("arriving");
-  get("plate-latin").textContent = flower.latin;
-  get("plate-common").textContent = flower.common;
-  setPlateState(plateNumber);
+const views = {
+  landing: get("landing"),
+  capture: get("capture-view"),
+  upload: get("upload-view"),
+  generating: get("generating-view"),
+  result,
+  receipt: get("receipt-preview"),
+};
+
+function showView(name) {
+  for (const [view, element] of Object.entries(views)) element.hidden = view !== name;
+  document.body.dataset.view = name;
+  window.scrollTo(0, 0);
 }
 
-function setPlateState(plateNumber) {
-  get("plate-index").textContent = plateNumber ? `PLATE ${String(plateNumber).padStart(2, "0")}` : "PLATE 01";
-  get("plate-state").textContent = plateNumber ? "你的花" : "花形示例";
+function returnToInput() {
+  const camera = source?.kind === "camera";
+  showView(camera ? "landing" : "upload");
+  (camera ? cameraStart : reveal).focus();
 }
 
 function clearSource() {
@@ -79,7 +96,7 @@ function clearSource() {
   get("upload-title").textContent = "上传照片";
   get("upload-detail").textContent = "JPEG、PNG、WebP 或 AVIF · 最多 20 MB";
   reveal.disabled = true;
-  get("reveal-label").textContent = "匹配我的花";
+  get("reveal-label").textContent = "译出我的花";
   setStatus("");
   setGenerationStatus("");
 }
@@ -108,17 +125,6 @@ function setCameraStatus(message, error = false) {
   cameraStatus.dataset.error = String(error);
 }
 
-function showCamera(active) {
-  get("flower-plate").hidden = active;
-  get("camera-plate").hidden = !active;
-  cameraStart.hidden = active;
-  capture.hidden = !active;
-  cameraStop.hidden = !active;
-  uploadSource.hidden = active;
-  moodOptions.hidden = active;
-  reveal.hidden = active;
-}
-
 function stopCamera() {
   cameraSequence += 1;
   const previousStream = stream;
@@ -126,7 +132,6 @@ function stopCamera() {
   video.srcObject = null;
   previousStream?.getTracks().forEach(track => track.stop());
   capture.disabled = true;
-  showCamera(false);
   setCameraStatus("");
 }
 
@@ -144,13 +149,13 @@ async function startCamera() {
   stopCamera();
   setGenerationStatus("");
   if (!navigator.mediaDevices?.getUserMedia) {
-    setCameraStatus("请用 localhost 或 HTTPS 打开展台，或改用下方的上传入口。", true);
+    setGenerationStatus("请用 localhost 或 HTTPS 打开展台，或改用照片上传。", true);
     cameraStart.focus();
     return;
   }
 
   const sequence = cameraSequence;
-  showCamera(true);
+  showView("capture");
   cameraStop.focus();
   setCameraStatus("等待摄像头启动…");
   try {
@@ -167,7 +172,8 @@ async function startCamera() {
     track.addEventListener("ended", () => {
       if (stream !== incoming) return;
       stopCamera();
-      setCameraStatus("摄像头已断开。请检查连接后重新开启，或上传照片。", true);
+      showView("landing");
+      setGenerationStatus("摄像头已断开。请检查连接后重新开启，或上传照片。", true);
       cameraStart.focus();
     });
     video.srcObject = stream;
@@ -181,7 +187,8 @@ async function startCamera() {
       NotFoundError: "没有找到摄像头。请检查连接，或上传照片。",
       NotReadableError: "摄像头无法打开。请检查设备或关闭占用摄像头的软件后重试。",
     }[error.name];
-    setCameraStatus(message ?? "摄像头启动失败，请重试或上传照片。", true);
+    showView("landing");
+    setGenerationStatus(message ?? "摄像头启动失败，请重试或上传照片。", true);
     cameraStart.focus();
   }
 }
@@ -189,13 +196,27 @@ async function startCamera() {
 cameraStart.addEventListener("click", startCamera);
 cameraStop.addEventListener("click", () => {
   stopCamera();
+  showView("landing");
   cameraStart.focus();
+});
+get("choose-photo").addEventListener("click", () => {
+  setGenerationStatus("");
+  showView("upload");
+  photo.click();
+});
+get("upload-back").addEventListener("click", () => {
+  resetSession();
+  get("choose-photo").focus();
 });
 
 for (const event of ["loadeddata", "canplay", "playing", "emptied"]) {
   video.addEventListener(event, updateCaptureButton);
 }
-window.addEventListener("pagehide", () => {
+window.addEventListener("pagehide", event => {
+  if (event.persisted && (stream || generation || document.body.dataset.view === "capture")) {
+    resetSession();
+    return;
+  }
   stopCamera();
   if (generation) cancelGeneration();
 });
@@ -222,6 +243,7 @@ photo.addEventListener("change", async () => {
   if (!file) return;
   stopCamera();
   clearSource();
+  showView("upload");
   photo.value = "";
   const currentUpload = uploadSequence;
   const mime = /^image\/(jpeg|png|webp|avif)$/i;
@@ -241,10 +263,10 @@ photo.addEventListener("change", async () => {
   const image = new Image();
   image.src = url;
   try {
-    await image.decode();
+    const [, fingerprint] = await Promise.all([image.decode(), uploadFingerprint(file)]);
     if (currentUpload !== uploadSequence) return;
     const analysis = readPhoto(image);
-    source = { ...analysis, kind: "upload", image };
+    source = { ...analysis, kind: "upload", image, fingerprint };
     thumbnail.src = url;
     thumbnail.hidden = false;
     get("upload-title").textContent = "更换照片";
@@ -261,7 +283,7 @@ photo.addEventListener("change", async () => {
 get("sample").addEventListener("click", () => {
   stopCamera();
   clearSource();
-  source = { colors: sampleColors, mood: "sharp", reason: "示例选用有棱角的花形", kind: "sample" };
+  source = { colors: sampleColors, mood: "sharp", kind: "sample" };
   setStatus("正在使用示例配色：靛蓝、暖橙、米色。");
   showPalette(source.colors);
   get("reveal-label").textContent = "查看本地示例";
@@ -274,81 +296,83 @@ function loadArtwork(url, description) {
   return image.decode().then(() => image);
 }
 
-async function chooseArtwork(flowers, profile, mood, color, signal) {
+async function chooseArtwork(flowers, profile, mood, color, signal, previousId) {
   for (const flower of rankFlowers(flowers, profile, mood, color)) {
+    if (flower.id === previousId) continue;
     for (const variant of rankFlowerVariants(flower, profile, color)) {
       signal.throwIfAborted();
       try {
         const image = await loadArtwork(variant.colorImage, flower.name);
-        // 黑白小票图暂未生成，print 可选：没有就用彩图预览小票。
         let paper = null;
-        if (variant.printImage) {
+        if (!flower.receiptArt && variant.printImage) {
           try { paper = await loadArtwork(variant.printImage, flower.name + "的黑白图"); } catch {}
         }
         return { flower, image, paper };
       } catch {
-        // A missing image should not prevent another version or flower from being shown.
+        // Try the next artwork if this image could not be decoded.
       }
     }
   }
   signal.throwIfAborted();
-  return { flower: rankFlowers(demoFlowers, profile, mood, color)[0] };
+  // Reimagining a production portrait should keep it if no other catalog flower is available.
+  if (previousId && flowers.some(flower => flower.id === previousId)) return null;
+  const available = demoFlowers.filter(flower => flower.id !== previousId);
+  return { flower: rankFlowers(available, profile, mood, color)[0] };
 }
 
-// 双语文学文案：中文作主句（花语），英文 + 作者作品 + 译文身份在下方。
-function setLiterary(lit) {
-  for (const prefix of ["result", "receipt"]) {
-    get(prefix + "-literature").hidden = !lit;
-    get(prefix + "-excerpt").textContent = lit?.en ?? "";
-    get(prefix + "-attribution").textContent = lit
-      ? [lit.attribution, lit.status].filter(Boolean).join(" · ") : "";
-  }
-}
-
-function presentArtwork({ flower, image, paper }, profile, mood, localReason, online) {
-  edition += 1;
-  const lit = flower.literary ?? null;
-  const verse = lit ? lit.zh : flower.flower?.poem ?? "";
-  if (image) {
-    image.classList.add("arriving");
-    specimen.replaceChildren(image);
-    get("plate-latin").textContent = flower.id;
-    get("plate-common").textContent = flower.name;
-    if (paper) {
-      get("receipt-art").replaceChildren(paper);
-    } else {
-      const print = image.cloneNode();
-      print.classList.remove("arriving");
-      get("receipt-art").replaceChildren(print);
-    }
-    setPlateState(edition);
+function setReceipt({ flower, image, paper }, name, nameEn) {
+  const receipt = get("receipt");
+  receipt.dataset.flowerId = flower.id;
+  const art = get("receipt-art");
+  if (flower.receiptArt) {
+    const characters = document.createElement("pre");
+    characters.textContent = flower.receiptArt;
+    characters.setAttribute("role", "img");
+    characters.setAttribute("aria-label", name + "的 ASCII 植物图");
+    art.replaceChildren(characters);
+  } else if (image) {
+    art.replaceChildren(paper ?? image.cloneNode());
   } else {
     const [main, , accent] = flower.colors;
-    setPlate(flower.flower, main, accent, edition);
-    get("receipt-art").innerHTML = flowerGraphic(flower.flower, main, accent, true);
+    art.innerHTML = flowerGraphic(flower.flower, main, accent, true);
   }
-  result.dataset.flowerId = flower.id;
-  get("receipt").dataset.flowerId = flower.id;
-  // 呈现为现场生成，不暴露花材库/匹配。
-  get("result-source").textContent = "AI · 现场为你生成";
-  get("result-name").textContent = flower.name;
-  // 生成口吻（不暴露"匹配/花材库"）。
-  const form = flower.anchor ?? flower.flower?.gesture ?? "";
-  get("why").textContent = `AI 读取了你照片里的配色与气质，为你生成了这一朵${form ? `，形态是${form}` : ""}。`;
-  get("poem-line").textContent = verse;
-  get("receipt-name").textContent = flower.name;
-  get("receipt-poem").textContent = verse;
-  setLiterary(lit);
-  showResult();
+
+  get("receipt-name-zh").textContent = name;
+  get("receipt-name-en").textContent = nameEn ? "/ " + nameEn : "";
+  const meaning = flower.meaning?.zh ?? flower.flower?.poem ?? "";
+  get("receipt-meaning").hidden = !meaning;
+  get("receipt-meaning-zh").textContent = meaning;
+  get("receipt-meaning-en").textContent = flower.meaning?.en ?? "";
+  const lit = flower.literary;
+  get("receipt-poem").textContent = lit?.zh ?? "";
+  get("receipt-literature").hidden = !lit;
+  get("receipt-excerpt").textContent = lit?.en ?? "";
+  const credit = /^(中文|英文)为展览工作直译$/.test(lit?.status) ? "" : lit?.status;
+  get("receipt-attribution").textContent = lit?.receiptAttribution ??
+    [lit?.attribution, credit].filter(Boolean).join(" · ");
 }
 
-function showResult() {
-  get("retake").hidden = source.kind !== "camera";
-  get("edit").hidden = source.kind === "camera";
-  form.hidden = true;
-  result.hidden = false;
-  get("result-name").focus({ preventScroll: true });
-  specimen.scrollIntoView({ block: "nearest" });
+function presentArtwork(artwork) {
+  const { flower, image } = artwork;
+  const name = flower.name.split("／")[0];
+  const nameEn = flower.nameEn ?? flower.flower?.latin ?? "";
+  if (image) {
+    specimen.replaceChildren(image);
+  } else {
+    const [main, , accent] = flower.colors;
+    specimen.innerHTML = flowerGraphic(flower.flower, main, accent);
+  }
+  result.dataset.flowerId = flower.id;
+  const resultName = get("result-name");
+  resultName.textContent = name;
+  resultName.toggleAttribute("data-long", name.length > 4);
+  get("result-name-en").textContent = nameEn;
+  const description = flower.portrait?.zh ?? flower.anchor ?? flower.flower?.gesture;
+  get("why").textContent = description && !description.endsWith("。") ? description + "。" : description;
+  get("form-en").textContent = flower.portrait?.en ?? "";
+  setReceipt(artwork, name, nameEn);
+  showView("result");
+  resultName.focus({ preventScroll: true });
 }
 
 function setGenerationStatus(message, error = false) {
@@ -356,42 +380,57 @@ function setGenerationStatus(message, error = false) {
   generationStatus.dataset.error = String(error);
 }
 
-function setGenerating(active) {
-  generatingView.hidden = !active;
-  form.hidden = active;
-  if (active) get("cancel-generation").focus();
-}
-
 function cancelGeneration() {
   generation?.abort();
   generation = null;
-  setGenerating(false);
 }
 
-async function matchFromPhoto(makeFrame, mood, color) {
+async function matchFromPhoto(makeFrame, mood, color, previous = null) {
   const controller = new AbortController();
   const { signal } = controller;
-  const local = { ...source, texture: "unknown", shape: "unknown" };
+  const { fingerprint, colors, mood: localMood } = source;
+  const local = { colors, mood: localMood, texture: "unknown", shape: "unknown" };
   generation = controller;
   setGenerationStatus("");
-  setGenerating(true);
+  showView("generating");
+  get("cancel-generation").focus();
 
   try {
     const catalog = await getCatalog();
     if (generation !== controller) return;
-    const online = catalog.online && makeFrame ? await requestProfile(makeFrame, signal) : null;
+    const remembered = recentUploadProfiles.get(fingerprint);
+    const online = !previous && !remembered && catalog.online && makeFrame
+      ? await requestProfile(makeFrame, signal)
+      : null;
     if (generation !== controller) return;
-    const profile = online ?? local;
-    const artwork = await chooseArtwork(catalog.flowers, profile, mood, color, signal);
+    const profile = previous?.profile ?? remembered ?? online ?? local;
+    const artwork = await chooseArtwork(catalog.flowers, profile, mood, color, signal, previous?.id);
     if (generation !== controller) return;
-    setGenerating(false);
-    presentArtwork(artwork, profile, mood, online ? null : local.reason, Boolean(online));
+    if (artwork) {
+      if (fingerprint && !previous && catalog.flowers.some(flower => flower.id === artwork.flower.id)) {
+        recentUploadProfiles.delete(fingerprint);
+        recentUploadProfiles.set(fingerprint, profile);
+        if (recentUploadProfiles.size > maxRecentUploads) {
+          recentUploadProfiles.delete(recentUploadProfiles.keys().next().value);
+        }
+      }
+      lastMatch = { profile, mood, color, id: artwork.flower.id };
+      presentArtwork(artwork);
+    } else {
+      showView("result");
+      get("edit").focus();
+      setGenerationStatus("当前只有这一种植物形态可用。");
+    }
   } catch {
     if (generation !== controller) return;
-    setGenerating(false);
-    const retry = source.kind === "camera" ? "请重新开启摄像头拍摄。" : "可直接重新匹配。";
-    setGenerationStatus("暂时无法完成匹配。" + retry, true);
-    (source.kind === "camera" ? cameraStart : reveal).focus();
+    if (previous) {
+      showView("result");
+      get("edit").focus();
+    } else {
+      returnToInput();
+    }
+    const retry = source.kind === "camera" && !previous ? "请重新开启摄像头拍摄。" : "可直接重新译一次。";
+    setGenerationStatus("这次转译没有完成。" + retry, true);
   } finally {
     if (generation === controller) generation = null;
   }
@@ -410,46 +449,64 @@ form.addEventListener("submit", event => {
 
 get("cancel-generation").addEventListener("click", () => {
   cancelGeneration();
+  if (lastMatch) {
+    showView("result");
+    get("edit").focus();
+  } else {
+    returnToInput();
+  }
   setGenerationStatus("已结束本次等待。");
-  (source.kind === "camera" ? cameraStart : reveal).focus();
 });
 
 get("edit").addEventListener("click", () => {
-  result.hidden = true;
-  form.hidden = false;
-  form.querySelector("input[name=mood]:checked").focus();
+  if (!lastMatch || generation) return;
+  const { mood, color } = lastMatch;
+  void matchFromPhoto(null, mood, color, lastMatch);
 });
 
-get("receipt-open").addEventListener("click", () => dialog.showModal());
-get("print").addEventListener("click", () => window.print());
+get("receipt-open").addEventListener("click", () => {
+  setGenerationStatus("");
+  showView("receipt");
+  get("receipt-heading").focus({ preventScroll: true });
+});
+function backToPortrait() {
+  showView("result");
+  get("receipt-open").focus({ preventScroll: true });
+}
+get("receipt-back").addEventListener("click", backToPortrait);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && document.body.dataset.view === "receipt") backToPortrait();
+});
+get("print").addEventListener("click", async () => {
+  const logos = get("receipt").querySelectorAll(".receipt-brand img, .receipt-date img");
+  await Promise.allSettled([document.fonts.ready, ...Array.from(logos, logo => logo.decode())]);
+  if (document.body.dataset.view === "receipt") window.print();
+});
+
 function resetSession() {
-  if (dialog.open) dialog.close();
   stopCamera();
+  cancelGeneration();
   form.reset();
   clearSource();
-  result.hidden = true;
-  form.hidden = false;
+  lastMatch = null;
+  specimen.replaceChildren();
   get("receipt-art").replaceChildren();
-  get("receipt-name").textContent = "";
-  get("receipt-poem").textContent = "";
-  for (const id of ["result-source", "result-name", "why", "poem-line"]) get(id).textContent = "";
+  for (const id of ["receipt-name-zh", "receipt-name-en", "receipt-meaning-zh", "receipt-meaning-en",
+    "receipt-poem", "receipt-excerpt", "receipt-attribution",
+    "result-name", "result-name-en", "why", "form-en"]) get(id).textContent = "";
+  get("receipt-literature").hidden = true;
+  get("receipt-meaning").hidden = true;
   delete result.dataset.flowerId;
   delete get("receipt").dataset.flowerId;
-  setLiterary();
-  setPlate(moods.sharp.flower, ...sampleColors.slice(0, 2));
+  showView("landing");
 }
 
-get("retake").addEventListener("click", () => {
-  resetSession();
-  void startCamera();
-});
-
 get("reset").addEventListener("click", () => {
-  const useCamera = source?.kind === "camera";
   resetSession();
-  if (useCamera) void startCamera();
-  else cameraStart.focus();
+  cameraStart.focus();
 });
 
-setPlate(moods.sharp.flower, ...sampleColors.slice(0, 2));
+get("generating-view").querySelector(".generating-art").append(
+  get("landing").querySelector(".landing-art").cloneNode(true),
+);
 void getCatalog();
