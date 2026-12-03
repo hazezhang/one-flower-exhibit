@@ -103,6 +103,29 @@ async function readPhotoRequest(request) {
   return image;
 }
 
+// 从模型返回的文本里挑出符合 profile 契约的那个 JSON 对象：
+// 先整体解析（容忍多余键，如被回显的 schema 字段），失败则扫描成对花括号逐个尝试，
+// 跳过 schema 对象/代码围栏，返回第一个通过 isPhotoProfile 的对象。
+function extractProfile(text) {
+  if (typeof text !== "string") return null;
+  const candidates = [text];
+  let depth = 0, start = -1;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === "{") { if (depth === 0) start = i; depth += 1; }
+    else if (text[i] === "}" && depth > 0 && --depth === 0 && start >= 0) {
+      candidates.push(text.slice(start, i + 1));
+      start = -1;
+    }
+  }
+  for (const candidate of candidates) {
+    try {
+      const value = JSON.parse(candidate);
+      if (isPhotoProfile(value)) return value;
+    } catch { /* 试下一个候选 */ }
+  }
+  return null;
+}
+
 async function understandPhoto(image, signal) {
   const deadline = AbortSignal.timeout(analysisTimeoutMs);
   const instructions = [
@@ -113,38 +136,42 @@ async function understandPhoto(image, signal) {
     "Glossy means a continuous smooth reflection; pearly means a subdued opalescent sheen.",
     "Return 1 to 3 distinct #RRGGBB colors in order: main, secondary, accent. Favor clothing over background.",
     "Mood refers only to visual composition: airy, open, bright, or sharp.",
+    "Output only one JSON object with exactly the keys mood, texture, shape, colors. No schema, no markdown, no extra text or keys.",
   ].join(" ");
-  try {
-    const response = await fetch(`${upstream}/responses`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: visionModel,
-        store: false,
-        reasoning: { effort: "none" },
-        instructions,
-        input: [{ role: "user", content: [{ type: "input_image", image_url: image, detail: "auto" }] }],
-        text: { format: { type: "json_schema", name: "one_flower_profile", strict: true, schema: profileSchema } },
-      }),
-      signal: AbortSignal.any([signal, deadline]),
-      redirect: "error",
-    });
-    if (!response.ok) {
-      await response.body?.cancel();
-      throw new RequestError(502, "analysis", `照片理解接口返回 HTTP ${response.status}。`);
+  const body = JSON.stringify({
+    model: visionModel, store: false, reasoning: { effort: "none" }, instructions,
+    input: [{ role: "user", content: [{ type: "input_image", image_url: image, detail: "auto" }] }],
+    text: { format: { type: "json_schema", name: "one_flower_profile", strict: true, schema: profileSchema } },
+  });
+  // deepseek-flash 对 strict json_schema 并非真正强制：偶尔回显 schema 或返回不可解析文本。
+  // 因此在共享的 analysisTimeoutMs 预算内，稳健解析 + 最多重试 3 次。
+  let reason = "照片理解服务不可用或返回了无效内容。";
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(`${upstream}/responses`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+        body, signal: AbortSignal.any([signal, deadline]), redirect: "error",
+      });
+      if (!response.ok) {
+        await response.body?.cancel();
+        reason = `照片理解接口返回 HTTP ${response.status}。`;
+        continue;
+      }
+      const payload = await response.json();
+      const output = payload.output?.flatMap(item => item.content ?? [])
+        .filter(item => item.type === "output_text").map(item => item.text).join("");
+      const profile = extractProfile(output || payload.output_text);
+      if (!profile) { reason = "照片理解结果的格式有误。"; continue; }
+      const { mood, texture, shape, colors } = profile;
+      return { mood, texture, shape, colors: [...new Set(colors.map(color => color.toLowerCase()))] };
+    } catch (error) {
+      if (signal.aborted) throw error;
+      if (deadline.aborted) throw new RequestError(504, "analysis", "照片理解超时。");
+      reason = "照片理解服务不可用或返回了无效内容。";
     }
-    const payload = await response.json();
-    const output = payload.output?.flatMap(item => item.content ?? [])
-      .filter(item => item.type === "output_text").map(item => item.text).join("");
-    const profile = JSON.parse(output || payload.output_text);
-    if (!isPhotoProfile(profile)) throw new RequestError(502, "analysis", "照片理解结果的格式有误。");
-    const { mood, texture, shape, colors } = profile;
-    return { mood, texture, shape, colors: [...new Set(colors.map(color => color.toLowerCase()))] };
-  } catch (error) {
-    if (signal.aborted || error instanceof RequestError) throw error;
-    if (deadline.aborted) throw new RequestError(504, "analysis", "照片理解超时。");
-    throw new RequestError(502, "analysis", "照片理解服务不可用或返回了无效内容。");
   }
+  throw new RequestError(502, "analysis", reason);
 }
 
 const server = createServer(async (request, response) => {
