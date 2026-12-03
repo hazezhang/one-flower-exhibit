@@ -8,11 +8,13 @@ const { join, resolve } = require("node:path");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 const project = resolve(__dirname, "..");
+const asciiDirectory = "花材26-50_ASCII植物字符原稿";
+const asciiFile = "38_银扇草果荚.txt";
 const fixtureIds = ["F010", "F016", "F038"];
 const litEn = "这是一条用于检查中文换行及署名位置的模拟摘句。";
-const literary = { zh: "纸上留下一株植物。", en: litEn, attribution: "测试作者《测试作品》", status: "译文" };
-const attributionText = [literary.attribution, literary.status].filter(Boolean).join(" · ");
+const literary = { zh: "纸上留下一株植物。", en: litEn, attribution: "测试作者《测试作品》", status: "中文为展览工作直译" };
 const profile = { mood: "airy", texture: "pearly", shape: "repeating", colors: ["#d8d8d3"] };
+const alternateProfile = { ...profile, texture: "fuzzy", shape: "cupped" };
 const pageErrors = [];
 const calls = [];
 let mode = "success";
@@ -35,7 +37,8 @@ async function startMock() {
     if (mode === "slow") await once(response, "close");
     if (response.destroyed) return;
     response.writeHead(mode === "rate-limit" ? 429 : 200, { "Content-Type": "application/json" });
-    const data = mode === "malformed" ? { ...profile, texture: ["pearly"] } : profile;
+    const data = mode === "malformed" ? { ...profile, texture: ["pearly"] }
+      : mode === "alternate" ? alternateProfile : profile;
     response.end(JSON.stringify({ output: [{ content: [{ type: "output_text", text: JSON.stringify(data) }] }] }));
   });
   await new Promise(done => mock.listen(0, "127.0.0.1", done));
@@ -108,6 +111,13 @@ async function resultId(page) {
   return await page.locator("#result").getAttribute("data-flower-id");
 }
 
+async function uploadPortrait(page, file) {
+  await page.locator("#choose-photo").click();
+  await page.locator("#photo").setInputFiles(file);
+  await page.locator("#reveal").click();
+  return resultId(page);
+}
+
 async function newPage(context, url) {
   const page = await context.newPage();
   page.on("pageerror", error => pageErrors.push(error.message));
@@ -116,6 +126,12 @@ async function newPage(context, url) {
 }
 
 async function run() {
+  const { rankFlowerVariants, rankFlowers } = await import("../matching.mjs");
+  const green = { colors: ["#80c080"] };
+  const red = { colors: ["#c08080"] };
+  assert.equal(rankFlowerVariants({ variants: [green, red] }, { colors: ["#808080"] })[0], red);
+  console.log("PASS RGB 距离相同的两种配色按感知色差排序");
+
   await startMock();
   browser = await chromium.launch({
     args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
@@ -129,6 +145,11 @@ async function run() {
   temp = await mkdtemp(join(tmpdir(), "flower-catalog-e2e-"));
   await Promise.all(["server.mjs", "catalog.mjs", "matching.mjs", "app.js", "ai.js", "flowers.js",
     "palette.js", "styles.css", "index.html"].map(file => cp(join(project, file), join(temp, file))));
+  await cp(join(project, "fonts"), join(temp, "fonts"), { recursive: true });
+  await cp(join(project, "brand"), join(temp, "brand"), { recursive: true });
+  await mkdir(join(temp, asciiDirectory));
+  await cp(join(project, asciiDirectory, asciiFile), join(temp, asciiDirectory, asciiFile));
+  const ascii = (await readFile(join(project, asciiDirectory, asciiFile), "utf8")).replace(/\r\n/g, "\n").replace(/\n$/, "");
   const folder = join(temp, "catalog");
   await mkdir(folder);
   const catalog = JSON.parse(await readFile(join(project, "catalog", "flowers.json"), "utf8"));
@@ -159,10 +180,11 @@ async function run() {
   const page = await newPage(context, url);
   const catalogPayload = await (await fetch(url + "/catalog.json")).json();
   assert.deepEqual(catalogPayload.flowers.map(flower => flower.id), fixtureIds);
+  assert.equal(rankFlowers(catalogPayload.flowers, alternateProfile)[0].id, "F016");
 
   await capture(page);
   assert.equal(await resultId(page), "F038");
-  assert.equal(await page.locator("#result-source").innerText(), "AI · 现场为你生成");
+  assert.equal(await page.locator("#result-source").innerText(), "你的植物肖像");
   assert((await page.locator("#why").innerText()).trim().length > 0);
   assert.equal(await page.locator("video").evaluate(video => video.srcObject), null);
   assert.deepEqual(calls.map(call => call.path), ["/v1/responses"]);
@@ -172,17 +194,26 @@ async function run() {
   console.log("PASS 虚拟摄像头 → 单次视觉 API → 同色候选按质感匹配 F038");
 
   await page.locator("#receipt-open").click();
+  for (const logo of await page.locator("#receipt :is(.receipt-brand, .receipt-date) img").all()) {
+    assert(await logo.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }));
+  }
   assert.equal(await page.locator("#receipt").getAttribute("data-flower-id"), "F038");
-  assert.equal(await page.locator("#receipt-art img").getAttribute("src"), "/catalog/F038-print.png");
-  assert.equal(await page.locator("#receipt-poem").innerText(), await page.locator("#poem-line").innerText());
+  assert.equal(await page.locator("#receipt-art pre").textContent(), ascii);
+  const selectedFlower = catalogPayload.flowers.find(flower => flower.id === "F038");
+  assert.equal(await page.locator("#receipt-name-zh").innerText(), selectedFlower.name);
+  assert.equal(await page.locator("#receipt-meaning-zh").innerText(), selectedFlower.meaning.zh);
+  assert.equal(await page.locator("#receipt-meaning-en").innerText(), selectedFlower.meaning.en);
+  assert.equal(await page.locator("#receipt-poem").innerText(), literary.zh);
   assert.equal(await page.locator("#receipt-excerpt").innerText(), litEn);
-  assert.equal(await page.locator("#result-excerpt").innerText(), litEn);
-  assert.equal(await page.locator("#receipt-attribution").innerText(), attributionText);
+  assert.equal(await page.locator("#receipt-attribution").innerText(), literary.attribution);
   await page.evaluate(() => { window.print = () => { window.printCalled = true; }; });
   await page.locator("#print").click();
-  assert.equal(await page.evaluate(() => window.printCalled), true);
+  await page.waitForFunction(() => window.printCalled === true);
   await page.emulateMedia({ media: "print" });
-  assert.equal(await page.locator(".exhibit").isVisible(), false);
+  assert.equal(await page.locator(".masthead").isVisible(), false);
+  assert.equal(await page.locator("#receipt-art pre").isVisible(), true);
+  assert.equal(await page.locator("#receipt-meaning").isVisible(), true);
+  assert.equal(await page.locator(".receipt-qr").isVisible(), true);
   assert.equal(await page.locator("#receipt-literature").isVisible(), true);
   assert.equal(await page.locator("#receipt-attribution").evaluate(
     element => element.scrollWidth <= element.clientWidth), true);
@@ -198,7 +229,7 @@ async function run() {
     mode = scenario;
     await capture(page);
     assert(fixtureIds.includes(await resultId(page)));
-    assert.equal(await page.locator("#result-source").innerText(), "AI · 现场为你生成");
+    assert.equal(await page.locator("#result-source").innerText(), "你的植物肖像");
     await page.locator("#reset").click();
     console.log("PASS " + scenario + " 自动用同一拍摄帧匹配现有花材");
   }
@@ -207,16 +238,33 @@ async function run() {
   await capture(page);
   await page.locator("#cancel-generation").click();
   assert.equal(await page.locator("#result").isVisible(), false);
-  await page.locator("#photo").setInputFiles(uploadFile);
-  await page.locator("#reveal").click();
-  const offlineMatch = await resultId(page);
+  mode = "disconnect";
+  const offlineMatch = await uploadPortrait(page, uploadFile);
   await page.locator("#edit").click();
-  await page.locator("#reveal").click();
-  assert.equal(await resultId(page), offlineMatch);
-  console.log("PASS 取消后可上传，同一照片的本地匹配可重复");
+  assert.notEqual(await resultId(page), offlineMatch);
+  console.log("PASS 取消后可上传，同一照片可译出另一种植物形态");
 
-  // print.png 可选（情形 b）：拍摄后删掉 F038 的黑白小票图，这朵花仍然就绪、仍被选中，
-  // 小票图回退到彩图（/catalog/F038-color.png），不再因缺 print 而切换到别的花。
+  await page.locator("#reset").click();
+  const fallbackCalls = calls.length;
+  mode = "alternate";
+  assert.equal(await uploadPortrait(page, uploadFile), offlineMatch);
+  assert.equal(calls.length, fallbackCalls);
+  console.log("PASS 首次走本地降级的照片在接口恢复后仍得到同一首选");
+
+  const uploadPage = await newPage(context, url);
+  mode = "success";
+  const initialCalls = calls.length;
+  for (const scenario of ["success", "alternate", "disconnect", "rate-limit"]) {
+    mode = scenario;
+    const uploadAgain = { ...uploadFile, name: scenario + ".jpg" };
+    assert.equal(await uploadPortrait(uploadPage, uploadAgain), "F038");
+    await uploadPage.locator("#reset").click();
+  }
+  assert.equal(calls.length - initialCalls, 1);
+  await uploadPage.close();
+  console.log("PASS 同一张照片重传四次始终匹配 F038，首次之后不再请求视觉接口");
+
+  // ASCII 原稿是批准版小票的图源，旧 PNG 存在与否均不影响选花。
   await rm(join(folder, "F038-print.png"));
   mode = "success";
   const freshContext = await browser.newContext({ permissions: ["camera"] });
@@ -226,9 +274,9 @@ async function run() {
   assert.equal(await freshPage.locator("#specimen img").getAttribute("src"), "/catalog/F038-color.png");
   await freshPage.locator("#receipt-open").click();
   assert.equal(await freshPage.locator("#receipt").getAttribute("data-flower-id"), "F038");
-  assert.equal(await freshPage.locator("#receipt-art img").getAttribute("src"), "/catalog/F038-color.png");
+  assert.equal(await freshPage.locator("#receipt-art pre").textContent(), ascii);
   await freshContext.close();
-  console.log("PASS 缺 print.png 时该花仍就绪并显示，小票图回退彩图");
+  console.log("PASS 移除旧 PNG 后小票仍使用同一份 ASCII 原稿");
 
   await page.close();
   await stopKiosk();
@@ -241,7 +289,7 @@ async function run() {
     await capture(offlinePage);
     const flowerId = await resultId(offlinePage);
     assert(fixtureIds.includes(flowerId));
-    assert.equal(await offlinePage.locator("#result-source").innerText(), "AI · 现场为你生成");
+    assert.equal(await offlinePage.locator("#result-source").innerText(), "你的植物肖像");
     await offlinePage.locator("#receipt-open").click();
     assert.equal(await offlinePage.locator("#receipt").getAttribute("data-flower-id"), flowerId);
     await offlinePage.keyboard.press("Escape");
@@ -262,7 +310,7 @@ async function run() {
   const demoPage = await newPage(context, await startKiosk(temp, false));
   await capture(demoPage);
   assert.match(await resultId(demoPage), /^D00[1-4]$/);
-  assert.equal(await demoPage.locator("#result-source").innerText(), "AI · 现场为你生成");
+  assert.equal(await demoPage.locator("#result-source").innerText(), "你的植物肖像");
   await demoPage.locator("#receipt-open").click();
   assert.equal(await demoPage.locator("#receipt-art svg").count(), 1);
   assert.equal(await demoPage.locator("#receipt-literature").isVisible(), false);

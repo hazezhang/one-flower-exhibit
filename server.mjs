@@ -16,18 +16,24 @@ const files = new Map([
   ["/index.html", ["index.html", "text/html; charset=utf-8"]],
   ["/matching.mjs", ["matching.mjs", "text/javascript; charset=utf-8"]],
   ["/styles.css", ["styles.css", "text/css; charset=utf-8"]],
+  ...["bloomprint-chinese", "botanical-portrait", "bloomprint-intro"].map(name => [
+    `/brand/${name}.png`, [`brand/${name}.png`, "image/png"],
+  ]),
+  ...["space-grotesk", "ibm-plex-mono", "noto-sans-sc", "noto-serif-sc"].map(name => [
+    `/fonts/${name}.woff`, [`fonts/${name}.woff`, "font/woff"],
+  ]),
   ...["app", "ai", "flowers", "palette"].map(name => [
     `/${name}.js`, [`${name}.js`, "text/javascript; charset=utf-8"],
   ]),
 ]);
 const port = Number(process.env.PORT ?? 8000);
 const apiKey = process.env.OPENAI_API_KEY?.trim();
-const visionModel = process.env.OPENAI_VISION_MODEL ?? "gpt-5-mini";
+const visionModel = process.env.OPENAI_VISION_MODEL ?? "deepseek-flash";
 let upstream;
 let analysing = false;
 if (apiKey) {
   try {
-    const apiBase = new URL(process.env.OPENAI_BASE_URL ?? "https://api.openai.com/v1");
+    const apiBase = new URL(process.env.OPENAI_BASE_URL ?? "https://api.deepseek.com");
     const localApi = ["localhost", "127.0.0.1"].includes(apiBase.hostname);
     if (apiBase.username || apiBase.password || apiBase.search || apiBase.hash ||
         (apiBase.protocol !== "https:" && !(localApi && apiBase.protocol === "http:"))) {
@@ -39,7 +45,7 @@ if (apiKey) {
   }
 }
 const maxRequestBytes = 1_500_000;
-const analysisTimeoutMs = 3500;
+const analysisTimeoutMs = 7000;
 
 const properties = {
   mood: { type: "string", enum: Object.keys(moodsById) },
@@ -115,6 +121,7 @@ async function understandPhoto(image, signal) {
       body: JSON.stringify({
         model: visionModel,
         store: false,
+        reasoning: { effort: "none" },
         instructions,
         input: [{ role: "user", content: [{ type: "input_image", image_url: image, detail: "auto" }] }],
         text: { format: { type: "json_schema", name: "one_flower_profile", strict: true, schema: profileSchema } },

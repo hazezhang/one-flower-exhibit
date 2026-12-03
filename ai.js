@@ -19,7 +19,7 @@ export async function requestProfile(makeFrame, signal) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ image: makeFrame().toDataURL("image/jpeg", .84) }),
-      signal: AbortSignal.any([signal, AbortSignal.timeout(4200)]),
+      signal: AbortSignal.any([signal, AbortSignal.timeout(8000)]),
     });
     if (!response.ok) return null;
     const { profile } = await response.json();
