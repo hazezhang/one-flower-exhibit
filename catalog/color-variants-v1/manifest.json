@@ -541,5 +541,422 @@
         ]
       }
     ]
+  },
+  {
+    "id": "F026",
+    "selected": "26 蕾丝花.jpg",
+    "variants": [
+      "26 蕾丝花.jpg",
+      "26 蕾丝花2.webp"
+    ],
+    "artworks": [
+      {
+        "source": "26 蕾丝花.jpg",
+        "colors": [
+          "#777952",
+          "#b2ad8a",
+          "#515534"
+        ]
+      },
+      {
+        "source": "26 蕾丝花2.webp",
+        "colors": [
+          "#c88ead",
+          "#995e80",
+          "#46682e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F029",
+    "selected": "29 康乃馨.jpg",
+    "variants": [
+      "29 康乃馨.jpg",
+      "29 康乃馨2.jpg",
+      "29 康乃馨3.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "29 康乃馨.jpg",
+        "colors": [
+          "#cf75ac",
+          "#eea7d2",
+          "#535c31"
+        ]
+      },
+      {
+        "source": "29 康乃馨2.jpg",
+        "colors": [
+          "#eddbd2",
+          "#cbbb92",
+          "#596137"
+        ]
+      },
+      {
+        "source": "29 康乃馨3.jpg",
+        "colors": [
+          "#efd06a",
+          "#b8993d",
+          "#405027"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F030",
+    "selected": "30 花毛茛.jpg",
+    "variants": [
+      "30 花毛茛.jpg",
+      "30 花毛茛2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "30 花毛茛.jpg",
+        "colors": [
+          "#cd9692",
+          "#ad7774",
+          "#7b8650"
+        ]
+      },
+      {
+        "source": "30 花毛茛2.jpg",
+        "colors": [
+          "#d9b5bc",
+          "#e1d9da",
+          "#a57a85"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F031",
+    "selected": "31 洋桔梗.jpg",
+    "variants": [
+      "31 洋桔梗.jpg",
+      "31 洋桔梗2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "31 洋桔梗.jpg",
+        "colors": [
+          "#dbdbe0",
+          "#466540",
+          "#a4a3b5"
+        ]
+      },
+      {
+        "source": "31 洋桔梗2.jpg",
+        "colors": [
+          "#775892",
+          "#4c6941",
+          "#a79bb2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F033",
+    "selected": "33 绣球.jpg",
+    "variants": [
+      "33 绣球.jpg",
+      "33 绣球2.jpg",
+      "33 绣球3.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "33 绣球.jpg",
+        "colors": [
+          "#c1c0df",
+          "#748159",
+          "#9b9bb4"
+        ]
+      },
+      {
+        "source": "33 绣球2.jpg",
+        "colors": [
+          "#c58caf",
+          "#9e6187",
+          "#e4abc7"
+        ]
+      },
+      {
+        "source": "33 绣球3.jpg",
+        "colors": [
+          "#797acf",
+          "#aaaaf0",
+          "#4b578d"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F035",
+    "selected": "35 蓝刺头.jpg",
+    "variants": [
+      "35 蓝刺头.jpg",
+      "35 蓝刺头2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "35 蓝刺头.jpg",
+        "colors": [
+          "#797397",
+          "#aba4c7",
+          "#494164"
+        ]
+      },
+      {
+        "source": "35 蓝刺头2.jpg",
+        "colors": [
+          "#6553a0",
+          "#8a74b2",
+          "#4b6643"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F036",
+    "selected": "36 莲蓬.jpg",
+    "variants": [
+      "36 莲蓬.jpg",
+      "36 莲蓬2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "36 莲蓬.jpg",
+        "colors": [
+          "#9cb073",
+          "#c9c4be",
+          "#606440"
+        ]
+      },
+      {
+        "source": "36 莲蓬2.jpg",
+        "colors": [
+          "#96aa60",
+          "#6b593c",
+          "#4c6639"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F038",
+    "selected": "38 银扇草果荚.jpg",
+    "variants": [
+      "38 银扇草果荚.jpg",
+      "38 银扇草果荚2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "38 银扇草果荚.jpg",
+        "colors": [
+          "#aa9387",
+          "#c4b6ac",
+          "#7c6a57"
+        ]
+      },
+      {
+        "source": "38 银扇草果荚2.jpg",
+        "colors": [
+          "#aaa6a8",
+          "#d1c7c8",
+          "#777071"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F039",
+    "selected": "39 麦穗.jpg",
+    "variants": [
+      "39 麦穗.jpg",
+      "39 麦穗2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "39 麦穗.jpg",
+        "colors": [
+          "#a39977",
+          "#727052",
+          "#b9ae91"
+        ]
+      },
+      {
+        "source": "39 麦穗2.jpg",
+        "colors": [
+          "#957453",
+          "#6c5036",
+          "#b19270"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F040",
+    "selected": "40 金鱼草.jpg",
+    "variants": [
+      "40 金鱼草.jpg",
+      "40 金鱼草2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "40 金鱼草.jpg",
+        "colors": [
+          "#b77578",
+          "#e0ad98",
+          "#788336"
+        ]
+      },
+      {
+        "source": "40 金鱼草2.jpg",
+        "colors": [
+          "#b75521",
+          "#e49733",
+          "#5e632b"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F042",
+    "selected": "42 薰衣草.jpg",
+    "variants": [
+      "42 薰衣草.jpg",
+      "42 薰衣草2.jpg",
+      "42 薰衣草3.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "42 薰衣草.jpg",
+        "colors": [
+          "#967ab2",
+          "#5e713a",
+          "#b49ac6"
+        ]
+      },
+      {
+        "source": "42 薰衣草2.jpg",
+        "colors": [
+          "#777790",
+          "#5a693d",
+          "#9695ad"
+        ]
+      },
+      {
+        "source": "42 薰衣草3.jpg",
+        "colors": [
+          "#775387",
+          "#a578b4",
+          "#453755"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F043",
+    "selected": "43 芦苇穗.jpg",
+    "variants": [
+      "43 芦苇穗.jpg",
+      "43 芦苇穗2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "43 芦苇穗.jpg",
+        "colors": [
+          "#563d53",
+          "#4c5a33",
+          "#765c60"
+        ]
+      },
+      {
+        "source": "43 芦苇穗2.jpg",
+        "colors": [
+          "#ab8865",
+          "#d2b587",
+          "#6f5439"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F046",
+    "selected": "46 金琥仙人球.jpg",
+    "variants": [
+      "46 金琥仙人球.jpg",
+      "46 金琥仙人球2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "46 金琥仙人球.jpg",
+        "colors": [
+          "#b29453",
+          "#755731",
+          "#594a31"
+        ]
+      },
+      {
+        "source": "46 金琥仙人球2.jpg",
+        "colors": [
+          "#789878",
+          "#466647",
+          "#a2b78f"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F048",
+    "selected": "48 拟石莲花多肉.jpg",
+    "variants": [
+      "48 拟石莲花多肉.jpg",
+      "48 拟石莲花多肉2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "48 拟石莲花多肉.jpg",
+        "colors": [
+          "#d0b0b0",
+          "#a6a9a1",
+          "#b18f9d"
+        ]
+      },
+      {
+        "source": "48 拟石莲花多肉2.jpg",
+        "colors": [
+          "#555739",
+          "#776e50",
+          "#463d2e"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "F049",
+    "selected": "49 斑马十二卷.jpg",
+    "variants": [
+      "49 斑马十二卷.jpg",
+      "49 斑马十二卷2.jpg"
+    ],
+    "artworks": [
+      {
+        "source": "49 斑马十二卷.jpg",
+        "colors": [
+          "#505b3d",
+          "#777e59",
+          "#909077"
+        ]
+      },
+      {
+        "source": "49 斑马十二卷2.jpg",
+        "colors": [
+          "#436340",
+          "#879c79",
+          "#597752"
+        ]
+      }
+    ]
   }
 ]
