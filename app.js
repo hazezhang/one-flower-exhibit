@@ -1,7 +1,7 @@
 import { demoFlowers, flowerGraphic, sampleColors } from "./flowers.js";
 import { readPhoto } from "./palette.js";
 import { photoFrame, requestProfile } from "./ai.js";
-import { rankFlowerVariants, rankFlowers } from "./matching.mjs";
+import { feelings, rankFlowerVariants, rankFlowers } from "./matching.mjs";
 
 const get = id => document.getElementById(id);
 const form = get("flower-form");
@@ -18,6 +18,8 @@ const cameraStart = get("camera-start");
 const capture = get("camera-capture");
 const cameraStop = get("camera-stop");
 const cameraStatus = get("camera-status");
+const cameraFeelingForm = get("camera-feeling-form");
+const cameraStill = get("camera-still");
 const generationStatus = get("generation-status");
 
 let source = null;
@@ -31,6 +33,21 @@ let catalogRequest;
 // Match repeated uploads during this page session without retaining their image data.
 const recentUploadProfiles = new Map();
 const maxRecentUploads = 64;
+
+for (const choices of document.querySelectorAll("[data-feeling-options]")) {
+  for (const [value, text] of [["", "跳过"], ...Object.entries(feelings).map(([id, feeling]) => [id, feeling.label])]) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    const caption = document.createElement("span");
+    input.type = "radio";
+    input.name = "feeling";
+    input.value = value;
+    input.defaultChecked = value === "";
+    caption.textContent = text;
+    label.append(input, caption);
+    choices.append(label);
+  }
+}
 
 async function uploadFingerprint(file) {
   try {
@@ -87,6 +104,7 @@ function returnToInput() {
 function clearSource() {
   uploadSequence += 1;
   source = null;
+  clearCameraStill();
   if (activeUrl) URL.revokeObjectURL(activeUrl);
   activeUrl = null;
   thumbnail.hidden = true;
@@ -99,6 +117,16 @@ function clearSource() {
   get("reveal-label").textContent = "译出我的花";
   setStatus("");
   setGenerationStatus("");
+}
+
+function clearCameraStill() {
+  cameraStill.replaceChildren();
+  cameraFeelingForm.reset();
+  cameraFeelingForm.hidden = true;
+  video.hidden = false;
+  capture.hidden = false;
+  get("capture-live-title").hidden = false;
+  get("capture-still-title").hidden = true;
 }
 
 function showPalette(colors) {
@@ -213,8 +241,7 @@ async function startCamera() {
 
 cameraStart.addEventListener("click", startCamera);
 cameraStop.addEventListener("click", () => {
-  stopCamera();
-  showView("landing");
+  resetSession();
   cameraStart.focus();
 });
 get("choose-photo").addEventListener("click", () => {
@@ -252,8 +279,26 @@ capture.addEventListener("click", () => {
   stopCamera();
   form.reset();
   clearSource();
-  source = { ...analysis, kind: "camera" };
-  void matchFromPhoto(() => frame, "auto", null);
+  source = { ...analysis, kind: "camera", frame };
+  frame.setAttribute("role", "img");
+  frame.setAttribute("aria-label", "刚拍下的照片");
+  cameraStill.replaceChildren(frame);
+  video.hidden = true;
+  capture.hidden = true;
+  cameraFeelingForm.hidden = false;
+  get("capture-live-title").hidden = true;
+  get("capture-still-title").hidden = false;
+  get("camera-reveal").focus();
+});
+
+cameraFeelingForm.addEventListener("submit", event => {
+  event.preventDefault();
+  if (source?.kind !== "camera" || !source.frame || generation) return;
+  const { frame } = source;
+  const feeling = new FormData(cameraFeelingForm).get("feeling");
+  delete source.frame;
+  clearCameraStill();
+  void matchFromPhoto(() => frame, "auto", null, feeling);
 });
 
 photo.addEventListener("change", async () => {
@@ -314,8 +359,8 @@ function loadArtwork(url, description) {
   return image.decode().then(() => image);
 }
 
-async function chooseArtwork(flowers, profile, mood, color, signal, previousId) {
-  for (const flower of rankFlowers(flowers, profile, mood, color)) {
+async function chooseArtwork(flowers, profile, mood, color, feeling, signal, previousId) {
+  for (const flower of rankFlowers(flowers, profile, mood, color, feeling)) {
     if (flower.id === previousId) continue;
     for (const variant of rankFlowerVariants(flower, profile, color)) {
       signal.throwIfAborted();
@@ -336,7 +381,7 @@ async function chooseArtwork(flowers, profile, mood, color, signal, previousId) 
   // Reimagining a production portrait should keep it if no other catalog flower is available.
   if (previousId && flowers.some(flower => flower.id === previousId)) return null;
   const available = demoFlowers.filter(flower => flower.id !== previousId);
-  return { flower: rankFlowers(available, profile, mood, color)[0] };
+  return { flower: rankFlowers(available, profile, mood, color, feeling)[0] };
 }
 
 function setReceipt({ flower, image, paper, receiptArt }, name, nameEn) {
@@ -405,7 +450,7 @@ function cancelGeneration() {
   generation = null;
 }
 
-async function matchFromPhoto(makeFrame, mood, color, previous = null) {
+async function matchFromPhoto(makeFrame, mood, color, feeling, previous = null) {
   const controller = new AbortController();
   const { signal } = controller;
   const { fingerprint, colors, mood: localMood } = source;
@@ -424,7 +469,7 @@ async function matchFromPhoto(makeFrame, mood, color, previous = null) {
       : null;
     if (generation !== controller) return;
     const profile = previous?.profile ?? remembered ?? online ?? local;
-    const artwork = await chooseArtwork(catalog.flowers, profile, mood, color, signal, previous?.id);
+    const artwork = await chooseArtwork(catalog.flowers, profile, mood, color, feeling, signal, previous?.id);
     if (generation !== controller) return;
     if (artwork) {
       if (fingerprint && !previous && catalog.flowers.some(flower => flower.id === artwork.flower.id)) {
@@ -434,7 +479,7 @@ async function matchFromPhoto(makeFrame, mood, color, previous = null) {
           recentUploadProfiles.delete(recentUploadProfiles.keys().next().value);
         }
       }
-      lastMatch = { profile, mood, color, id: artwork.flower.id };
+      lastMatch = { profile, mood, color, feeling, id: artwork.flower.id };
       presentArtwork(artwork);
     } else {
       showView("result");
@@ -464,7 +509,7 @@ form.addEventListener("submit", event => {
   const color = data.get("color");
   const image = source.image;
   const makeFrame = image ? () => photoFrame(image, image.naturalWidth, image.naturalHeight) : null;
-  void matchFromPhoto(makeFrame, mood, color);
+  void matchFromPhoto(makeFrame, mood, color, data.get("feeling"));
 });
 
 get("cancel-generation").addEventListener("click", () => {
@@ -480,8 +525,8 @@ get("cancel-generation").addEventListener("click", () => {
 
 get("edit").addEventListener("click", () => {
   if (!lastMatch || generation) return;
-  const { mood, color } = lastMatch;
-  void matchFromPhoto(null, mood, color, lastMatch);
+  const { mood, color, feeling } = lastMatch;
+  void matchFromPhoto(null, mood, color, feeling, lastMatch);
 });
 
 get("receipt-open").addEventListener("click", () => {

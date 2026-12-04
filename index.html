@@ -254,17 +254,25 @@
 
       <section id="capture-view" class="stage capture-view" aria-labelledby="capture-title" hidden>
         <div class="stage-copy">
-          <h2 id="capture-title" class="stage-title">拍下<br>此刻。</h2>
+          <h2 id="capture-title" class="stage-title"><span id="capture-live-title">拍下<br>此刻。</span><span id="capture-still-title" hidden>留下<br>此刻。</span></h2>
           <p class="stage-english" lang="en">CAPTURE THE MOMENT.</p>
           <p class="stage-description">面向镜头，自然就好。<span lang="en">Face the camera. Just be yourself.</span></p>
           <div class="stage-actions">
             <p id="camera-status" class="status" role="status"></p>
             <button id="camera-capture" class="primary" type="button" disabled><span>拍照 <span lang="en">Capture</span></span><span aria-hidden="true">↗</span></button>
+            <form id="camera-feeling-form" hidden>
+              <fieldset class="feeling-options">
+                <legend>此刻，你想把什么样的心情带走？</legend>
+                <div class="choices" data-feeling-options></div>
+              </fieldset>
+              <button id="camera-reveal" class="primary" type="submit"><span>译出我的花 <span lang="en">Reveal my flower</span></span><span aria-hidden="true">↗</span></button>
+            </form>
             <button id="camera-stop" class="text-button" type="button">返回 / <span lang="en">Back</span></button>
           </div>
         </div>
         <div class="camera-plate">
           <video id="camera-preview" autoplay muted playsinline aria-label="摄像头实时画面"></video>
+          <div id="camera-still"></div>
           <span class="camera-label" lang="en">LIVE CAMERA</span>
           <div class="camera-guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
@@ -299,6 +307,10 @@
               <label><input name="mood" type="radio" value="sharp"><span>有棱角</span></label>
               <label><input name="mood" type="radio" value="auto" checked><span>由画面决定</span></label>
             </div>
+          </fieldset>
+          <fieldset class="feeling-options">
+            <legend>此刻，你想把什么样的心情带走？</legend>
+            <div class="choices" data-feeling-options></div>
           </fieldset>
           <button id="reveal" class="primary" type="submit" disabled><span id="reveal-label">译出我的花</span><span aria-hidden="true">↗</span></button>
         </form>

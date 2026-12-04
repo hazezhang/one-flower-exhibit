@@ -13,7 +13,7 @@ const asciiFile = "38_银扇草果荚.txt";
 const fixtureIds = ["F010", "F016", "F038"];
 const litEn = "这是一条用于检查中文换行及署名位置的模拟摘句。";
 const literary = { zh: "纸上留下一株植物。", en: litEn, attribution: "测试作者《测试作品》", status: "中文为展览工作直译" };
-const profile = { mood: "airy", texture: "pearly", shape: "repeating", colors: ["#d8d8d3"] };
+const profile = { mood: "airy", texture: "pearly", shape: "repeating", colors: ["#d8d8d3"], expression: "smiling", posture: "expansive" };
 const alternateProfile = { ...profile, texture: "fuzzy", shape: "cupped" };
 const pageErrors = [];
 const calls = [];
@@ -100,10 +100,12 @@ async function fixtures(page) {
   return [color, paper, upload].map(base64 => Buffer.from(base64, "base64"));
 }
 
-async function capture(page) {
+async function capture(page, feeling) {
   if (await page.locator("#camera-start").isVisible()) await page.locator("#camera-start").click();
   await page.waitForFunction(() => !document.querySelector("#camera-capture").disabled);
   await page.locator("#camera-capture").click();
+  if (feeling) await page.locator(`#camera-feeling-form [value="${feeling}"]`).check();
+  await page.locator("#camera-reveal").click();
 }
 
 async function resultId(page) {
@@ -111,9 +113,10 @@ async function resultId(page) {
   return await page.locator("#result").getAttribute("data-flower-id");
 }
 
-async function uploadPortrait(page, file) {
+async function uploadPortrait(page, file, feeling) {
   await page.locator("#choose-photo").click();
   await page.locator("#photo").setInputFiles(file);
+  if (feeling) await page.locator(`#flower-form [name="feeling"][value="${feeling}"]`).check();
   await page.locator("#reveal").click();
   return resultId(page);
 }
@@ -131,6 +134,13 @@ async function run() {
   const red = { colors: ["#c08080"] };
   assert.equal(rankFlowerVariants({ variants: [green, red] }, { colors: ["#808080"] })[0], red);
   console.log("PASS RGB 距离相同的两种配色按感知色差排序");
+  const visualProfile = { colors: profile.colors, mood: "airy", texture: "unknown", shape: "unknown" };
+  const visualCandidates = ["sharp", "bright", "open"].map((mood, i) => ({
+    id: String(i), colors: profile.colors, moods: [mood], textures: [], shapes: [],
+  }));
+  assert.equal(rankFlowers(visualCandidates, visualProfile)[0].id, "0");
+  assert.equal(rankFlowers(visualCandidates, { ...visualProfile, expression: "smiling" })[0].id, "1");
+  assert.equal(rankFlowers(visualCandidates, { ...visualProfile, posture: "expansive" })[0].id, "2");
 
   await startMock();
   browser = await chromium.launch({
@@ -157,6 +167,11 @@ async function run() {
   const records = catalog.map(row => {
     // 新契约：就绪 = color.png + colors + literary{zh,en,attribution}；不再用 flowerLanguage/excerpt。
     const { colors, flowerLanguage, excerpt, literary: _previous, ...metadata } = row;
+    if (row.id === "F010") {
+      metadata.moods = ["airy", "open", "bright"];
+      metadata.shapes = [...metadata.shapes, "spread"];
+    }
+    if (row.id === "F038") metadata.moods = ["airy"];
     return fixtureIds.includes(row.id) || row.id === "F001"
       ? { ...metadata, colors: ["#d8d8d3"], literary }
       : metadata;
@@ -189,6 +204,8 @@ async function run() {
   assert.equal(await page.locator("video").evaluate(video => video.srcObject), null);
   assert.deepEqual(calls.map(call => call.path), ["/v1/responses"]);
   assert.equal(calls[0].body.store, false);
+  assert(calls[0].body.text.format.schema.required.includes("expression"));
+  assert(calls[0].body.text.format.schema.required.includes("posture"));
   assert.match(calls[0].body.input[0].content[0].image_url, /^data:image\/jpeg;base64,/);
   assert.equal(await page.locator("#specimen img").getAttribute("src"), "/catalog/F038-color.png");
   console.log("PASS 虚拟摄像头 → 单次视觉 API → 同色候选按质感匹配 F038");
@@ -224,6 +241,12 @@ async function run() {
   assert.equal(await page.locator("#receipt-art").innerHTML(), "");
   assert.equal(await page.locator("#receipt-excerpt").innerText(), "");
   console.log("PASS 同 ID 的预制纸稿及文案、打印样式、下一位清除上一轮");
+
+  await capture(page, "joyful");
+  assert.equal(await resultId(page), "F010");
+  assert.deepEqual(Object.keys(calls.at(-1).body.input[0].content[0]).sort(), ["detail", "image_url", "type"]);
+  await page.locator("#reset").click();
+  console.log("PASS 拍照后选填雀跃改变排序，选项未发送给视觉接口");
 
   for (const scenario of ["disconnect", "rate-limit", "malformed", "slow"]) {
     mode = scenario;
@@ -261,8 +284,10 @@ async function run() {
     await uploadPage.locator("#reset").click();
   }
   assert.equal(calls.length - initialCalls, 1);
+  assert.equal(await uploadPortrait(uploadPage, uploadFile, "joyful"), "F010");
+  assert.equal(calls.length - initialCalls, 1);
   await uploadPage.close();
-  console.log("PASS 同一张照片重传四次始终匹配 F038，首次之后不再请求视觉接口");
+  console.log("PASS 同一张照片重传四次始终匹配 F038，选择雀跃后匹配 F010，首次之后不再请求视觉接口");
 
   // ASCII 原稿是批准版小票的图源，旧 PNG 存在与否均不影响选花。
   await rm(join(folder, "F038-print.png"));

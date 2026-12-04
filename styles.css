@@ -176,6 +176,8 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   padding: calc(94 * var(--u)) calc(13 * var(--u)) calc(34 * var(--u));
 }
 .capture-view .stage-actions { margin-top: calc(110 * var(--u)); position: relative; }
+.capture-view:has(#camera-feeling-form:not([hidden])) .stage-actions { margin-top: 1.5rem; }
+.capture-view:has(#camera-feeling-form:not([hidden])) .stage-description { display: none; }
 .camera-plate {
   position: relative;
   margin: calc(49 * var(--u)) calc(60 * var(--u)) 0 calc(2 * var(--u));
@@ -183,7 +185,9 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   background: #091726;
   overflow: hidden;
 }
-.camera-plate video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.camera-plate video, #camera-still canvas { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+#camera-still:not(:empty) { position: absolute; inset: 0; }
+.camera-plate:has(#camera-still:not(:empty)) :is(.camera-label, .camera-guides) { display: none; }
 .camera-label {
   position: absolute;
   left: 3.48%;
@@ -210,8 +214,8 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .upload img { width: 3rem; height: 3rem; object-fit: cover; }
 .upload-icon { color: var(--pink); font-size: 1.5rem; }
 .upload:has(img:not([hidden])) .upload-icon { display: none; }
-.upload-view fieldset { border: 0; margin: 1.4rem 0; padding: 0; min-width: 0; }
-.upload-view legend { margin-bottom: .6rem; }
+.upload-view fieldset, .feeling-options { border: 0; margin: 1.4rem 0; padding: 0; min-width: 0; }
+.upload-view legend, .feeling-options legend { margin-bottom: .6rem; }
 .upload-view .status:not(:empty) { margin-top: .6rem; }
 .choices, .palette { display: flex; flex-wrap: wrap; gap: .45rem; }
 .choices label, .palette label { position: relative; cursor: pointer; }

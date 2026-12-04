@@ -12,6 +12,15 @@ export const shapes = {
   linear: "纵向线条", branching: "疏朗分叉", perforated: "镂空结构",
   repeating: "重复单元", rosette: "放射结构", unknown: "廓形不明显",
 };
+export const expressions = ["smiling", "neutral", "unknown"];
+export const postures = ["relaxed", "expansive", "upright", "contained", "unknown"];
+export const feelings = {
+  calm: { label: "平静", moods: ["airy"], shapes: ["linear", "cupped"] },
+  joyful: { label: "雀跃", moods: ["bright", "open"], shapes: ["spread", "rosette"] },
+  tired: { label: "有点疲惫", moods: ["airy"], shapes: ["cupped", "round"] },
+  quiet: { label: "想静一静", moods: ["airy"], shapes: ["cupped", "round", "linear"] },
+};
+const postureMoods = { relaxed: "airy", expansive: "open", upright: "sharp", contained: "airy" };
 export const hexColor = /^#[0-9a-f]{6}$/i;
 
 export function isPhotoProfile(value) {
@@ -66,17 +75,23 @@ export function rankFlowerVariants(flower, profile, color = null) {
     .map(({ variant }) => variant);
 }
 
-function score(flower, profile, mood, color) {
+function score(flower, profile, mood, color, feeling) {
   const artworkScore = Math.max(...rankFlowerVariants(flower, profile, color)
     .map(variant => paletteScore(variant.colors, profile, color)));
+  const preference = Object.hasOwn(feelings, feeling) ? feelings[feeling] : null;
+  const postureMood = Object.hasOwn(postureMoods, profile.posture) ? postureMoods[profile.posture] : null;
   return artworkScore +
     (flower.moods.includes(mood === "auto" ? profile.mood : mood) ? (mood === "auto" ? 3 : 8) : 0) +
     (flower.textures.includes(profile.texture) ? 7 : 0) +
-    (flower.shapes.includes(profile.shape) ? 4 : 0);
+    (flower.shapes.includes(profile.shape) ? 4 : 0) +
+    (profile.expression === "smiling" && flower.moods.includes("bright") ? 2 : 0) +
+    (flower.moods.includes(postureMood) ? 2 : 0) +
+    (preference?.moods.some(tag => flower.moods.includes(tag)) ? 8 : 0) +
+    (preference?.shapes.some(tag => flower.shapes.includes(tag)) ? 4 : 0);
 }
 
-export function rankFlowers(flowers, profile, mood = "auto", color = null) {
-  return flowers.map(flower => ({ flower, score: score(flower, profile, mood, color) }))
+export function rankFlowers(flowers, profile, mood = "auto", color = null, feeling = null) {
+  return flowers.map(flower => ({ flower, score: score(flower, profile, mood, color, feeling) }))
     .sort((left, right) => right.score - left.score || left.flower.id.localeCompare(right.flower.id))
     .map(({ flower }) => flower);
 }
