@@ -25,10 +25,10 @@ export const hexColor = /^#[0-9a-f]{6}$/i;
 
 export function isPhotoProfile(value) {
   return Boolean(value &&
-    typeof value.mood === "string" && Object.hasOwn(moodsById, value.mood) &&
+    (value.mood === "unknown" || (typeof value.mood === "string" && Object.hasOwn(moodsById, value.mood))) &&
     typeof value.texture === "string" && Object.hasOwn(textures, value.texture) &&
     typeof value.shape === "string" && Object.hasOwn(shapes, value.shape) &&
-    Array.isArray(value.colors) && value.colors.length > 0 && value.colors.length <= 3 &&
+    Array.isArray(value.colors) && value.colors.length <= 3 &&
     value.colors.every(color => typeof color === "string" && hexColor.test(color)));
 }
 
@@ -60,6 +60,7 @@ function similarity(left, right) {
 
 function paletteScore(colors, profile, color) {
   const [main, secondary, accent] = [...new Set([color, ...profile.colors].filter(Boolean))];
+  if (!main) return 0;
   const [flowerMain, flowerSecondary, flowerAccent] = colors;
   return (
     5 * similarity(main, flowerMain) +

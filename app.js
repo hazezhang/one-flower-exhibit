@@ -1,5 +1,4 @@
 import { demoFlowers, flowerGraphic, sampleColors } from "./flowers.js";
-import { readPhoto } from "./palette.js";
 import { photoFrame, requestProfile } from "./ai.js";
 import { feelings, rankFlowerVariants, rankFlowers } from "./matching.mjs";
 
@@ -9,6 +8,9 @@ const photo = get("photo");
 const thumbnail = get("thumbnail");
 const paletteGroup = get("palette-group");
 const palette = get("palette");
+const clothingColorGroup = get("clothing-color-group");
+const useClothingColor = get("use-clothing-color");
+const clothingColor = get("clothing-color");
 const reveal = get("reveal");
 const result = get("result");
 const status = get("status");
@@ -111,6 +113,9 @@ function clearSource() {
   thumbnail.removeAttribute("src");
   palette.replaceChildren();
   paletteGroup.hidden = true;
+  clothingColorGroup.hidden = true;
+  useClothingColor.checked = false;
+  clothingColor.disabled = true;
   get("upload-title").textContent = "上传照片";
   get("upload-detail").textContent = "JPEG、PNG、WebP 或 AVIF · 最多 20 MB";
   reveal.disabled = true;
@@ -268,10 +273,9 @@ window.addEventListener("pagehide", event => {
 
 capture.addEventListener("click", () => {
   if (capture.disabled) return;
-  let frame, analysis;
+  let frame;
   try {
     frame = photoFrame(video, video.videoWidth, video.videoHeight);
-    analysis = readPhoto(frame, frame.width, frame.height);
   } catch {
     setCameraStatus("暂时无法读取画面，请再按一次拍照。", true);
     return;
@@ -279,7 +283,7 @@ capture.addEventListener("click", () => {
   stopCamera();
   form.reset();
   clearSource();
-  source = { ...analysis, kind: "camera", frame };
+  source = { kind: "camera", frame };
   frame.setAttribute("role", "img");
   frame.setAttribute("aria-label", "刚拍下的照片");
   cameraStill.replaceChildren(frame);
@@ -322,25 +326,29 @@ photo.addEventListener("change", async () => {
 
   const url = URL.createObjectURL(file);
   activeUrl = url;
-  setStatus("正在读取照片颜色…");
+  setStatus("正在打开照片…");
   const image = new Image();
   image.src = url;
   try {
     const [, fingerprint] = await Promise.all([image.decode(), uploadFingerprint(file)]);
     if (currentUpload !== uploadSequence) return;
-    const analysis = readPhoto(image);
-    source = { ...analysis, kind: "upload", image, fingerprint };
+    source = { kind: "upload", image, fingerprint };
     thumbnail.src = url;
     thumbnail.hidden = false;
     get("upload-title").textContent = "更换照片";
     get("upload-detail").textContent = file.name;
     setStatus("");
-    showPalette(source.colors);
+    clothingColorGroup.hidden = false;
+    reveal.disabled = false;
   } catch (error) {
     if (currentUpload !== uploadSequence) return;
     clearSource();
     setStatus(image.naturalWidth ? error.message : "这张照片无法打开，请换一张再试。", true);
   }
+});
+
+useClothingColor.addEventListener("change", () => {
+  clothingColor.disabled = !useClothingColor.checked;
 });
 
 get("sample").addEventListener("click", () => {
@@ -453,7 +461,7 @@ function cancelGeneration() {
 async function matchFromPhoto(makeFrame, mood, color, feeling, previous = null) {
   const controller = new AbortController();
   const { signal } = controller;
-  const { fingerprint, colors, mood: localMood } = source;
+  const { fingerprint, colors = [], mood: localMood = "unknown" } = source;
   const local = { colors, mood: localMood, texture: "unknown", shape: "unknown" };
   generation = controller;
   setGenerationStatus("");
@@ -506,7 +514,7 @@ form.addEventListener("submit", event => {
   if (!source || generation || source.kind === "camera") return;
   const data = new FormData(form);
   const mood = data.get("mood") ?? "auto";
-  const color = data.get("color");
+  const color = data.get("clothing-color") ?? data.get("color");
   const image = source.image;
   const makeFrame = image ? () => photoFrame(image, image.naturalWidth, image.naturalHeight) : null;
   void matchFromPhoto(makeFrame, mood, color, data.get("feeling"));

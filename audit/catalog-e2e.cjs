@@ -80,7 +80,7 @@ async function stopKiosk() {
 }
 
 async function fixtures(page) {
-  const [color, paper, upload] = await page.evaluate(() => {
+  const images = await page.evaluate(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 64;
     canvas.height = 96;
@@ -95,9 +95,16 @@ async function fixtures(page) {
     ctx.fillStyle = "black";
     ctx.fillRect(20, 20, 24, 25);
     ctx.fillRect(31, 45, 2, 36);
-    return [color, canvas.toDataURL(), upload].map(url => url.split(",")[1]);
+    const paper = canvas.toDataURL();
+    ctx.fillStyle = "#f00486";
+    ctx.fillRect(0, 0, 18, 96);
+    ctx.fillRect(46, 0, 18, 96);
+    ctx.fillStyle = "#575d83";
+    ctx.fillRect(20, 20, 24, 25);
+    ctx.fillRect(31, 45, 2, 36);
+    return [color, paper, upload, canvas.toDataURL("image/jpeg")].map(url => url.split(",")[1]);
   });
-  return [color, paper, upload].map(base64 => Buffer.from(base64, "base64"));
+  return images.map(base64 => Buffer.from(base64, "base64"));
 }
 
 async function capture(page, feeling) {
@@ -129,10 +136,13 @@ async function newPage(context, url) {
 }
 
 async function run() {
-  const { rankFlowerVariants, rankFlowers } = await import("../matching.mjs");
+  const { isPhotoProfile, rankFlowerVariants, rankFlowers } = await import("../matching.mjs");
   const green = { colors: ["#80c080"] };
   const red = { colors: ["#c08080"] };
   assert.equal(rankFlowerVariants({ variants: [green, red] }, { colors: ["#808080"] })[0], red);
+  assert.equal(rankFlowerVariants({ variants: [green, red] }, { colors: [] })[0], green);
+  assert.equal(rankFlowerVariants({ variants: [green, red] }, { colors: [] }, "#c08080")[0], red);
+  assert(isPhotoProfile({ mood: "unknown", texture: "unknown", shape: "unknown", colors: [] }));
   console.log("PASS RGB 距离相同的两种配色按感知色差排序");
   const visualProfile = { colors: profile.colors, mood: "airy", texture: "unknown", shape: "unknown" };
   const visualCandidates = ["sharp", "bright", "open"].map((mood, i) => ({
@@ -148,13 +158,13 @@ async function run() {
   });
   const context = await browser.newContext({ permissions: ["camera"], viewport: { width: 1280, height: 900 } });
   const fixturePage = await context.newPage();
-  const [color, paper, upload] = await fixtures(fixturePage);
+  const [color, paper, upload, changedBackground] = await fixtures(fixturePage);
   await fixturePage.close();
   const uploadFile = { name: "synthetic.jpg", mimeType: "image/jpeg", buffer: upload };
 
   temp = await mkdtemp(join(tmpdir(), "flower-catalog-e2e-"));
   await Promise.all(["server.mjs", "catalog.mjs", "matching.mjs", "app.js", "ai.js", "flowers.js",
-    "palette.js", "styles.css", "index.html"].map(file => cp(join(project, file), join(temp, file))));
+    "styles.css", "index.html"].map(file => cp(join(project, file), join(temp, file))));
   await cp(join(project, "fonts"), join(temp, "fonts"), { recursive: true });
   await cp(join(project, "brand"), join(temp, "brand"), { recursive: true });
   await mkdir(join(temp, asciiDirectory));
@@ -206,6 +216,7 @@ async function run() {
   assert.equal(calls[0].body.store, false);
   assert(calls[0].body.text.format.schema.required.includes("expression"));
   assert(calls[0].body.text.format.schema.required.includes("posture"));
+  assert.match(calls[0].body.instructions, /Ignore the background completely/);
   assert.match(calls[0].body.input[0].content[0].image_url, /^data:image\/jpeg;base64,/);
   assert.equal(await page.locator("#specimen img").getAttribute("src"), "/catalog/F038-color.png");
   console.log("PASS 虚拟摄像头 → 单次视觉 API → 同色候选按质感匹配 F038");
@@ -254,7 +265,7 @@ async function run() {
     assert(fixtureIds.includes(await resultId(page)));
     assert.equal(await page.locator("#result-source").innerText(), "你的植物肖像");
     await page.locator("#reset").click();
-    console.log("PASS " + scenario + " 自动用同一拍摄帧匹配现有花材");
+    console.log("PASS " + scenario + " 自动切换到本地匹配");
   }
 
   mode = "slow";
@@ -322,6 +333,12 @@ async function run() {
     assert.equal(await offlinePage.locator("#result").getAttribute("data-flower-id"), null);
   }
   assert.equal(browserApiCalls.length, 0);
+  const original = await uploadPortrait(offlinePage, uploadFile, "joyful");
+  await offlinePage.locator("#reset").click();
+  const backgroundVariant = await uploadPortrait(offlinePage, { ...uploadFile, buffer: changedBackground }, "joyful");
+  assert.equal(backgroundVariant, original);
+  assert.equal(browserApiCalls.length, 0);
+  console.log("PASS 同一主体更换背景后，离线匹配结果一致，未请求视觉服务");
   await offlinePage.close();
   await stopKiosk();
   console.log("PASS 无密钥连续 20 轮拍照、匹配、小票和重置，未发送照片请求");

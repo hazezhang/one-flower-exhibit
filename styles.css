@@ -216,6 +216,7 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .upload:has(img:not([hidden])) .upload-icon { display: none; }
 .upload-view fieldset, .feeling-options { border: 0; margin: 1.4rem 0; padding: 0; min-width: 0; }
 .upload-view legend, .feeling-options legend { margin-bottom: .6rem; }
+#clothing-color { vertical-align: middle; margin-inline-start: .5rem; }
 .upload-view .status:not(:empty) { margin-top: .6rem; }
 .choices, .palette { display: flex; flex-wrap: wrap; gap: .45rem; }
 .choices label, .palette label { position: relative; cursor: pointer; }
