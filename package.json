@@ -1,0 +1,14 @@
+{
+  "name": "one-flower-exhibit",
+  "private": true,
+  "engines": { "node": ">=22.9.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "check:catalog": "node server.mjs --check-catalog",
+    "test": "node audit/catalog-e2e.cjs",
+    "test:print": "python3 audit/print-dl80-test.py && node audit/print-e2e.cjs"
+  },
+  "dependencies": {
+    "playwright": "1.62.1"
+  }
+}

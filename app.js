@@ -140,7 +140,8 @@ function updateCaptureButton() {
   const hadFocusDuringStartup = capture.disabled && document.activeElement === cameraStop;
   capture.disabled = !ready;
   if (ready) {
-    setCameraStatus("");
+    const label = stream.getVideoTracks()[0].label;
+    setCameraStatus(label ? `正在使用 ${label}` : "");
     if (hadFocusDuringStartup) capture.focus();
   }
 }
@@ -159,10 +160,27 @@ async function startCamera() {
   cameraStop.focus();
   setCameraStatus("等待摄像头启动…");
   try {
-    const incoming = await navigator.mediaDevices.getUserMedia({
+    const media = navigator.mediaDevices;
+    const videoSettings = { width: { ideal: 1280 }, height: { ideal: 960 } };
+    const findUgreen = async () => {
+      const devices = await media.enumerateDevices?.().catch(() => []) ?? [];
+      return devices.find(device => device.kind === "videoinput" && device.deviceId && /ugreen|绿联/i.test(device.label));
+    };
+    const openCamera = device => media.getUserMedia({
       audio: false,
-      video: { width: { ideal: 1280 }, height: { ideal: 960 } },
+      video: device ? { ...videoSettings, deviceId: { exact: device.deviceId } } : videoSettings,
     });
+    const preferred = await findUgreen();
+    if (sequence !== cameraSequence) return;
+    let incoming = await openCamera(preferred);
+    if (!preferred && sequence === cameraSequence && !/ugreen|绿联/i.test(incoming.getVideoTracks()[0].label)) {
+      // Some browsers expose camera names only while a permitted stream is active.
+      const external = await findUgreen();
+      if (external && sequence === cameraSequence) {
+        incoming.getTracks().forEach(track => track.stop());
+        incoming = await openCamera(external);
+      }
+    }
     if (sequence !== cameraSequence) {
       incoming.getTracks().forEach(track => track.stop());
       return;
@@ -304,10 +322,11 @@ async function chooseArtwork(flowers, profile, mood, color, signal, previousId) 
       try {
         const image = await loadArtwork(variant.colorImage, flower.name);
         let paper = null;
-        if (!flower.receiptArt && variant.printImage) {
+        const receiptArt = variant.receiptArt ?? flower.receiptArt;
+        if (!receiptArt && variant.printImage) {
           try { paper = await loadArtwork(variant.printImage, flower.name + "的黑白图"); } catch {}
         }
-        return { flower, image, paper };
+        return { flower, image, paper, receiptArt };
       } catch {
         // Try the next artwork if this image could not be decoded.
       }
@@ -320,13 +339,14 @@ async function chooseArtwork(flowers, profile, mood, color, signal, previousId) 
   return { flower: rankFlowers(available, profile, mood, color)[0] };
 }
 
-function setReceipt({ flower, image, paper }, name, nameEn) {
+function setReceipt({ flower, image, paper, receiptArt }, name, nameEn) {
   const receipt = get("receipt");
   receipt.dataset.flowerId = flower.id;
+  receipt.dataset.artwork = image?.getAttribute("src") ?? "";
   const art = get("receipt-art");
-  if (flower.receiptArt) {
+  if (receiptArt) {
     const characters = document.createElement("pre");
-    characters.textContent = flower.receiptArt;
+    characters.textContent = receiptArt;
     characters.setAttribute("role", "img");
     characters.setAttribute("aria-label", name + "的 ASCII 植物图");
     art.replaceChildren(characters);
@@ -466,6 +486,7 @@ get("edit").addEventListener("click", () => {
 
 get("receipt-open").addEventListener("click", () => {
   setGenerationStatus("");
+  get("receipt-print-status").textContent = "";
   showView("receipt");
   get("receipt-heading").focus({ preventScroll: true });
 });
@@ -477,10 +498,34 @@ get("receipt-back").addEventListener("click", backToPortrait);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && document.body.dataset.view === "receipt") backToPortrait();
 });
-get("print").addEventListener("click", async () => {
-  const logos = get("receipt").querySelectorAll(".receipt-brand img, .receipt-date img");
-  await Promise.allSettled([document.fonts.ready, ...Array.from(logos, logo => logo.decode())]);
-  if (document.body.dataset.view === "receipt") window.print();
+get("print").addEventListener("click", async event => {
+  const button = event.currentTarget;
+  const receipt = get("receipt");
+  const artwork = receipt.dataset.artwork;
+  const feedback = get("receipt-print-status");
+  button.disabled = true;
+  try {
+    const catalog = await getCatalog();
+    if (document.body.dataset.view !== "receipt" || receipt.dataset.artwork !== artwork) return;
+    if (!catalog.directPrint) {
+      const logos = receipt.querySelectorAll("img");
+      await Promise.allSettled([document.fonts.ready, ...Array.from(logos, logo => logo.decode())]);
+      if (document.body.dataset.view === "receipt" && receipt.dataset.artwork === artwork) window.print();
+      return;
+    }
+    feedback.textContent = "正在发送小票…";
+    feedback.dataset.error = "false";
+    const params = new URLSearchParams({ artwork });
+    const response = await fetch("/api/print?" + params, { method: "POST" });
+    const { message } = await response.json();
+    if (!response.ok) throw new Error(message);
+    feedback.textContent = message;
+  } catch (error) {
+    feedback.textContent = error.message || "发送打印失败，请重试。";
+    feedback.dataset.error = "true";
+  } finally {
+    button.disabled = false;
+  }
 });
 
 function resetSession() {
@@ -498,6 +543,7 @@ function resetSession() {
   get("receipt-meaning").hidden = true;
   delete result.dataset.flowerId;
   delete get("receipt").dataset.flowerId;
+  delete get("receipt").dataset.artwork;
   showView("landing");
 }
 
@@ -509,4 +555,15 @@ get("reset").addEventListener("click", () => {
 get("generating-view").querySelector(".generating-art").append(
   get("landing").querySelector(".landing-art").cloneNode(true),
 );
-void getCatalog();
+const receiptArtwork = new URLSearchParams(location.search).get("receipt-artwork");
+if (receiptArtwork) {
+  void getCatalog().then(({ flowers }) => {
+    const flower = flowers.find(entry => entry.variants.some(variant => variant.colorImage === receiptArtwork));
+    const variant = flower?.variants.find(entry => entry.colorImage === receiptArtwork);
+    if (!variant?.receiptArt) return;
+    setReceipt({ flower, receiptArt: variant.receiptArt }, flower.name.split("／")[0], flower.nameEn ?? "");
+    showView("receipt");
+  });
+} else {
+  void getCatalog();
+}

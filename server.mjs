@@ -27,6 +27,11 @@ const files = new Map([
   ]),
 ]);
 const port = Number(process.env.PORT ?? 8000);
+const printQueue = process.env.BLOOMPRINT_PRINT_QUEUE?.trim();
+const printableArtwork = new Set(catalog.flowers.flatMap(flower => flower.variants
+  .filter(variant => variant.receiptArt)
+  .map(variant => variant.colorImage)));
+let printing = false;
 const apiKey = process.env.OPENAI_API_KEY?.trim();
 const visionModel = process.env.OPENAI_VISION_MODEL ?? "deepseek-flash";
 let upstream;
@@ -182,7 +187,8 @@ const server = createServer(async (request, response) => {
   if (![`localhost:${port}`, `127.0.0.1:${port}`].includes(host)) {
     return json(response, 403, { message: "请用展台电脑的 localhost 地址打开。" });
   }
-  const pathname = new URL(request.url, `http://${host}`).pathname;
+  const requestUrl = new URL(request.url, `http://${host}`);
+  const { pathname } = requestUrl;
   const file = files.get(pathname);
   if (request.method === "GET" && file) {
     try {
@@ -194,7 +200,7 @@ const server = createServer(async (request, response) => {
     }
   }
   if (request.method === "GET" && pathname === "/catalog.json") {
-    return json(response, 200, { flowers: catalog.flowers, online: Boolean(upstream) });
+    return json(response, 200, { flowers: catalog.flowers, online: Boolean(upstream), directPrint: Boolean(printQueue) });
   }
   const asset = catalog.assets.get(pathname);
   if (request.method === "GET" && asset) {
@@ -204,6 +210,24 @@ const server = createServer(async (request, response) => {
       return response.end(content);
     } catch {
       return json(response, 404, { message: "花材图片当前不可用。" });
+    }
+  }
+  if (request.method === "POST" && pathname === "/api/print") {
+    if (request.headers.origin !== `http://${host}`) return json(response, 403, { message: "请从展台页面打印。" });
+    if (!printQueue) return json(response, 503, { message: "展台未配置直打队列。" });
+    const artwork = requestUrl.searchParams.get("artwork");
+    if (!printableArtwork.has(artwork)) return json(response, 400, { message: "没有找到这张小票的打印稿。" });
+    if (printing) return json(response, 409, { message: "正在发送上一张小票，请稍后再试。" });
+    printing = true;
+    try {
+      const { printReceipt } = await import("./receipt-printer.mjs");
+      await printReceipt(`http://127.0.0.1:${port}`, artwork, printQueue);
+      return json(response, 200, { message: "小票已发送到打印机。" });
+    } catch (error) {
+      console.error("小票直打失败：", error.message);
+      return json(response, 502, { message: "发送失败，请检查打印队列后重试。" });
+    } finally {
+      printing = false;
     }
   }
   if (request.method !== "POST" || pathname !== "/api/profile") {

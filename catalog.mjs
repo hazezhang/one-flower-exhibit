@@ -10,10 +10,11 @@ const variantDirectory = new URL("color-variants-v1/", catalogDirectory);
 const receiptDirectories = [
   new URL("./花材01-25_ASCII植物字符原稿/", import.meta.url),
   new URL("./花材26-50_ASCII植物字符原稿/", import.meta.url),
+  new URL("./花材_剩余42份_ASCII字符原稿/", import.meta.url),
 ];
 
 async function loadReceiptArt(issues) {
-  const art = new Map();
+  const byId = new Map(), byFile = new Map();
   for (const directory of receiptDirectories) {
     let filenames;
     try {
@@ -23,21 +24,26 @@ async function loadReceiptArt(issues) {
       continue;
     }
     for (const filename of filenames) {
-      const match = /^(\d{2})_.+\.txt$/.exec(filename);
+      const match = /^(\d{1,2})([ _]).+\.txt$/.exec(filename);
       if (!match) continue;
-      const id = "F" + match[1].padStart(3, "0");
       try {
         const text = (await readFile(new URL(encodeURIComponent(filename), directory), "utf8"))
           .replace(/\r\n/g, "\n").replace(/\n$/, "");
         if (!nonempty(text) || !/^[\n -~]+$/.test(text)) throw new Error("只能包含 ASCII 字符和换行");
-        if (art.has(id)) throw new Error("编号重复");
-        art.set(id, text);
+        if (byFile.has(filename)) throw new Error("文件名重复");
+        const receipt = { receiptFile: filename, receiptArt: text };
+        if (match[2] === "_") {
+          const id = "F" + match[1].padStart(3, "0");
+          if (byId.has(id)) throw new Error("花材编号重复");
+          byId.set(id, receipt);
+        }
+        byFile.set(filename, receipt);
       } catch (error) {
-        issues.push(`${id} 小票原稿：${error.message}`);
+        issues.push(`${filename} 小票原稿：${error.message}`);
       }
     }
   }
-  return art;
+  return { byId, byFile };
 }
 
 async function loadVariants(issues) {
@@ -91,7 +97,22 @@ export async function loadCatalog() {
 
   const flowers = [], pending = [], issues = [];
   const assets = new Map();
-  const [variantsById, receiptArtById] = await Promise.all([loadVariants(issues), loadReceiptArt(issues)]);
+  const [variantsById, receipts] = await Promise.all([loadVariants(issues), loadReceiptArt(issues)]);
+  const usedReceiptFiles = new Set();
+  function mappedReceipt(id, artwork) {
+    const receipt = receipts.byFile.get(artwork?.receipt);
+    const receiptId = receipt?.receiptFile.split(/[ _]/, 1)[0].padStart(3, "0");
+    if (!receipt || "F" + receiptId !== id) {
+      issues.push(`${id}：${artwork?.source ?? "默认彩稿"}缺少对应的 ASCII 原稿`);
+      return null;
+    }
+    if (usedReceiptFiles.has(receipt.receiptFile)) {
+      issues.push(`${id}：ASCII 原稿 ${receipt.receiptFile} 已被其他彩稿使用`);
+      return null;
+    }
+    usedReceiptFiles.add(receipt.receiptFile);
+    return receipt;
+  }
   const counts = new Map();
   for (const row of records) counts.set(row?.id, (counts.get(row?.id) ?? 0) + 1);
 
@@ -134,35 +155,41 @@ export async function loadCatalog() {
     }
 
     const colorImage = "/catalog/" + colorName;
-    const receiptArt = receiptArtById.get(id);
-    if (receiptArtById.size && !receiptArt) issues.push(`${id}：缺少 ASCII 小票原稿`);
+    const variantRecord = variantsById.get(id);
+    const artworks = Array.isArray(variantRecord?.artworks) ? variantRecord.artworks : [];
+    const hasReceiptMapping = artworks.some(artwork => artwork?.receipt !== undefined);
+    const baseReceipt = hasReceiptMapping
+      ? mappedReceipt(id, artworks.find(artwork => artwork?.source === variantRecord.selected))
+      : receipts.byId.get(id);
+    if (!hasReceiptMapping && receipts.byId.size && !baseReceipt) issues.push(`${id}：缺少 ASCII 小票原稿`);
     const printImage = printState === "ready" ? "/catalog/" + printName : null;
     assets.set(colorImage, [new URL(colorName, catalogDirectory), "image/png"]);
     if (printImage) assets.set(printImage, [new URL(printName, catalogDirectory), "image/png"]);
-    const variants = [{ colorImage, colors: row.colors, printImage }];
-    const variantRecord = variantsById.get(id);
-    if (Array.isArray(variantRecord?.artworks)) {
-      for (const artwork of variantRecord.artworks) {
-        const source = artwork?.source;
-        if (source === variantRecord.selected) continue;
-        if (typeof source !== "string" || !/^\d{1,2} [^/\\]+\.(?:jpe?g|png|webp)$/i.test(source) ||
-            !Array.isArray(artwork.colors) || artwork.colors.length < 1 || artwork.colors.length > 3 ||
-            !artwork.colors.every(value => typeof value === "string" && hexColor.test(value))) {
-          issues.push(`${id} 的彩稿版本字段无效`);
-          continue;
-        }
-        const extension = source.split(".").at(-1).toLowerCase();
-        const mime = extension === "webp" ? "image/webp" : extension === "png" ? "image/png" : "image/jpeg";
-        const image = `/catalog/color-variants-v1/${encodeURIComponent(source)}`;
-        assets.set(image, [new URL(source, variantDirectory), mime]);
-        variants.push({ colorImage: image, colors: artwork.colors, printImage });
+    const variants = [];
+    if (!hasReceiptMapping || baseReceipt) variants.push({ colorImage, colors: row.colors, printImage, ...baseReceipt });
+    for (const artwork of artworks) {
+      const source = artwork?.source;
+      if (source === variantRecord.selected) continue;
+      if (typeof source !== "string" || !/^\d{1,2} [^/\\]+\.(?:jpe?g|png|webp)$/i.test(source) ||
+          !Array.isArray(artwork.colors) || artwork.colors.length < 1 || artwork.colors.length > 3 ||
+          !artwork.colors.every(value => typeof value === "string" && hexColor.test(value))) {
+        issues.push(`${id} 的彩稿版本字段无效`);
+        continue;
       }
+      const receipt = hasReceiptMapping ? mappedReceipt(id, artwork) : baseReceipt;
+      if (hasReceiptMapping && !receipt) continue;
+      const extension = source.split(".").at(-1).toLowerCase();
+      const mime = extension === "webp" ? "image/webp" : extension === "png" ? "image/png" : "image/jpeg";
+      const image = `/catalog/color-variants-v1/${encodeURIComponent(source)}`;
+      assets.set(image, [new URL(source, variantDirectory), mime]);
+      variants.push({ colorImage: image, colors: artwork.colors, printImage, ...receipt });
     }
+    if (!variants.length) continue;
     flowers.push({
       id, name: row.name, nameEn: row.nameEn, anchor: row.anchor, portrait: row.portrait, meaning: row.meaning,
       moods: row.moods, textures: row.textures,
       shapes: row.shapes, colors: row.colors, literary: lit,
-      colorImage, printImage, receiptArt, variants,
+      colorImage, printImage, ...baseReceipt, variants,
     });
   }
   return { flowers, assets, pending, issues };
